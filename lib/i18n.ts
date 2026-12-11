@@ -13,6 +13,16 @@ const en = {
   },
   skip: 'Skip to content',
   pending: 'Photograph pending',
+  shop: {
+    all: 'All pieces',
+    note: 'LALI sells from its Tashkent boutique. Prices are given on request: save the pieces you like and send the list to the atelier in one message.',
+    filters: 'Filters',
+    line: 'Line',
+    collection: 'Collection',
+    craft: 'Craft',
+    shown: (n: number) => `${n} pieces`,
+    none: 'No piece matches these filters.',
+  },
   notFound: { title: 'Page not found', body: 'This page is not in the house.', back: 'Back to LALI' },
   root: { continue: 'Continue to LALI' },
   bag: {

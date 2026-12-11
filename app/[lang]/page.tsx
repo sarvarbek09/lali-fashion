@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { Card } from '@/components/Shop';
+import { ProductTile } from '@/components/ProductTile';
+import { getProduct } from '@/lib/catalog';
 import { href, type Locale } from '@/lib/i18n';
-import { COLLECTIONS, CRAFT, LOOKS, SHOWS, img } from '@/lib/data';
+import { COLLECTIONS, CRAFT, SHOWS, img } from '@/lib/data';
 
 // Interim homepage: existing content, plain markup. The diptych homepage replaces this in a later task.
 const FEATURED = ['green-silk-coat', 'ruby-velvet-zardozi-jacket', 'navy-velvet-chapan', 'coral-ikat-coat', 'ruby-taffeta-bow-dress', 'pink-silk-coat', 'miniature-sweater', 'ikat-pyramid-bag', 'black-coat-rose-stripes'];
@@ -26,7 +27,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
       <section aria-labelledby="pieces-h">
         <h2 id="pieces-h">Pieces from the atelier</h2>
-        {FEATURED.map((s, i) => <Card key={s} l={LOOKS.find((l) => l.slug === s)!} i={i} lang={lang} />)}
+        {FEATURED.map((s) => <ProductTile key={s} product={getProduct(s)!} lang={lang} />)}
       </section>
 
       <section aria-labelledby="craft-h">

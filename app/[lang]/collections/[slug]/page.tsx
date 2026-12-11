@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { href, type Locale } from '@/lib/i18n';
-import { Card } from '@/components/Shop';
-import { COLLECTIONS, LOOKS, img } from '@/lib/data';
+import { ProductTile } from '@/components/ProductTile';
+import { listProducts } from '@/lib/catalog';
+import { COLLECTIONS, img } from '@/lib/data';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COLLECTIONS.map((c) => ({ slug: c.slug }));
@@ -21,7 +22,7 @@ export default async function CollectionPage({ params }: PageProps<'/[lang]/coll
   if (i < 0) notFound();
   const c = COLLECTIONS[i];
   const next = COLLECTIONS[(i + 1) % COLLECTIONS.length];
-  const looks = LOOKS.filter((l) => l.collection === c.slug);
+  const looks = listProducts({ collection: c.slug });
 
   return (
     <>
@@ -47,7 +48,7 @@ export default async function CollectionPage({ params }: PageProps<'/[lang]/coll
       {looks.length > 0 && (
         <section className="wrap col-shop" aria-labelledby="cs-h">
           <h2 id="cs-h" className="eyebrow">Pieces from {c.title}</h2>
-          <div className="grid-shop">{looks.map((l, k) => <Card key={l.slug} l={l} i={k} lang={lang} />)}</div>
+          <div className="tiles">{looks.map((p) => <ProductTile key={p.slug} product={p} lang={lang} />)}</div>
         </section>
       )}
 

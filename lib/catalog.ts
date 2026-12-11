@@ -60,3 +60,6 @@ export function searchProducts(q: string): Product[] {
     [p.name, collectionTitle(p.collection), p.line, ...p.crafts.map((c) => c.craft)].some((s) => s.toLowerCase().includes(needle)),
   );
 }
+
+/** Collections, newest first (the order of COLLECTIONS; no dates exist). */
+export const listCollections = () => COLLECTIONS;
