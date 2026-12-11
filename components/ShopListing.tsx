@@ -15,6 +15,7 @@ export function ShopListing({ lang, title, gender }: { lang: Locale; title: stri
         <h1>{title}</h1>
         <p className="t-14">{t(lang).shop.note}</p>
       </div>
+      <h2 className="sr-only">{t(lang).shop.all}</h2>
       <Suspense fallback={<FilterView {...props} query="" />}>
         <ShopFilters {...props} />
       </Suspense>
