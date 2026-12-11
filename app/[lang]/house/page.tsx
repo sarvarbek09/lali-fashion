@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
+import { alternates, type Locale } from '@/lib/i18n';
 import { COLLABS, CRAFT, PRESS, SHOWS, img } from '@/lib/data';
 
-export const metadata: Metadata = { title: 'The House', description: 'LALI Fashion House in Tashkent: the designer Lali Fazylova, the crafts behind the clothes, and the shows from Moscow to Paris and Urumqi.' };
+export const generateMetadata = async ({ params }: PageProps<'/[lang]/house'>): Promise<Metadata> => ({
+  title: 'The House', description: 'LALI Fashion House in Tashkent: the designer Lali Fazylova, the crafts behind the clothes, and the shows from Moscow to Paris and Urumqi.',
+  alternates: alternates((await params).lang as Locale, '/house/'),
+});
 
 export default function House() {
   return (

@@ -1,121 +1,106 @@
-export const LOCALES = ['en'] as const;
-export type Locale = (typeof LOCALES)[number];
+/*
+ * i18n for en / ru / uz. Every [lang] route is generated for all three; missing translations fall back to English.
+ *
+ * UI strings
+ *   lib/i18n-strings/en.ts   the English dictionary (the shape every locale mirrors)
+ *   lib/i18n-strings/ru.ts   lib/i18n-strings/uz.ts   (translator; wired in DICTS below)
+ *   t(lang) / getDict(lang)  the dictionary for a locale, English filling any key a translation lacks
+ *
+ * Section strings (wave 2): each new area keeps its own strings in one file, so parallel work never touches en.ts.
+ *   // lib/i18n-strings/sections/show.ts
+ *   import type { SectionStrings } from '@/lib/i18n';
+ *   const en = { title: 'The show', looks: (n: number) => `${n} looks` };
+ *   export default { en, ru: { title: 'Показ' }, uz: {} } satisfies SectionStrings<typeof en>;
+ *   // in a component
+ *   import show from '@/lib/i18n-strings/sections/show';
+ *   const s = section(show, lang); // ru/uz may be partial; English fills the gaps
+ *
+ * Content (lib/data.ts text): localizeCollection / localizeLook / localizeShow / localizeCraft take a locale and an
+ * optional overlay map keyed by slug (collections, looks) or index (shows, crafts). English is the base.
+ *
+ * Paths: href(lang, '/shop/') -> '/en/shop/'; switchLocale(pathname, 'ru') for the language switcher;
+ * alternates(lang, '/shop/') for page metadata (canonical + hreflang).
+ */
+import { en, type Dict } from './i18n-strings/en';
+import type { Collection, CRAFT, Look, SHOWS } from './data';
 
-// UI strings only; content (products, stories) lives in the catalogue. ru/uz = another dictionary of this shape.
-const en = {
-  nav: {
-    home: 'Home', shop: 'Shop', collections: 'Collections', archive: 'Archive', house: 'The House', visit: 'Visit',
-    women: 'Women', men: 'Men', accessories: 'Accessories', main: 'Main', homeLabel: 'LALI, home',
-    menu: 'Menu', close: 'Close', search: 'Search',
-    pieces: (n: number) => `${n} pieces`,
-    searchLabel: 'Search pieces, collections, crafts',
-    results: (n: number, total: number) => (total ? (total > n ? `${n} of ${total} pieces` : `${total} pieces`) : 'Nothing matches'),
-  },
-  skip: 'Skip to content',
-  pending: 'Photograph pending',
-  shop: {
-    all: 'All pieces',
-    note: 'LALI sells from its Tashkent boutique. Prices are given on request: save the pieces you like and send the list to the atelier in one message.',
-    filters: 'Filters',
-    line: 'Line',
-    collection: 'Collection',
-    craft: 'Craft',
-    shown: (n: number) => (n === 1 ? '1 piece' : `${n} pieces`),
-    clear: 'Clear filters',
-    none: 'No piece matches these filters.',
-  },
-  product: {
-    size: 'Size',
-    sizeTbc: 'Size confirmed with the atelier after your request',
-    chooseSize: 'Choose a size',
-    askNoJs: 'Ask the atelier about this piece by email',
-    addNamed: (name: string) => `Add to bag: ${name}`,
-    // provisional crafts are inferred from the house's copy, not confirmed by it (see KNOWN_ISSUES)
-    craftTbc: (craft: string) => (craft === 'Zardozi' ? 'Gold embroidery (zardozi, to be confirmed)' : `${craft} (to be confirmed)`),
-    madeWith: 'Made with',
-    shipping: 'Shipping',
-    returns: 'Returns',
-    detailsTbc: 'Details to follow from the atelier',
-    related: 'From the same story',
-    gallery: (name: string) => `Photographs of ${name}`,
-  },
-  home: {
-    title: 'LALI Fashion House',
-    readStory: 'Read the story',
-    piecesIn: (title: string, n: number) => `${title}: ${n === 1 ? '1 piece' : `${n} pieces`}`,
-    shopStory: (n: number) => `Shop this story (${n})`,
-    cover: (title: string) => `${title}, photograph from the story`,
-    shown: 'Shown at',
-    visit: 'Visit the boutique',
-    hoursTbc: 'Opening hours to follow',
-    map: 'Open in Google Maps',
-  },
-  footer: {
-    nav: 'Site',
-    shipping: 'Shipping and returns: details to follow from the atelier',
-    credit: '© LALI Fashion House, Tashkent · Photographs: LALI, from @lalifashion',
-  },
-  collections: {
-    title: 'Collections',
-    photo: (title: string, n: number) => `${title}, photograph ${n}`,
-    photos: (title: string) => `${title}: photographs`,
-    pieces: (title: string) => `Pieces from ${title}`,
-    next: 'Next collection',
-  },
-  archive: {
-    title: 'Archive',
-    count: (n: number) => `${n} photographs`,
-    drag: 'drag to explore',
-    stage: (n: number) => `Archive of ${n} photographs. Drag, scroll or use the arrow keys to move; click a photograph, or press Enter for the one in the centre, to enlarge it.`,
-    enlarge: (n: number) => `Enlarge photograph ${n}`,
-    photo: 'LALI photograph from the archive',
-  },
-  visit: {
-    title: 'Visit the boutique',
-    hours: 'Hours',
-    orders: 'Orders and fittings',
-    ordersText: 'Message the house on Instagram or write by email; the atelier answers with price, sizes and availability.',
-    email: 'Email',
-    message: 'Message LALI on Instagram',
-  },
-  notFound: { title: 'Page not found', body: 'This page is not in the house.', back: 'Back to LALI' },
-  root: { continue: 'Continue to LALI' },
-  bag: {
-    title: 'Bag',
-    close: 'Close',
-    empty: 'Your bag is empty.',
-    size: (s: string) => `Size: ${s}`,
-    sizeTbc: 'Size to confirm',
-    price: 'Price on request',
-    fewer: (name: string) => `Fewer: ${name}`,
-    more: (name: string) => `More: ${name}`,
-    qty: 'Quantity',
-    remove: 'Remove',
-    removeLabel: (name: string) => `Remove ${name}`,
-    replies: 'The atelier replies with price and availability.',
-    email: 'Send by email',
-    instagram: 'Send on Instagram',
-    copied: 'Your order is copied. Paste it in the Instagram chat.',
-    copyThis: 'Copy this message, then paste it in the chat',
-    openChat: 'Open the Instagram chat',
-    add: 'Add to bag',
-    addShort: 'Add',
-    inBag: (n: number) => `In bag (${n})`,
-    noscript: 'Saving pieces to the bag needs JavaScript. You can still write to the atelier at',
-  },
-};
-export type Dict = typeof en;
-const DICTS: Record<Locale, Dict> = { en };
+export type { Dict };
+export const LOCALES = ['en', 'ru', 'uz'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'en';
+
+/** Value for <html lang> and hreflang: Uzbek is written in Latin script on this site. */
+export const HTML_LANG: Record<Locale, string> = { en: 'en', ru: 'ru', uz: 'uz-Latn' };
+/** Each language named in itself, for the switcher. */
+export const LOCALE_NAME: Record<Locale, string> = { en: 'English', ru: 'Русский', uz: 'O‘zbekcha' };
+export const LOCALE_SHORT: Record<Locale, string> = { en: 'En', ru: 'Ru', uz: 'Uz' };
+
+type Fn = (...args: never[]) => unknown;
+export type DeepPartial<T> = T extends Fn ? T : T extends object ? { [K in keyof T]?: DeepPartial<T[K]> } : T;
+
+/** Deep merge of plain objects: overlay wins where it has a value, base fills the rest. */
+export function withFallback<T>(base: T, overlay?: DeepPartial<T>): T {
+  if (overlay === undefined || overlay === null) return base;
+  if (typeof base !== 'object' || base === null || Array.isArray(base)) return overlay as T;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(overlay as Record<string, unknown>)) {
+    if (v !== undefined) out[k] = withFallback(out[k], v as DeepPartial<unknown>);
+  }
+  return out as T;
+}
+
+// TODO(coordinator): import { ru } from './i18n-strings/ru'; import { uz } from './i18n-strings/uz'; and put them here.
+const OVERLAYS: Record<Locale, DeepPartial<Dict> | undefined> = { en: undefined, ru: undefined, uz: undefined };
+const DICTS = Object.fromEntries(LOCALES.map((l) => [l, withFallback(en, OVERLAYS[l])])) as Record<Locale, Dict>;
 
 export function isLocale(s: string): s is Locale {
   return (LOCALES as readonly string[]).includes(s);
 }
 
-export function t(lang: Locale): Dict {
-  return DICTS[lang];
-}
+export const getDict = (lang: Locale): Dict => DICTS[lang] ?? en;
+export const t = getDict;
+
+export type SectionStrings<T> = { en: T; ru?: DeepPartial<T>; uz?: DeepPartial<T> };
+export const section = <T>(s: SectionStrings<T>, lang: Locale): T => (lang === 'en' ? s.en : withFallback(s.en, s[lang]));
 
 /** href('en', '/shop/') → '/en/shop/'. `path` must start with '/'. */
 export function href(lang: Locale, path: string): string {
   return `/${lang}${path}`;
 }
+
+/** The same page in another locale: '/en/shop/x/' → '/ru/shop/x/'. Paths without a locale go to that locale's home. */
+export function switchLocale(pathname: string, to: Locale): string {
+  const m = pathname.match(/^\/([^/]+)(\/.*)?$/);
+  return m && isLocale(m[1]) ? href(to, m[2] || '/') : href(to, '/');
+}
+
+/** Metadata alternates for a page: canonical in this locale, hreflang for every locale, x-default English. */
+export function alternates(lang: Locale, path: string) {
+  const languages: Record<string, string> = Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], href(l, path)]));
+  languages['x-default'] = href(DEFAULT_LOCALE, path);
+  return { canonical: href(lang, path), languages };
+}
+
+// ---- content overlays (lib/data.ts text) ----
+type ShowEntry = (typeof SHOWS)[number];
+type CraftEntry = (typeof CRAFT)[number];
+export type CollectionText = Partial<Pick<Collection, 'title' | 'season' | 'place' | 'lede' | 'body'>>;
+export type LookText = Partial<Pick<Look, 'name' | 'note'>>;
+export type ShowText = Partial<Pick<ShowEntry, 'title' | 'text'>>;
+export type CraftText = Partial<Pick<CraftEntry, 'title' | 'sub' | 'text'>>;
+export type ContentOverlay = {
+  collections?: Record<string, CollectionText>;
+  looks?: Record<string, LookText>;
+  shows?: Record<number, ShowText>;
+  craft?: Record<number, CraftText>;
+};
+
+// TODO(coordinator): import the translator's lib/content/ru.ts and lib/content/uz.ts here.
+const CONTENT: Record<Locale, ContentOverlay | undefined> = { en: undefined, ru: undefined, uz: undefined };
+
+const pick = <T extends object>(base: T, o: object | undefined): T => (o ? ({ ...base, ...Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) } as T) : base);
+
+export const localizeCollection = (c: Collection, lang: Locale, overlay = CONTENT[lang]?.collections): Collection => pick(c, overlay?.[c.slug]);
+export const localizeLook = (l: Look, lang: Locale, overlay = CONTENT[lang]?.looks): Look => pick(l, overlay?.[l.slug]);
+export const localizeShow = (s: ShowEntry, i: number, lang: Locale, overlay = CONTENT[lang]?.shows): ShowEntry => pick(s, overlay?.[i]);
+export const localizeCraft = (c: CraftEntry, i: number, lang: Locale, overlay = CONTENT[lang]?.craft): CraftEntry => pick(c, overlay?.[i]);

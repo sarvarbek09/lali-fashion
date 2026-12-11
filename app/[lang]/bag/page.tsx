@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { BagContents } from '@/components/BagSheet';
 import { HOUSE } from '@/lib/data';
-import { t, type Locale } from '@/lib/i18n';
+import { t, type Locale, alternates } from '@/lib/i18n';
 
-export const metadata: Metadata = { title: 'Bag', robots: { index: false } };
+export const generateMetadata = async ({ params }: PageProps<'/[lang]/bag'>): Promise<Metadata> => ({
+  title: 'Bag', robots: { index: false },
+  alternates: alternates((await params).lang as Locale, '/bag/'),
+});
 
 export default async function BagPage({ params }: PageProps<'/[lang]/bag'>) {
   const lang = (await params).lang as Locale;

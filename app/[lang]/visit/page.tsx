@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { Pending } from '@/components/Pending';
-import { t, type Locale } from '@/lib/i18n';
+import { t, type Locale, alternates } from '@/lib/i18n';
 import { HOUSE, img } from '@/lib/data';
 
-export const metadata: Metadata = { title: 'Visit', description: 'The LALI boutique and atelier, Nukus street 32, Tashkent. Fittings and orders.' };
+export const generateMetadata = async ({ params }: PageProps<'/[lang]/visit'>): Promise<Metadata> => ({
+  title: 'Visit', description: 'The LALI boutique and atelier, Nukus street 32, Tashkent. Fittings and orders.',
+  alternates: alternates((await params).lang as Locale, '/visit/'),
+});
 
 export default async function Visit({ params }: PageProps<'/[lang]/visit'>) {
   const lang = (await params).lang as Locale;
