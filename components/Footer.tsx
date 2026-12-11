@@ -27,7 +27,7 @@ export default function Footer({ lang }: { lang: Locale }) {
             {links.map(([p, label]) => <li key={p}><Link href={href(lang, p)}>{label}</Link></li>)}
           </ul>
         </nav>
-        <LangSwitch lang={lang} full className="ft-langs" />
+        <LangSwitch lang={lang} full landmark={false} className="ft-langs" />
         <p className="ft-note t-14">{s.footer.shipping}</p>
         <p className="ft-base t-12">{s.footer.credit}</p>
       </div>
