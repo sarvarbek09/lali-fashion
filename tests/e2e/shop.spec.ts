@@ -49,12 +49,34 @@ test('line filter combines with category', async ({ page }) => {
   await expect(tiles(page)).toHaveCount(listProducts({ gender: 'women', line: 'Couture' }).length);
 });
 
+test('unknown or inapplicable filter values are ignored', async ({ page }) => {
+  await page.goto('/en/shop/?craft=Nope');
+  await expect(tiles(page)).toHaveCount(41);
+  await expect(page.getByRole('button', { name: 'Clear filters' })).toHaveCount(0);
+  await page.goto('/en/shop/men/?line=Couture'); // men has one line, so no line group
+  await expect(tiles(page)).toHaveCount(listProducts({ gender: 'men' }).length);
+});
+
+test('a zero-result combination shows the empty state; Clear filters restores every piece', async ({ page }) => {
+  const lines = [...new Set(listProducts().map((p) => p.line))];
+  const crafts = [...new Set(listProducts().flatMap((p) => p.crafts.map((c) => c.craft)))];
+  const combo = lines.flatMap((line) => crafts.map((craft) => ({ line, craft }))).find((f) => listProducts(f).length === 0);
+  expect(combo).toBeDefined();
+  await page.goto(`/en/shop/?line=${encodeURIComponent(combo!.line)}&craft=${combo!.craft}`);
+  await expect(page.getByText('No piece matches these filters.')).toBeVisible();
+  await expect(tiles(page)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(tiles(page)).toHaveCount(41);
+  await expect(page).toHaveURL(/\/en\/shop\/$/);
+  await expect(page.getByRole('button', { name: 'Clear filters' })).toHaveCount(0);
+});
+
 test('2 columns at 390px, 4 at 1440px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en/shop/');
-  expect(await columns(page)).toBe(2);
+  await expect.poll(() => columns(page)).toBe(2); // polls: the fallback grid is swapped on hydration
   await page.setViewportSize({ width: 1440, height: 900 });
-  expect(await columns(page)).toBe(4);
+  await expect.poll(() => columns(page)).toBe(4);
 });
 
 test('compact add from a tile puts the piece in the bag', async ({ page }) => {

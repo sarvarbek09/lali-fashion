@@ -169,3 +169,5 @@ body:has(.ar-stage) .footer { display: none; }
 .tile-name a { text-decoration: none; }
 .tile-name a:hover { text-decoration: underline; }
 .tile .add.compact { margin-top: 8px; }
+.shop-count { display: flex; align-items: center; gap: 16px; min-height: 36px; }
+.chip:disabled { cursor: default; }

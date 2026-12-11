@@ -4,13 +4,14 @@ import { href, t, type Locale } from '@/lib/i18n';
 import type { Product } from '@/lib/catalog';
 
 // 4:5 tile; the second photograph crossfades in on hover (desktop pointers only, instant under reduced motion).
-export function ProductTile({ product: p, lang }: { product: Product; lang: Locale }) {
+// index = position in its grid: the first row loads eagerly, the first image with high priority (LCP).
+export function ProductTile({ product: p, lang, index = 99 }: { product: Product; lang: Locale; index?: number }) {
   const link = href(lang, `/shop/${p.slug}/`);
   const [a, b] = p.images;
   return (
     <article className="tile">
       <Link href={link} className="tile-media" tabIndex={-1} aria-hidden="true">
-        {a ? <img src={a.src} alt="" width={400} height={500} loading="lazy" /> : <span className="pending">{t(lang).pending}</span>}
+        {a ? <img src={a.src} alt="" width={400} height={500} loading={index < 4 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} /> : <span className="pending">{t(lang).pending}</span>}
         {b && <img className="tile-alt" src={b.src} alt="" width={400} height={500} loading="lazy" />}
       </Link>
       <h3 className="tile-name"><Link href={link}>{p.name}</Link></h3>
