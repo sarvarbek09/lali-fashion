@@ -1,0 +1,50 @@
+import { test, expect } from '@playwright/test';
+
+const PIECE = { slug: 'green-silk-coat', name: 'Green silk coat, Bukhara gold' };
+const bagButton = (page: import('@playwright/test').Page) => page.getByRole('banner').getByRole('button', { name: /^Bag \(\d+\)$/ });
+
+test('product page: one h1, crafts, pending details, no old facts, adds to bag', async ({ page }) => {
+  await page.goto(`/en/shop/${PIECE.slug}/`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(PIECE.name);
+  await expect(page.getByText('Gold embroidery (zardozi, to be confirmed)')).toBeVisible();
+  await expect(page.getByText('Size confirmed with the atelier after your request')).toBeVisible();
+  await expect(page.locator('.pdp-info').getByRole('link', { name: 'The Gold of Bukhara' })).toHaveAttribute('href', '/en/collections/fw25-couture/');
+  await expect(page.locator('[data-pending]').first()).toHaveText('Details to follow from the atelier');
+  await expect(page.getByText('Worldwide')).toHaveCount(0);
+  await expect(page.getByText('Made in Central Asia')).toHaveCount(0);
+  await expect(page.locator('[data-slot="loupe"]')).toBeAttached();
+  await expect(page.getByRole('heading', { name: 'From the same story' })).toBeVisible();
+  await expect(page.locator('.related .tile')).toHaveCount(4);
+  await expect(page.locator(`.related a[href="/en/shop/${PIECE.slug}/"]`)).toHaveCount(0);
+
+  await expect(bagButton(page)).toHaveText('Bag (0)');
+  await page.getByRole('button', { name: 'Add to bag' }).click();
+  await expect(page.getByRole('dialog', { name: /Bag/ }).getByText(PIECE.name)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(bagButton(page)).toHaveText('Bag (1)');
+});
+
+test('mobile: gallery counter and sticky Add bar at 390px', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/en/shop/${PIECE.slug}/`);
+  await expect(page.getByText('1 / 3')).toBeVisible();
+  const bar = page.locator('.pdp-bar');
+  await expect(bar).toBeHidden();
+  await page.locator('.pdp-add').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 200));
+  await expect(bar).toBeVisible();
+  await expect(bar.getByText(PIECE.name)).toBeVisible();
+  await bar.getByRole('button', { name: 'Add to bag' }).click();
+  await expect(page.getByRole('dialog', { name: /Bag/ }).getByText(PIECE.name)).toBeVisible();
+});
+
+test('desktop: no sticky bar, info leaf beside the images', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`/en/shop/${PIECE.slug}/`);
+  await expect(page.locator('.pdp-bar')).toBeHidden();
+  await page.locator('.related').scrollIntoViewIfNeeded();
+  await expect(page.locator('.pdp-bar')).toBeHidden();
+  const g = await page.locator('.pdp-gallery').boundingBox();
+  const i = await page.locator('.pdp-info').boundingBox();
+  expect(i!.x).toBeGreaterThan(g!.x + g!.width - 1);
+});

@@ -21,3 +21,4 @@
 ## Needs house confirmation
 13. Pieces described as "gold embroidery" are tagged Zardozi (zardozi = gold embroidery). Confirm which pieces are hand zardozi by gulbur masters.
 14. Site metadata says "worldwide shipping": no source for this in lib/data.ts. Confirm or remove.
+15. Product pages show Shipping and Returns as pending ("Details to follow from the atelier") until the policies in 2 are supplied.

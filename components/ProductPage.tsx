@@ -1,42 +1,56 @@
 import Link from 'next/link';
-import { href, type Locale } from '@/lib/i18n';
-import { AddToBag } from './AddToBag';
+import { Pending } from './Pending';
+import { ProductBuy } from './ProductBuy';
+import { ProductGallery } from './ProductGallery';
 import { ProductTile } from './ProductTile';
-import { listProducts, type Product } from '@/lib/catalog';
-import { HOUSE, byCollection, img } from '@/lib/data';
+import { href, t, type Locale } from '@/lib/i18n';
+import { listCollections, listProducts, type Product } from '@/lib/catalog';
+import { CRAFT } from '@/lib/data';
 
-// Interim product page, moved from the route unchanged; Task 7 rebuilds it as the diptych.
-export function ProductPage({ product: l, lang }: { product: Product; lang: Locale }) {
-  const c = byCollection(l.collection);
-  const own = l.images.map((i) => i.src);
-  const pics = [...own, ...c.images.map(img).filter((s) => !own.includes(s))].slice(0, 4);
-  const related = listProducts({ collection: l.collection }).filter((x) => x.slug !== l.slug).slice(0, 4);
+// Diptych: left leaf the photographs, right leaf sticky info, a pomegranate fold between (desktop, from 1024px).
+export function ProductPage({ product: p, lang }: { product: Product; lang: Locale }) {
+  const d = t(lang);
+  const s = d.product;
+  const col = listCollections().find((c) => c.slug === p.collection);
+  const related = listProducts({ collection: p.collection }).filter((x) => x.slug !== p.slug).slice(0, 4);
+  const crafts = p.crafts.map((c) => (c.provisional ? s.craftTbc(c.craft) : c.craft));
+  const madeWith = p.crafts.map((c) => CRAFT.find((k) => k.title.startsWith(c.craft))).filter((k) => !!k);
 
   return (
     <>
-      <div className="pd wrap">
-        <div className="pd-pics">
-          {pics.map((s, k) => (
-            <figure key={s} className="pd-pic">
-              <img src={s} alt={k < own.length ? `${l.name}, view ${k + 1}` : `${c.title}, from the same collection`} loading={k ? 'lazy' : 'eager'} />
-            </figure>
-          ))}
+      <div className="pdp">
+        <div className="pdp-leaf">
+          {p.images.length ? <ProductGallery images={p.images} label={s.gallery(p.name)} /> : <Pending label={d.pending} block />}
+          {/* reserved for the Project 2 loupe */}
+          <div data-slot="loupe" hidden />
         </div>
-        <div className="pd-info">
-          <p className="eyebrow"><Link href={href(lang, `/collections/${c.slug}/`)}>{c.title}</Link> · {l.line}</p>
-          <h1 className="pd-h">{l.name}</h1>
-          <p className="pd-note">{l.note}</p>
-          <dl className="pd-facts">
-            <div><dt>Price</dt><dd>On request</dd></div>
-            <div><dt>Collection</dt><dd>{c.season}</dd></div>
+        <div className="pdp-info">
+          <h1 className="pdp-name">{p.name}</h1>
+          <p className="t-14">
+            {col && <><Link href={href(lang, `/collections/${col.slug}/`)}>{col.title}</Link> · </>}{p.line}
+          </p>
+          {crafts.length > 0 && <p className="t-14">{crafts.join(' · ')}</p>}
+          <p className="pdp-note">{p.note}</p>
+          {/* shortcut: every price is null today; format p.price here once the commerce API supplies one */}
+          <p className="pdp-price">{d.bag.price}</p>
+          <ProductBuy product={p} />
+          {madeWith.length > 0 && (
+            <section className="pdp-sec" aria-labelledby="made-h">
+              <h2 id="made-h" className="label">{s.madeWith}</h2>
+              {madeWith.map((k) => (
+                <p key={k.title} className="t-14"><strong>{k.title}</strong>, {k.sub}. {k.text}</p>
+              ))}
+            </section>
+          )}
+          <dl className="pdp-sec pdp-dl t-14">
+            <div><dt className="label">{s.shipping}</dt><dd><Pending label={s.detailsTbc} /></dd></div>
+            <div><dt className="label">{s.returns}</dt><dd><Pending label={s.detailsTbc} /></dd></div>
           </dl>
-          <AddToBag product={l} size={null} />
-          <p className="muted small">Or ask straight away: <a className="u" href={HOUSE.dm} target="_blank" rel="noopener">message LALI on Instagram</a>, or visit the boutique on Nukus street.</p>
         </div>
       </div>
       {related.length > 0 && (
         <section className="wrap related" aria-labelledby="rel-h">
-          <h2 id="rel-h" className="eyebrow">More from {c.title}</h2>
+          <h2 id="rel-h">{s.related}</h2>
           <div className="tiles">{related.map((r) => <ProductTile key={r.slug} product={r} lang={lang} />)}</div>
         </section>
       )}

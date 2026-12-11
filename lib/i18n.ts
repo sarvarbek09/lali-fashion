@@ -24,6 +24,19 @@ const en = {
     clear: 'Clear filters',
     none: 'No piece matches these filters.',
   },
+  product: {
+    size: 'Size',
+    sizeTbc: 'Size confirmed with the atelier after your request',
+    chooseSize: 'Choose a size',
+    // provisional crafts are inferred from the house's copy, not confirmed by it (see KNOWN_ISSUES)
+    craftTbc: (craft: string) => (craft === 'Zardozi' ? 'Gold embroidery (zardozi, to be confirmed)' : `${craft} (to be confirmed)`),
+    madeWith: 'Made with',
+    shipping: 'Shipping',
+    returns: 'Returns',
+    detailsTbc: 'Details to follow from the atelier',
+    related: 'From the same story',
+    gallery: (name: string) => `Photographs of ${name}`,
+  },
   notFound: { title: 'Page not found', body: 'This page is not in the house.', back: 'Back to LALI' },
   root: { continue: 'Continue to LALI' },
   bag: {
