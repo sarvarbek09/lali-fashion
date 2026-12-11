@@ -3,11 +3,14 @@ import { StoryStrip } from '@/components/StoryStrip';
 import { PageTurn } from '@/components/PageTurn';
 import { Pending } from '@/components/Pending';
 import { listCollections, listProducts, type Craft } from '@/lib/catalog';
-import { href, t, type Locale } from '@/lib/i18n';
+import type { Metadata } from 'next';
+import { alternates, href, t, type Locale } from '@/lib/i18n';
 import { CRAFT, HOUSE, SHOWS, img } from '@/lib/data';
 
 const BIENNALE = SHOWS.find((s) => s.img === 'p117')!;
 const craftOf = (title: string): Craft | null => (['Zardozi', 'Ikat', 'Suzani'].includes(title) ? (title as Craft) : null);
+
+export const generateMetadata = async ({ params }: PageProps<'/[lang]'>): Promise<Metadata> => ({ alternates: alternates((await params).lang as Locale, '/') });
 
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   const lang = (await params).lang as Locale;
@@ -32,7 +35,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <PageTurn count={collections.length + CRAFT.length}>
         {collections.map((c, i) => (
           <Spread
-            key={c.slug} kind="collection" id={`story-${c.slug}`} title={c.title} meta={`${c.season} · ${c.place}`} line={c.lede}
+            key={c.slug} kind="collection" id={`story-${c.slug}`} morph={`col-${c.slug}`} title={c.title} meta={`${c.season} · ${c.place}`} line={c.lede}
             image={{ src: img(c.cover), alt: s.cover(c.title) }} eager={i === 0}
             link={{ href: href(lang, `/collections/${c.slug}/`), label: s.readStory }}
           >

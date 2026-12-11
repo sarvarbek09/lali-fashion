@@ -102,7 +102,7 @@ function Wall({ ids, lang, onOpen }: { ids: string[]; lang: Locale; onOpen: (id:
 
   return (
     <>
-      <div className="ar-stage" ref={stage} tabIndex={0} aria-label={s.stage(ids.length)}>
+      <div className="ar-stage" data-lenis-prevent ref={stage} tabIndex={0} aria-label={s.stage(ids.length)}>
         {ids.map((id, i) => (
           <button key={id} className="ar-tile" data-id={id} style={{ width: TW, height: TH }} aria-label={s.enlarge(i + 1)} tabIndex={-1}>
             <img src={img(id)} alt="" loading="lazy" draggable={false} />

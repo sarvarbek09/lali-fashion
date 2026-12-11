@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { href, t, type Locale } from '@/lib/i18n';
+import { alternates, href, t, type Locale } from '@/lib/i18n';
 import { Spread } from '@/components/Spread';
 import { ProductTile } from '@/components/ProductTile';
 import { listCollections, listProducts } from '@/lib/catalog';
@@ -11,9 +11,9 @@ export const dynamicParams = false;
 export const generateStaticParams = () => listCollections().map((c) => ({ slug: c.slug }));
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/collections/[slug]'>): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, lang } = await params;
   const c = listCollections().find((x) => x.slug === slug);
-  return c ? { title: c.title, description: `${c.season}. ${c.lede}`, openGraph: { images: [img(c.cover)] } } : {};
+  return c ? { title: c.title, description: `${c.season}. ${c.lede}`, openGraph: { images: [img(c.cover)] }, alternates: alternates(lang as Locale, `/collections/${slug}/`) } : {};
 }
 
 export default async function CollectionPage({ params }: PageProps<'/[lang]/collections/[slug]'>) {
@@ -29,7 +29,7 @@ export default async function CollectionPage({ params }: PageProps<'/[lang]/coll
 
   return (
     <>
-      <Spread kind="collection" id="col-title" level={1} title={c.title} meta={`${c.season} · ${c.place}`} line={c.lede}
+      <Spread kind="collection" id="col-title" level={1} morph={`col-${c.slug}`} title={c.title} meta={`${c.season} · ${c.place}`} line={c.lede}
         image={{ src: img(c.cover), alt: s.photo(c.title, 1) }} eager>
         <div className="col-body">{c.body.map((b) => <p key={b}>{b}</p>)}</div>
       </Spread>

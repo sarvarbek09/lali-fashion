@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import BagProvider from '@/components/Shell';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { LOCALES, isLocale } from '@/lib/i18n';
+import SmoothScroll from '@/components/motion/SmoothScroll';
+import { HTML_LANG, LOCALES, isLocale } from '@/lib/i18n';
 import { fontVars } from '../fonts';
 import '../globals.css';
 
@@ -26,12 +27,13 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} className={fontVars}>
+    <html lang={HTML_LANG[lang]} className={fontVars}>
       <body>
         <BagProvider lang={lang} nav={<Header lang={lang} />}>
           <main id="main">{children}</main>
           <Footer lang={lang} />
         </BagProvider>
+        <SmoothScroll />
       </body>
     </html>
   );
