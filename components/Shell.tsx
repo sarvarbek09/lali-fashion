@@ -49,7 +49,7 @@ const subscribe = (s: () => void) => { subs.add(s); return () => { subs.delete(s
 export default function BagProvider({ children, nav, lang }: { children: React.ReactNode; nav: React.ReactNode; lang: Locale }) {
   const bag = useSyncExternalStore(subscribe, read, () => EMPTY);
   const [isOpen, setOpen] = useState(false);
-  // a link followed from the sheet lands on a new page: close it (adjusted during render, as in Nav)
+  // a link followed from the sheet lands on a new page: close it (adjusted during render)
   const path = usePathname();
   const [seen, setSeen] = useState(path);
   if (seen !== path) { setSeen(path); setOpen(false); }

@@ -102,11 +102,44 @@ h3 { font-size: var(--t-16); }
 .add { padding: 14px 24px; background: var(--pom); color: var(--ivory); }
 .add.compact { padding: 8px 12px; font-size: var(--t-14); background: none; color: var(--ink); border: 1px solid var(--ink); }
 
-/* interim: keeps the pre-rebuild header and archive usable until Task 4 replaces them */
-.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 16px var(--edge); }
-.nav-mark { color: var(--pom); letter-spacing: 0.3em; text-decoration: none; }
-.nav-links, .nav-end { display: flex; flex-wrap: wrap; gap: 16px; }
-.menu:not(.open) { display: none; }
+/* header: one flat ivory bar, bronze hairline; slides up on scroll down (JS adds .up), shown again on focus */
+.hdr { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 32px; min-height: 56px; padding-inline: var(--edge);
+  background: var(--ivory); border-bottom: 1px solid var(--bronze); transition: transform var(--d-mid) var(--ease); }
+.hdr.up:not(:focus-within) { transform: translateY(-100%); }
+.hdr-mark { text-decoration: none; }
+.hdr-links { display: none; gap: 24px; font-size: var(--t-14); }
+.hdr-links a { text-decoration: none; padding-block: 4px; border-bottom: 1px solid transparent; }
+.hdr-links a:hover, .hdr-links a[aria-current] { border-color: var(--pom); }
+.hdr-end { margin-left: auto; display: flex; gap: 20px; font-size: var(--t-14); }
+.hdr-btn { min-height: 44px; }
+@media (min-width: 768px) { .hdr-links { display: flex; } .hdr-menu { display: none; } }
+
+/* menu and search: native modal dialogs, flat ivory, no motion (the bag sheet is the only sheet that moves) */
+html:has(dialog[open]) { overflow: hidden; }
+.sheet { margin: 0; padding: 0; border: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; background: var(--ivory); color: var(--ink); }
+.sheet::backdrop { background: rgb(23 21 20 / 0.4); }
+@media (min-width: 768px) { .sheet-search { height: auto; max-height: 85dvh; border-bottom: 1px solid var(--bronze); } }
+.sheet-panel { padding: 0 var(--edge) 32px; display: grid; gap: 16px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-bottom: 1px solid var(--bronze); }
+.search-box { flex: 1; min-width: 0; padding: 8px 0; font: inherit; font-size: var(--t-20); color: var(--ink); background: none; border: 0; }
+.search-box::placeholder { color: var(--ink); opacity: 0.55; }
+.search-box::-webkit-search-cancel-button { appearance: none; } /* system-blue clear icon is off palette; Esc clears */
+.search-n:empty { display: none; }
+
+/* ledger: product rows, 56px 4:5 thumbnail, name, then line and collection */
+.ledger { list-style: none; padding: 0; }
+.ledger a { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; padding-block: 12px; border-top: 1px solid var(--stone); text-decoration: none; }
+.ledger img, .ledger .pending { grid-row: span 2; width: 56px; height: 70px; object-fit: cover; }
+.ledger-name { align-self: end; }
+.ledger-meta { align-self: start; }
+.ledger a:hover .ledger-name { text-decoration: underline; }
+
+.menu-cats, .menu-more { list-style: none; padding: 0; }
+.menu-cats a { display: flex; justify-content: space-between; align-items: baseline; padding-block: 12px; font-size: var(--t-40); text-decoration: none; border-bottom: 1px solid var(--stone); }
+.menu-more { padding-top: 16px; font-size: var(--t-20); }
+.menu-more a { display: block; padding-block: 8px; text-decoration: none; }
+
+/* interim: keeps the pre-rebuild archive usable until it is rebuilt */
 html.lock { overflow: hidden; }
 .ar-stage { position: fixed; inset: 0; z-index: 5; overflow: hidden; touch-action: none; user-select: none; background: var(--ink); }
 .ar-tile { position: absolute; left: 0; top: 0; overflow: hidden; }
