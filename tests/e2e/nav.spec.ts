@@ -6,8 +6,9 @@ const banner = (page: Page) => page.getByRole('banner');
 test('desktop categories visible and route correctly', async ({ page, isMobile }) => {
   test.skip(isMobile, 'desktop bar only');
   await page.goto('/en/');
-  const nav = banner(page).getByRole('navigation');
-  for (const [name, path] of [['Women', '/en/shop/women/'], ['Men', '/en/shop/men/'], ['Accessories', '/en/shop/accessories/'], ['Collections', '/en/collections/']]) {
+  const nav = banner(page).getByRole('navigation', { name: 'Main' });
+  for (const [name, path] of [['Women', '/en/shop/women/'], ['Men', '/en/shop/men/'], ['Accessories', '/en/shop/accessories/'], ['Collections', '/en/collections/'],
+    ['The House', '/en/house/'], ['Lali', '/en/lali/'], ['Visit', '/en/visit/']]) {
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', path);
   }
   await expect(banner(page).getByRole('button', { name: 'Menu' })).toBeHidden();
@@ -27,7 +28,7 @@ test('mobile menu opens, lists Women/Men/Accessories with counts, Esc closes and
     const n = listProducts({ gender }).length;
     await expect(sheet.getByRole('link', { name: `${name} ${n} pieces` })).toHaveAttribute('href', `/en/shop/${name.toLowerCase()}/`);
   }
-  for (const name of ['Collections', 'The House', 'Visit']) await expect(sheet.getByRole('link', { name, exact: true })).toBeVisible();
+  for (const name of ['Collections', 'The House', 'Lali', 'Visit']) await expect(sheet.getByRole('link', { name, exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(sheet).toBeHidden();
   await expect(menu).toBeFocused();
@@ -57,13 +58,34 @@ test('search "ikat" shows ledger rows linking to pieces; empty query shows nothi
   await expect(sheet).toBeHidden();
 });
 
-test('no language switcher while only en exists', async ({ page, isMobile }) => {
-  await page.goto('/en/');
-  await expect(banner(page).getByText(/^(EN|English|Language|RU|UZ)$/i)).toHaveCount(0);
+test('language switcher links to the same page in each locale and keeps the path', async ({ page, isMobile }) => {
+  await page.goto('/en/shop/women/');
+  let langs;
   if (isMobile) {
     await banner(page).getByRole('button', { name: 'Menu' }).click();
-    await expect(page.getByRole('dialog', { name: 'Menu' }).getByText(/^(EN|English|Language|RU|UZ)$/i)).toHaveCount(0);
+    langs = page.getByRole('dialog', { name: 'Menu' }).getByRole('navigation', { name: 'Language' });
+    await expect(langs.getByRole('link', { name: 'Русский' })).toHaveAttribute('href', '/ru/shop/women/');
+    await expect(langs.getByRole('link', { name: 'O‘zbekcha' })).toHaveAttribute('href', '/uz/shop/women/');
+    await expect(langs.getByRole('link', { name: 'English' })).toHaveAttribute('aria-current', 'true');
+    await langs.getByRole('link', { name: 'Русский' }).click();
+  } else {
+    langs = banner(page).getByRole('navigation', { name: 'Language' });
+    await expect(langs.getByRole('link', { name: 'Ru', exact: true })).toHaveAttribute('href', '/ru/shop/women/');
+    await expect(langs.getByRole('link', { name: 'Uz', exact: true })).toHaveAttribute('href', '/uz/shop/women/');
+    await expect(langs.getByRole('link', { name: 'En', exact: true })).toHaveAttribute('aria-current', 'true');
+    await langs.getByRole('link', { name: 'Ru', exact: true }).click();
   }
+  await expect(page).toHaveURL(/\/ru\/shop\/women\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+});
+
+test('header is transparent with ivory type over a red stage, solid ivory on a light page', async ({ page }) => {
+  await page.goto('/en/maison/');
+  await expect(banner(page)).toHaveAttribute('data-tone', 'red');
+  await expect(banner(page)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await page.goto('/en/shop/');
+  await expect(banner(page)).toHaveAttribute('data-tone', 'light');
+  await expect(banner(page)).toHaveCSS('background-color', 'rgb(240, 232, 220)');
 });
 
 test('header hides on scroll down past 140px, returns on scroll up; stays under reduced motion', async ({ page }) => {
