@@ -1,15 +1,8 @@
-import localFont from 'next/font/local';
+import { Jost, Prata } from 'next/font/google';
 
-// Archivo is the store's voice; Bodoni Moda italic is reserved for story lines.
-const serif = localFont({
-  src: [
-    { path: './fonts/bodoni-moda-latin-standard-normal.woff2', style: 'normal' },
-    { path: './fonts/bodoni-moda-latin-standard-italic.woff2', style: 'italic' },
-  ],
-  weight: '400 900',
-  variable: '--serif',
-  display: 'swap',
-});
-const sans = localFont({ src: './fonts/archivo-latin-standard-normal.woff2', weight: '100 900', variable: '--sans', display: 'swap' });
+// Prata (Didone) is the house's display voice (latin + cyrillic; it ships no latin-ext); Jost carries body and UI
+// (Uzbek o‘ g‘ use U+2018, inside the latin subset).
+const display = Prata({ weight: '400', subsets: ['latin', 'cyrillic'], variable: '--display', display: 'swap' });
+const sans = Jost({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--sans', display: 'swap' });
 
-export const fontVars = `${serif.variable} ${sans.variable}`;
+export const fontVars = `${display.variable} ${sans.variable}`;

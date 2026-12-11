@@ -177,6 +177,7 @@ export const HOUSE = {
   instagram: 'https://www.instagram.com/lalifashion/',
   home: 'https://www.instagram.com/lali_home/',
   dm: 'https://ig.me/m/lalifashion',
+  telegram: 'https://t.me/lalifashion',
   map: 'https://www.google.com/maps/search/?api=1&query=Nukus+street+32+Tashkent',
 };
 

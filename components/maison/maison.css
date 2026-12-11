@@ -1,21 +1,15 @@
 /* Spike: the show page. Red is a field, not paint; gold only through photographs and the line-work. */
 .maison {
   --red: #A21824; --m-ink: #171514; --m-ivory: #F0E8DC; --m-stone: #C8B8A5;
-  --disp: var(--m-display), 'Bodoni 72', Didot, Georgia, serif;
-  font-family: var(--m-sans), system-ui, sans-serif;
+  --disp: var(--display-f);
+  font-family: var(--sans-f);
   color: var(--m-ink);
 }
 .maison :focus-visible { outline: 2px solid var(--m-ink); box-shadow: 0 0 0 4px var(--m-ivory); outline-offset: 2px; }
 .maison img { width: 100%; }
 
-/* language switch: a real button group, fixed, quiet */
-.m-langs { position: fixed; left: var(--edge); bottom: 16px; z-index: 45; display: flex; background: var(--m-ivory); border: 1px solid var(--m-ink); }
-.m-langs button { min-width: 44px; min-height: 40px; padding: 0 10px; font-size: 13px; letter-spacing: 0.02em; }
-.m-langs button + button { border-left: 1px solid var(--m-ink); }
-.m-langs button[aria-pressed='true'] { background: var(--m-ink); color: var(--m-ivory); }
-
 /* 1. opening */
-.m-open { background: var(--red); color: var(--m-ivory); margin-top: -57px; } /* run under the site header */
+.m-open { background: var(--red); color: var(--m-ivory); } /* runs under the site header (.under) */
 .m-stick { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }
 .m-ap { position: absolute; inset: 0; clip-path: inset(11% 33% 26% 33%); }
 .m-ap img { height: 100%; object-fit: cover; object-position: 50% 30%; }
@@ -28,9 +22,8 @@
 .m-open-meta p:first-child { font-family: var(--disp); font-size: 17px; }
 @media (min-width: 900px) {
   .m-ap { clip-path: inset(13% 41% 13% 41%); }
-  .m-open-meta { padding-left: 190px; } /* clear the fixed language switch */
 }
-@media (max-width: 899px) { .m-open-meta { bottom: 72px; flex-direction: column; } }
+@media (max-width: 899px) { .m-open-meta { bottom: 32px; flex-direction: column; } }
 @media (prefers-reduced-motion: no-preference) {
   .m-open { height: 250svh; }
   .m-open .m-stick { position: sticky; top: 0; height: 100svh; }
@@ -68,7 +61,7 @@
 .m-quote blockquote::before { content: '\201C'; position: absolute; left: -0.08em; top: -0.62em; font-size: 4.4em; line-height: 1; color: var(--red); z-index: 0; }
 .m-quote blockquote p { position: relative; }
 .m-quote blockquote p + p { margin-top: 0.8em; padding-left: 2.2em; }
-.m-quote figcaption { margin-top: 2.6em; display: flex; align-items: center; gap: 16px; font: 400 15px/1.4 var(--m-sans), sans-serif; color: var(--m-stone); }
+.m-quote figcaption { margin-top: 2.6em; display: flex; align-items: center; gap: 16px; font: 400 15px/1.4 var(--sans-f); color: var(--m-stone); }
 .m-quote figcaption::before { content: ''; width: 56px; height: 1px; background: var(--m-stone); }
 
 /* 4. the runway */

@@ -1,14 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ALT, MAISON_LANGS, SHOW, type MaisonLang } from '@/lib/maison';
+import { ALT, SHOW, type MaisonLang } from '@/lib/maison';
+import { loadGsap } from '../motion/gsap';
 import './maison.css';
 
 type Piece = { name: string; line: string; href: string; img: string | null };
 
 const LOOKS = ['look-1', 'look-2', 'look-3', 'look-4', 'look-5', 'look-6', 'look-7', 'look-8'];
-const LANG_ATTR: Record<MaisonLang, string> = { en: 'en', ru: 'ru', uz: 'uz-Latn' };
 
 function Photo({ k, lang, sizes, className, eager }: { k: string; lang: MaisonLang; sizes: string; className?: string; eager?: boolean }) {
   return (
@@ -27,18 +27,9 @@ function Photo({ k, lang, sizes, className, eager }: { k: string; lang: MaisonLa
   );
 }
 
-export default function Maison({ className, pieces }: { className: string; pieces: Piece[] }) {
-  const [lang, setLang] = useState<MaisonLang>('en');
+export default function Maison({ className, pieces, lang }: { className: string; pieces: Piece[]; lang: MaisonLang }) {
   const root = useRef<HTMLDivElement>(null);
   const s = SHOW[lang];
-
-  // <html lang> follows the page switch while this page is mounted
-  useEffect(() => {
-    const html = document.documentElement;
-    const prev = html.lang;
-    html.lang = LANG_ATTR[lang];
-    return () => { html.lang = prev; };
-  }, [lang]);
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // final states are the CSS defaults
@@ -47,14 +38,8 @@ export default function Maison({ className, pieces }: { className: string; piece
     let cleanup = () => {};
 
     (async () => {
-      const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis')]);
+      const { gsap } = await loadGsap(); // ScrollTrigger is registered there; smooth scroll comes from the site's SmoothScroll
       if (dead) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const lenis = new Lenis({ lerp: 0.1 });
-      lenis.on('scroll', ScrollTrigger.update);
-      const tick = (t: number) => lenis.raf(t * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
 
       const mm = gsap.matchMedia();
       const q = (sel: string) => el.querySelector(sel) as HTMLElement;
@@ -119,8 +104,6 @@ export default function Maison({ className, pieces }: { className: string; piece
 
       cleanup = () => {
         mm.revert();
-        gsap.ticker.remove(tick);
-        lenis.destroy();
         lines?.destroy();
         removeEventListener('load', startLines);
       };
@@ -131,13 +114,7 @@ export default function Maison({ className, pieces }: { className: string; piece
 
   return (
     <div ref={root} className={`maison ${className}`}>
-      <div className="m-langs" role="group" aria-label={s.language}>
-        {MAISON_LANGS.map((l) => (
-          <button key={l.code} type="button" aria-pressed={l.code === lang} lang={LANG_ATTR[l.code]} onClick={() => setLang(l.code)}>{l.label}</button>
-        ))}
-      </div>
-
-      <section className="m-open">
+      <section className="m-open under" data-tone="red">
         <div className="m-stick">
           <div className="m-ap"><Photo k="aperture" lang={lang} sizes="100vw" eager /></div>
           <h1 className="m-title">{s.title}</h1>
@@ -159,14 +136,14 @@ export default function Maison({ className, pieces }: { className: string; piece
         </div>
       </section>
 
-      <section className="m-quote">
+      <section className="m-quote" data-tone="dark">
         <figure>
           <blockquote>{s.quote.map((p) => <p key={p}>{p}</p>)}</blockquote>
           <figcaption>{s.quoteBy}</figcaption>
         </figure>
       </section>
 
-      <section className="m-runway">
+      <section className="m-runway" data-tone="red">
         <div className="m-stage">
           <ol className="m-looks">
             {LOOKS.map((k, i) => (
