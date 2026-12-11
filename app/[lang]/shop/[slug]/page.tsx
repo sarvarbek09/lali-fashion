@@ -1,20 +1,22 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import TLink from '@/components/TLink';
+import Link from 'next/link';
+import { href, type Locale } from '@/lib/i18n';
 import { Card, SaveButton } from '@/components/Shop';
 import { HOUSE, LOOKS, byCollection, img } from '@/lib/data';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOOKS.map((l) => ({ slug: l.slug }));
 
-export async function generateMetadata({ params }: PageProps<'/shop/[slug]'>): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<'/[lang]/shop/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
   const l = LOOKS.find((x) => x.slug === slug);
   return l ? { title: l.name, description: l.note, openGraph: { images: [img(l.images[0])] } } : {};
 }
 
-export default async function Product({ params }: PageProps<'/shop/[slug]'>) {
-  const { slug } = await params;
+export default async function Product({ params }: PageProps<'/[lang]/shop/[slug]'>) {
+  const { slug, lang: lg } = await params;
+  const lang = lg as Locale;
   const l = LOOKS.find((x) => x.slug === slug);
   if (!l) notFound();
   const c = byCollection(l.collection);
@@ -32,14 +34,12 @@ export default async function Product({ params }: PageProps<'/shop/[slug]'>) {
           ))}
         </div>
         <div className="pd-info">
-          <p className="eyebrow"><TLink className="u" href={`/collections/${c.slug}/`}>{c.title}</TLink> · {l.line}</p>
+          <p className="eyebrow"><Link href={href(lang, `/collections/${c.slug}/`)}>{c.title}</Link> · {l.line}</p>
           <h1 className="pd-h">{l.name}</h1>
           <p className="pd-note">{l.note}</p>
           <dl className="pd-facts">
             <div><dt>Price</dt><dd>On request</dd></div>
             <div><dt>Collection</dt><dd>{c.season}</dd></div>
-            <div><dt>Made in</dt><dd>Central Asia, by the LALI ateliers</dd></div>
-            <div><dt>Shipping</dt><dd>Worldwide, from Tashkent</dd></div>
           </dl>
           <SaveButton slug={l.slug} name={l.name} />
           <p className="muted small">Or ask straight away: <a className="u" href={HOUSE.dm} target="_blank" rel="noopener">message LALI on Instagram</a>, or visit the boutique on Nukus street.</p>
@@ -48,7 +48,7 @@ export default async function Product({ params }: PageProps<'/shop/[slug]'>) {
       {related.length > 0 && (
         <section className="wrap related" aria-labelledby="rel-h">
           <h2 id="rel-h" className="eyebrow">More from {c.title}</h2>
-          <div className="grid-shop">{related.map((r, k) => <Card key={r.slug} l={r} i={k} />)}</div>
+          <div className="grid-shop">{related.map((r, k) => <Card key={r.slug} l={r} i={k} lang={lang} />)}</div>
         </section>
       )}
     </>

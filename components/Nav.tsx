@@ -2,24 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import TLink from './TLink';
+import Link from 'next/link';
 import { useShell } from './Shell';
+import { href, t, type Locale } from '@/lib/i18n';
 
-const LINKS = [
-  ['/collections/', 'Collections'],
-  ['/shop/', 'Shop'],
-  ['/archive/', 'Archive'],
-  ['/house/', 'The House'],
-  ['/visit/', 'Visit'],
-];
-
-export default function Nav() {
+export default function Nav({ lang }: { lang: Locale }) {
+  const s = t(lang);
+  const LINKS = (['collections', 'shop', 'archive', 'house', 'visit'] as const).map((k) => [href(lang, `/${k}/`), s.nav[k]]);
   const path = usePathname();
   const { list, openList } = useShell();
   const [open, setOpen] = useState(false);
   const [hide, setHide] = useState(false);
 
-  useEffect(() => setOpen(false), [path]);
+  // close the menu on navigation (state adjusted during render, not in an effect)
+  const [seen, setSeen] = useState(path);
+  if (seen !== path) { setSeen(path); setOpen(false); }
   useEffect(() => {
     let last = 0;
     const on = () => {
@@ -42,12 +39,12 @@ export default function Nav() {
 
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">{s.skip}</a>
       <header className={`nav${hide && !open ? ' up' : ''}${open ? ' open' : ''}`}>
-        <TLink href="/" className="nav-mark" aria-label="LALI, home">LALI</TLink>
+        <Link href={href(lang, '/')} className="nav-mark" aria-label="LALI, home">LALI</Link>
         <nav className="nav-links" aria-label="Main">
           {LINKS.map(([h, t]) => (
-            <TLink key={h} href={h} className={path.startsWith(h) ? 'u on' : 'u'}>{t}</TLink>
+            <Link key={h} href={h} className={path.startsWith(h) ? 'u on' : 'u'}>{t}</Link>
           ))}
         </nav>
         <div className="nav-end">
@@ -57,10 +54,10 @@ export default function Nav() {
       </header>
       <div id="menu" className={open ? 'menu open' : 'menu'} aria-hidden={!open}>
         <nav aria-label="Menu">
-          {[['/', 'Home'], ...LINKS].map(([h, t], i) => (
-            <TLink key={h} href={h} tabIndex={open ? 0 : -1} style={{ transitionDelay: open ? `${0.08 + i * 0.05}s` : '0s' }}>
+          {[[href(lang, '/'), s.nav.home], ...LINKS].map(([h, t], i) => (
+            <Link key={h} href={h} tabIndex={open ? 0 : -1} style={{ transitionDelay: open ? `${0.08 + i * 0.05}s` : '0s' }}>
               <span className="menu-n">0{i + 1}</span>{t}
-            </TLink>
+            </Link>
           ))}
         </nav>
       </div>

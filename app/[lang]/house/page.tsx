@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Parallax, Reveal } from '@/components/Motion';
 import { CRAFT, PRESS, SHOWS, img } from '@/lib/data';
 
 export const metadata: Metadata = { title: 'The House', description: 'LALI Fashion House in Tashkent: the designer Lali Fazylova, the crafts behind the clothes, and the shows from Moscow to Paris and Urumqi.' };
@@ -9,9 +8,9 @@ export default function House() {
     <>
       <section className="house-hero wrap page-top">
         <p className="eyebrow">LALI Fashion House · Tashkent</p>
-        <Reveal as="h1" text="Old needlework, worn now." className="page-h" />
+        <h1>Old needlework, worn now.</h1>
         <div className="house-split">
-          <Parallax src={img('p148')} alt="An embroiderer stitching flowers in coloured thread" className="house-pic" />
+          <img src={img('p148')} alt="An embroiderer stitching flowers in coloured thread" />
           <div className="house-text">
             <p className="lead">LALI is the Tashkent fashion house of designer Lali Fazylova, making couture and ready-to-wear for women and men, and textiles for the home under LALI Home.</p>
             <p>The house says its first aim is to support and revive the craft and textile heritage of Uzbekistan, with sustainable production in its ateliers and workshops. Its research into old sewing techniques, lost patterns and cuts has made the house a place to experiment with the sewing traditions of the East.</p>
@@ -25,7 +24,7 @@ export default function House() {
         <div className="hc-grid">
           {CRAFT.map((c) => (
             <article key={c.title}>
-              <Parallax src={img(c.img)} alt={c.sub} className="hc-pic" />
+              <img src={img(c.img)} alt={c.sub} loading="lazy" />
               <h3>{c.title}</h3>
               <p className="muted">{c.text}</p>
             </article>

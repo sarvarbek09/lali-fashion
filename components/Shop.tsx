@@ -1,24 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import TLink from './TLink';
+import Link from 'next/link';
 import { useShell } from './Shell';
+import { href, type Locale } from '@/lib/i18n';
 import { LOOKS, byCollection, img, type Line, type Look } from '@/lib/data';
 
 const LINES: ('All' | Line)[] = ['All', 'Couture', 'Ready-to-wear', 'Menswear', 'Accessories'];
 
-export function Card({ l, i }: { l: Look; i: number }) {
+export function Card({ l, i, lang }: { l: Look; i: number; lang: Locale }) {
   const { list, toggle } = useShell();
   const saved = list.includes(l.slug);
   return (
     <article className="card" style={{ ['--i' as string]: i % 4 }}>
-      <TLink href={`/shop/${l.slug}/`} className="card-media" data-cursor="View">
+      <Link href={href(lang, `/shop/${l.slug}/`)} className="card-media">
         <img src={img(l.images[0])} alt={l.name} loading="lazy" />
         {l.images[1] && <img className="card-alt" src={img(l.images[1])} alt="" loading="lazy" />}
-      </TLink>
+      </Link>
       <div className="card-body">
         <div>
-          <h3><TLink href={`/shop/${l.slug}/`}>{l.name}</TLink></h3>
+          <h3><Link href={href(lang, `/shop/${l.slug}/`)}>{l.name}</Link></h3>
           <p className="muted small">{l.line} · {byCollection(l.collection).title}</p>
         </div>
         <button className={saved ? 'save on' : 'save'} aria-pressed={saved} onClick={() => toggle(l.slug)} aria-label={saved ? `Remove ${l.name} from list` : `Add ${l.name} to list`}>
@@ -29,7 +30,7 @@ export function Card({ l, i }: { l: Look; i: number }) {
   );
 }
 
-export default function Shop() {
+export default function Shop({ lang }: { lang: Locale }) {
   const [line, setLine] = useState<'All' | Line>('All');
   const items = line === 'All' ? LOOKS : LOOKS.filter((l) => l.line === line);
   return (
@@ -42,7 +43,7 @@ export default function Shop() {
         ))}
       </div>
       <div className="grid-shop" key={line}>
-        {items.map((l, i) => <Card key={l.slug} l={l} i={i} />)}
+        {items.map((l, i) => <Card key={l.slug} l={l} i={i} lang={lang} />)}
       </div>
     </>
   );

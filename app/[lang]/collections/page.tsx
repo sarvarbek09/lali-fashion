@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
-import CollectionIndex from '@/components/CollectionIndex';
-import { Reveal } from '@/components/Motion';
-import TLink from '@/components/TLink';
-import { COLLABS, img } from '@/lib/data';
+import Link from 'next/link';
+import { href, type Locale } from '@/lib/i18n';
+import { COLLABS, COLLECTIONS, img } from '@/lib/data';
 
 export const metadata: Metadata = { title: 'Collections', description: 'LALI collections, from the Gold of Bukhara couture shown in Paris to Melancholia and Spring–Summer 2026.' };
 
-export default function Collections() {
+export default async function Collections({ params }: PageProps<'/[lang]/collections'>) {
+  const lang = (await params).lang as Locale;
   return (
     <div className="page-top wrap">
       <p className="eyebrow">2024 — 2026</p>
-      <Reveal as="h1" text="Collections" className="page-h" />
-      <CollectionIndex />
+      <h1>Collections</h1>
+      <ul>
+        {COLLECTIONS.map((c) => (
+          <li key={c.slug}><Link href={href(lang, `/collections/${c.slug}/`)}>{c.title}</Link> · {c.season}</li>
+        ))}
+      </ul>
       <section className="collabs" aria-labelledby="collab-h">
         <h2 id="collab-h" className="eyebrow">Collaborations</h2>
         <div className="collab-grid">
@@ -23,7 +27,7 @@ export default function Collections() {
             </article>
           ))}
         </div>
-        <p className="muted small">More of the house on <TLink className="u" href="/archive/">the archive wall</TLink>.</p>
+        <p className="muted small">More of the house on <Link href={href(lang, '/archive/')}>the archive wall</Link>.</p>
       </section>
     </div>
   );

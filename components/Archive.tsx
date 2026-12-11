@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { img } from '@/lib/data';
-import { useShell, reduced } from './Shell';
+import { reduced } from './Shell';
 
 // Endless archive wall: drag (or wheel / arrow keys) to pan in any direction; tiles wrap around.
 // Velocity carries on after release, and tiles stretch slightly along the direction of travel.
@@ -11,11 +11,9 @@ const COLS = 9, TW = 230, TH = 300, GAP = 22;
 export default function Archive({ ids }: { ids: string[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const { lenis } = useShell();
   const rows = Math.ceil(ids.length / COLS);
 
   useEffect(() => {
-    lenis()?.stop();
     document.documentElement.classList.add('lock');
     const st = stage.current!;
     const tiles = [...st.querySelectorAll<HTMLElement>('.ar-tile')];
@@ -69,9 +67,8 @@ export default function Archive({ ids }: { ids: string[] }) {
       st.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up);
       st.removeEventListener('wheel', wheel); st.removeEventListener('click', click); st.removeEventListener('keydown', key);
       document.documentElement.classList.remove('lock');
-      lenis()?.start();
     };
-  }, [rows, lenis]);
+  }, [rows]);
 
   useEffect(() => {
     if (!open) return;
@@ -82,9 +79,9 @@ export default function Archive({ ids }: { ids: string[] }) {
 
   return (
     <>
-      <div className="ar-stage" ref={stage} data-cursor="Drag" tabIndex={0} aria-label={`Archive of ${ids.length} photographs. Drag, scroll or use the arrow keys to move; click a photograph, or press Enter for the one in the centre, to enlarge it.`}>
+      <div className="ar-stage" ref={stage} tabIndex={0} aria-label={`Archive of ${ids.length} photographs. Drag, scroll or use the arrow keys to move; click a photograph, or press Enter for the one in the centre, to enlarge it.`}>
         {ids.map((id) => (
-          <button key={id} className="ar-tile" data-id={id} data-cursor="Open" style={{ width: TW, height: TH }} aria-label="Enlarge photograph" tabIndex={-1}>
+          <button key={id} className="ar-tile" data-id={id} style={{ width: TW, height: TH }} aria-label="Enlarge photograph" tabIndex={-1}>
             <img src={img(id)} alt="" loading="lazy" draggable={false} />
           </button>
         ))}
