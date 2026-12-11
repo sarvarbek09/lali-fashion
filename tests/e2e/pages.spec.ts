@@ -101,3 +101,22 @@ test('visit: address, map in new tab, hours pending, email, Instagram', async ({
   await expect(main.getByRole('link', { name: HOUSE.email })).toBeVisible();
   await expect(main.getByRole('link', { name: '@lalifashion' })).toBeVisible();
 });
+
+test('archive grid lightbox: Esc closes and focus returns to the opener; page scroll locked while open', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en/archive/');
+  const opener = page.getByRole('button', { name: 'Enlarge photograph 5', exact: true });
+  await opener.click();
+  const box = page.getByRole('dialog', { name: 'LALI photograph from the archive' });
+  await expect(box).toBeVisible();
+  await expect(box.getByRole('button', { name: 'Close' })).toBeFocused();
+  await expect(page.locator('html')).toHaveCSS('overflow', 'hidden');
+  // the page behind a modal dialog is inert: Tab never lands on a page control (it may leave for the browser chrome, i.e. body)
+  for (let k = 0; k < 3; k++) {
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => { const a = document.activeElement; return !a || a === document.body || !!a.closest('dialog'); })).toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(box).toBeHidden();
+  await expect(opener).toBeFocused();
+});

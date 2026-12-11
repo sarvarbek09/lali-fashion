@@ -66,7 +66,7 @@ const en = {
     count: (n: number) => `${n} photographs`,
     drag: 'drag to explore',
     stage: (n: number) => `Archive of ${n} photographs. Drag, scroll or use the arrow keys to move; click a photograph, or press Enter for the one in the centre, to enlarge it.`,
-    enlarge: 'Enlarge photograph',
+    enlarge: (n: number) => `Enlarge photograph ${n}`,
     photo: 'LALI photograph from the archive',
   },
   visit: {

@@ -30,4 +30,4 @@ Rough balance 55 / 25 / 12 / 8 (ivory / ink / pomegranate / others), per page, n
 
 ## Current codebase (as of 2026-12-11)
 Next.js 16.5.1 static export, React 19.3, GSAP (homepage page turn only; Lenis, three and the WebGL hero are removed). Pages: home (diptych spreads), shop + 41 product pages, bag (order request by email/Instagram, no prices), collections (6), house, visit, archive (121 photos). Playwright e2e (desktop + mobile) and Vitest. No backend.
-The data layer (lib/data.ts) and photography are reusable; the layout is the one the brief says not to reuse.
+The data layer (lib/data.ts) and photography are reusable.

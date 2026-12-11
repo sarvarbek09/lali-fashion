@@ -151,7 +151,9 @@ html.lock { overflow: hidden; }
 .ar-tile { position: absolute; left: 0; top: 0; overflow: hidden; }
 .ar-tile img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .ar-hud { position: fixed; inset: auto var(--edge) 24px; z-index: 6; display: flex; justify-content: space-between; color: var(--ivory); pointer-events: none; }
-.ar-light { position: fixed; inset: 0; z-index: 140; background: rgb(23 21 20 / 0.92); color: var(--ivory); display: grid; place-items: center; gap: 16px; padding: 40px var(--edge); }
+.ar-light { margin: 0; border: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; background: rgb(23 21 20 / 0.92); color: var(--ivory); padding: 40px var(--edge); }
+.ar-light[open] { display: grid; place-items: center; align-content: center; gap: 16px; }
+.ar-light::backdrop { background: transparent; }
 .ar-light img { max-height: 78vh; width: auto; }
 .ar-light button { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 .ar-light :focus-visible { outline-color: var(--ivory); }

@@ -15,32 +15,27 @@ export default function Archive({ ids, lang }: { ids: string[]; lang: Locale }) 
   const wall = useSyncExternalStore(sub, () => matchMedia(Q).matches, () => false);
   const [open, setOpen] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
-    addEventListener('keydown', esc);
-    return () => removeEventListener('keydown', esc);
-  }, [open]);
+  // native modal dialog: Esc, focus trap, focus back to the opener on close, page scroll locked by html:has(dialog[open])
+  const dlg = useRef<HTMLDialogElement>(null);
+  useEffect(() => { if (open && !dlg.current!.open) dlg.current!.showModal(); }, [open]);
 
   return (
     <>
       {wall ? <Wall ids={ids} lang={lang} onOpen={setOpen} /> : (
         <ul className="ar-grid">
-          {ids.map((id) => (
+          {ids.map((id, i) => (
             <li key={id}>
-              <button aria-label={s.enlarge} onClick={() => setOpen(id)}>
+              <button aria-label={s.enlarge(i + 1)} onClick={() => setOpen(id)}>
                 <img src={img(id)} alt="" width={400} height={500} loading="lazy" />
               </button>
             </li>
           ))}
         </ul>
       )}
-      {open && (
-        <div className="ar-light" role="dialog" aria-modal="true" aria-label={s.photo} onClick={() => setOpen(null)}>
-          <img src={img(open)} alt={s.photo} />
-          <button autoFocus onClick={() => setOpen(null)}>{t(lang).nav.close}</button>
-        </div>
-      )}
+      <dialog ref={dlg} className="ar-light" aria-label={s.photo} onClose={() => setOpen(null)} onClick={() => dlg.current!.close()}>
+        {open && <img src={img(open)} alt={s.photo} />}
+        <button autoFocus>{t(lang).nav.close}</button>
+      </dialog>
     </>
   );
 }
@@ -108,8 +103,8 @@ function Wall({ ids, lang, onOpen }: { ids: string[]; lang: Locale; onOpen: (id:
   return (
     <>
       <div className="ar-stage" ref={stage} tabIndex={0} aria-label={s.stage(ids.length)}>
-        {ids.map((id) => (
-          <button key={id} className="ar-tile" data-id={id} style={{ width: TW, height: TH }} aria-label={s.enlarge} tabIndex={-1}>
+        {ids.map((id, i) => (
+          <button key={id} className="ar-tile" data-id={id} style={{ width: TW, height: TH }} aria-label={s.enlarge(i + 1)} tabIndex={-1}>
             <img src={img(id)} alt="" loading="lazy" draggable={false} />
           </button>
         ))}
