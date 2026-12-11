@@ -1,61 +1,56 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { href, type Locale } from '@/lib/i18n';
+import { href, t, type Locale } from '@/lib/i18n';
+import { Spread } from '@/components/Spread';
 import { ProductTile } from '@/components/ProductTile';
-import { listProducts } from '@/lib/catalog';
-import { COLLECTIONS, img } from '@/lib/data';
+import { listCollections, listProducts } from '@/lib/catalog';
+import { img } from '@/lib/data';
 
 export const dynamicParams = false;
-export const generateStaticParams = () => COLLECTIONS.map((c) => ({ slug: c.slug }));
+export const generateStaticParams = () => listCollections().map((c) => ({ slug: c.slug }));
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/collections/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
-  const c = COLLECTIONS.find((x) => x.slug === slug);
+  const c = listCollections().find((x) => x.slug === slug);
   return c ? { title: c.title, description: `${c.season}. ${c.lede}`, openGraph: { images: [img(c.cover)] } } : {};
 }
 
 export default async function CollectionPage({ params }: PageProps<'/[lang]/collections/[slug]'>) {
   const { slug, lang: l } = await params;
   const lang = l as Locale;
-  const i = COLLECTIONS.findIndex((c) => c.slug === slug);
+  const s = t(lang).collections;
+  const all = listCollections();
+  const i = all.findIndex((c) => c.slug === slug);
   if (i < 0) notFound();
-  const c = COLLECTIONS[i];
-  const next = COLLECTIONS[(i + 1) % COLLECTIONS.length];
-  const looks = listProducts({ collection: c.slug });
+  const c = all[i];
+  const next = all[(i + 1) % all.length];
+  const pieces = listProducts({ collection: c.slug });
 
   return (
     <>
-      <section className="col-hero">
-        <img src={img(c.cover)} alt={`${c.title}, ${c.season}`} />
-        <div className="col-hero-copy wrap">
-          <p className="eyebrow">{c.season} · {c.place}</p>
-          <h1>{c.title}</h1>
-        </div>
-      </section>
+      <Spread kind="collection" id="col-title" level={1} title={c.title} meta={`${c.season} · ${c.place}`} line={c.lede}
+        image={{ src: img(c.cover), alt: s.photo(c.title, 1) }} eager>
+        <div className="col-body">{c.body.map((b) => <p key={b}>{b}</p>)}</div>
+      </Spread>
 
-      <section className="col-intro wrap">
-        <p>{c.lede}</p>
-        <div>{c.body.map((b) => <p key={b}>{b}</p>)}</div>
-      </section>
-
-      <section className="col-grid wrap" aria-label={`${c.title} photographs`}>
-        {c.images.slice(1).map((s, k) => (
-          <img key={s} src={img(s)} alt={`${c.title}, look ${k + 2}`} loading="lazy" />
+      {/* rhythm: two 4:5 pairs, then one full-width frame (CSS nth-child); no parallax */}
+      <section className="wrap col-photos" aria-label={s.photos(c.title)}>
+        {c.images.filter((x) => x !== c.cover).map((x, k) => (
+          <img key={x} src={img(x)} alt={s.photo(c.title, k + 2)} width={800} height={1000} loading="lazy" />
         ))}
       </section>
 
-      {looks.length > 0 && (
-        <section className="wrap col-shop" aria-labelledby="cs-h">
-          <h2 id="cs-h" className="eyebrow">Pieces from {c.title}</h2>
-          <div className="tiles">{looks.map((p) => <ProductTile key={p.slug} product={p} lang={lang} />)}</div>
+      {pieces.length > 0 && (
+        <section className="wrap col-pieces" aria-labelledby="cp-h">
+          <h2 id="cp-h" className="t-20">{s.pieces(c.title)}</h2>
+          <div className="tiles">{pieces.map((p, k) => <ProductTile key={p.slug} product={p} lang={lang} index={k + 4} />)}</div>
         </section>
       )}
 
-      <Link href={href(lang, `/collections/${next.slug}/`)} className="col-next">
-        <img src={img(next.cover)} alt="" loading="lazy" />
-        <span className="eyebrow">Next collection</span>
-        <span className="col-next-t">{next.title}</span>
+      <Link href={href(lang, `/collections/${next.slug}/`)} className="wrap col-next">
+        <span className="label">{s.next}</span>
+        <span className="t-40">{next.title}</span>
       </Link>
     </>
   );

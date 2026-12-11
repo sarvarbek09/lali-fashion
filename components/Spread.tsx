@@ -4,16 +4,17 @@ import { href, t, type Locale } from '@/lib/i18n';
 import type { Product } from '@/lib/catalog';
 
 /** One diptych spread: story leaf (ink) on the left, shop leaf (ivory) on the right. Server-rendered; PageTurn only adds classes. */
-export function Spread({ kind, id, title, meta, line, image, eager = false, link, children }: {
-  kind: 'collection' | 'craft'; id: string; title: string; meta: string; line: string;
+export function Spread({ kind, id, title, meta, line, image, eager = false, link, level = 2, children }: {
+  kind: 'collection' | 'craft'; id: string; title: string; meta: string; line: string; level?: 1 | 2;
   image: { src: string; alt: string }; eager?: boolean; link?: { href: string; label: string }; children: React.ReactNode;
 }) {
+  const H = level === 1 ? 'h1' : 'h2';
   return (
     <article className="spread" data-kind={kind} aria-labelledby={id}>
       <div className="leaf-l">
         <img src={image.src} alt={image.alt} width={800} height={1000} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
         <div className="leaf-text">
-          <h2 id={id} className="t-28">{title}</h2>
+          <H id={id} className="t-28">{title}</H>
           <p className="t-14">{meta}</p>
           <p className="story">{line}</p>
           {link && <Link href={link.href}>{link.label}</Link>}

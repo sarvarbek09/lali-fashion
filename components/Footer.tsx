@@ -1,26 +1,29 @@
 import Link from 'next/link';
-import { href, type Locale } from '@/lib/i18n';
+import { href, t, type Locale } from '@/lib/i18n';
 import { HOUSE } from '@/lib/data';
 
+// Ink band. The category links double as the no-JS route to the shop on mobile (the menu sheet needs JS).
 export default function Footer({ lang }: { lang: Locale }) {
+  const s = t(lang);
+  const links: [string, string][] = [
+    ['/shop/women/', s.nav.women], ['/shop/men/', s.nav.men], ['/shop/accessories/', s.nav.accessories],
+    ['/collections/', s.nav.collections], ['/house/', s.nav.house], ['/visit/', s.nav.visit], ['/archive/', s.nav.archive],
+  ];
   return (
-    <footer className="footer">
-      <div className="wrap">
-        <div className="ft-top">
-          <p className="ft-big">Visit the atelier<br /><em>on Nukus street.</em></p>
-          <Link className="btn" href={href(lang, '/visit/')}>Plan a visit</Link>
-        </div>
-        <div className="ft-cols">
-          <div><p className="eyebrow">House</p><Link className="u" href={href(lang, '/house/')}>About LALI</Link><Link className="u" href={href(lang, '/collections/')}>Collections</Link><Link className="u" href={href(lang, '/archive/')}>Archive</Link></div>
-          <div><p className="eyebrow">Shop</p><Link className="u" href={href(lang, '/shop/')}>All pieces</Link><a className="u" href={HOUSE.dm} target="_blank" rel="noopener">Order on Instagram</a><a className="u" href={`mailto:${HOUSE.email}`}>{HOUSE.email}</a></div>
-          <div><p className="eyebrow">Follow</p><a className="u" href={HOUSE.instagram} target="_blank" rel="noopener">@lalifashion</a><a className="u" href={HOUSE.home} target="_blank" rel="noopener">@lali_home</a></div>
-          <div><p className="eyebrow">Boutique</p><p>{HOUSE.address}</p><a className="u" href={HOUSE.map} target="_blank" rel="noopener">Get directions</a></div>
-        </div>
-        <p className="ft-mark" aria-hidden="true">LALI</p>
-        <div className="ft-base">
-          <span>© LALI Fashion House, Tashkent</span>
-          <span>Photographs: LALI, from @lalifashion</span>
-        </div>
+    <footer className="ft">
+      <div className="wrap ft-in">
+        <address className="ft-house">
+          <span>{HOUSE.address}</span>
+          <a href={`mailto:${HOUSE.email}`}>{HOUSE.email}</a>
+          <a href={HOUSE.instagram} target="_blank" rel="noopener">@lalifashion</a>
+        </address>
+        <nav aria-label={s.footer.nav}>
+          <ul className="ft-links">
+            {links.map(([p, label]) => <li key={p}><Link href={href(lang, p)}>{label}</Link></li>)}
+          </ul>
+        </nav>
+        <p className="ft-note t-14">{s.footer.shipping}</p>
+        <p className="ft-base t-12">{s.footer.credit}</p>
       </div>
     </footer>
   );

@@ -29,5 +29,5 @@ Rough balance 55 / 25 / 12 / 8 (ivory / ink / pomegranate / others), per page, n
 - The house publishes no prices.
 
 ## Current codebase (as of 2026-12-11)
-Next.js 16.5.1 static export, React 19.3, GSAP, Lenis, three. Pages: home, collections (6), shop (41 pieces, enquiry list by email/Instagram, no prices), archive (121 photos), house, visit. Uncommitted. No tests, no backend, node_modules not installed.
+Next.js 16.5.1 static export, React 19.3, GSAP (homepage page turn only; Lenis, three and the WebGL hero are removed). Pages: home (diptych spreads), shop + 41 product pages, bag (order request by email/Instagram, no prices), collections (6), house, visit, archive (121 photos). Playwright e2e (desktop + mobile) and Vitest. No backend.
 The data layer (lib/data.ts) and photography are reusable; the layout is the one the brief says not to reuse.
