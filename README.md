@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LALI — website
 
-## Getting Started
+Next.js 16 (App Router, static export), GSAP + ScrollTrigger, Lenis, Three.js and a raw WebGL hero shader.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Deploy `out/` to any static host, or push the repo to Vercel (it detects Next.js). Before launch set the real domain so share images get absolute URLs:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.uz npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
 
-## Learn More
+| Route | What it is |
+|---|---|
+| `/` | Preloader, zardozi WebGL hero (3 campaigns, stitched in gold, pointer lifts the thread), scroll-velocity marquee, collection index with a WebGL hover image, scrubbed quote, pinned horizontal lookbook, crafts, shows |
+| `/collections/` + 6 collection pages | Editorial grids with parallax, pieces from the collection, "next collection" transition |
+| `/shop/` + 41 piece pages | Filter by line, enquiry list (saved in the browser), send by email or Instagram; prices on request |
+| `/archive/` | Endless drag wall of 121 photographs with inertia and lightbox |
+| `/house/`, `/visit/` | About, crafts, timeline, press; address and contacts |
 
-To learn more about Next.js, take a look at the following resources:
+## Content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All text and photos live in `lib/data.ts` and `public/img/`. Photographs come from @lalifashion and were captured at screen size (about 500 px wide for most, 1000–1100 px for the hero set). Replace them with the original files from the shoot, keeping the same file names, for sharper images.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To change a price policy, product names or collections, edit `lib/data.ts` only.

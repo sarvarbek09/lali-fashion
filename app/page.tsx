@@ -1,69 +1,84 @@
-import Image from "next/image";
+import HomeHero from '@/components/HomeHero';
+import CollectionIndex from '@/components/CollectionIndex';
+import Lookbook from '@/components/Lookbook';
+import TLink from '@/components/TLink';
+import { Marquee, Parallax, Reveal, Statement } from '@/components/Motion';
+import { COLLECTIONS, CRAFT, LOOKS, SHOWS, img } from '@/lib/data';
+
+const FEATURED = ['green-silk-coat', 'ruby-velvet-zardozi-jacket', 'navy-velvet-chapan', 'coral-ikat-coat', 'ruby-taffeta-bow-dress', 'pink-silk-coat', 'miniature-sweater', 'ikat-pyramid-bag', 'black-coat-rose-stripes'];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <HomeHero />
+
+      <Marquee items={COLLECTIONS.map((c) => c.title)} />
+
+      <section className="intro wrap">
+        <p className="eyebrow">The house</p>
+        <div className="intro-grid">
+          <Reveal text="A Tashkent fashion house working in Bukhara gold, ikat and suzani." className="display" />
+          <div className="intro-side">
+            <p>LALI Fashion House makes couture and ready-to-wear under the designer Lali Fazylova. Its ateliers study old sewing techniques, lost patterns and cuts, and set them in clothes made today.</p>
+            <TLink className="u" href="/house/">Read about the house →</TLink>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="intro-pics">
+          <Parallax src={img('p140')} alt="Close-up of gold zardozi embroidery on black velvet" className="ip-a" />
+          <Parallax src={img('p163')} alt="A suzani frame bag held against an ikat coat" className="ip-b" amount={18} />
+          <Parallax src={img('p117')} alt="The red LALISTORE pop-up at the Bukhara Biennale" className="ip-c" />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="home-cols" aria-labelledby="cols-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="cols-h" className="eyebrow">Collections</h2>
+            <TLink className="u small" href="/collections/">All collections</TLink>
+          </div>
+          <CollectionIndex />
+        </div>
+      </section>
+
+      <Statement
+        text="“Our primary mission is to support and revive Uzbekistan’s craft and textile heritage.”"
+        cite="Lali Fazylova, founder, to ELLE Uzbekistan"
+      />
+
+      <Lookbook title="Pieces from the atelier" looks={FEATURED.map((s) => LOOKS.find((l) => l.slug === s)!)} />
+
+      <section className="craft wrap" aria-labelledby="craft-h">
+        <h2 id="craft-h" className="eyebrow">Four crafts</h2>
+        <div className="craft-list">
+          {CRAFT.map((c, i) => (
+            <article key={c.title} className="craft-item">
+              <span className="craft-n">0{i + 1}</span>
+              <div className="craft-text">
+                <Reveal as="h3" text={c.title} className="craft-t" />
+                <p className="eyebrow">{c.sub}</p>
+                <p>{c.text}</p>
+              </div>
+              <Parallax src={img(c.img)} alt={`${c.title}: ${c.sub}`} className="craft-pic" />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="shows" aria-labelledby="shows-h">
+        <div className="wrap">
+          <h2 id="shows-h" className="eyebrow">On the runway</h2>
+          <ol className="shows-list">
+            {SHOWS.map((s) => (
+              <li key={s.title}>
+                <span className="shows-y">{s.year}</span>
+                <span className="shows-t">{s.title}</span>
+                <span className="shows-x">{s.text}</span>
+                {s.img && <img src={img(s.img)} alt="" loading="lazy" />}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </>
   );
 }
