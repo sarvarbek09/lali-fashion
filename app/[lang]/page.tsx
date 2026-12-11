@@ -45,7 +45,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           const provisional = products.some((p) => p.crafts.some((k) => k.craft === craft && k.provisional));
           return (
             <Spread key={c.title} kind="craft" id={`craft-${c.img}`} title={c.title} meta={c.sub} line={c.text} image={{ src: img(c.img), alt: `${c.title}: ${c.sub}` }}>
-              {craft ? shop(c.title, products, 0, provisional ? s.craftTbc : undefined) : (
+              {craft ? shop(c.title, products, 0, provisional ? t(lang).product.craftTbc(craft) : undefined) : (
                 <figure className="show">
                   <img src={img(BIENNALE.img!)} alt={BIENNALE.title} width={400} height={500} loading="lazy" />
                   <figcaption>

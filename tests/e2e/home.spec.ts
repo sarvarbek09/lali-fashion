@@ -50,9 +50,33 @@ test('page turn: scrolling to the next story turns the left leaf (desktop, motio
   await page.locator('.leaf-r').nth(1).evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - 100));
   await expect(leaves.nth(1)).toHaveCSS('opacity', '1');
   await expect(leaves.nth(0)).toHaveCSS('opacity', '0');
-  // inactive leaves stay reachable: keyboard focus on a story link turns to that leaf
+  // inactive leaves stay reachable: focus on a story link scrolls its shop leaf to the turn line, so both sides agree
   await leaves.nth(3).getByRole('link').focus();
   await expect(leaves.nth(3)).toHaveCSS('opacity', '1');
+  await expect(leaves.nth(1)).toHaveCSS('opacity', '0');
+  await expect(page.locator('.leaf-r').nth(3)).toBeInViewport();
+  // and back: focus in an earlier shop leaf turns back to its story
+  await page.locator('.leaf-r').nth(1).getByRole('link').last().focus();
+  await expect(leaves.nth(1)).toHaveCSS('opacity', '1');
+  await expect(leaves.nth(3)).toHaveCSS('opacity', '0');
+});
+
+test('page turn reverts fully when the window drops below 1024px', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop only');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/en/');
+  await expect(page.locator('.diptych.turn')).toHaveCount(1);
+  await page.locator('.leaf-r').nth(3).evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - 100));
+  await expect(page.locator('.leaf-l').nth(3)).toHaveCSS('opacity', '1');
+  await page.waitForTimeout(100); // mid-turn
+  await page.setViewportSize({ width: 900, height: 900 });
+  await expect(page.locator('.diptych.turn')).toHaveCount(0);
+  const styles = await page.locator('.leaf-l').evaluateAll((ls) => ls.map((l) => [getComputedStyle(l).opacity, getComputedStyle(l).pointerEvents, getComputedStyle(l).transform]));
+  for (const [opacity, pe, tf] of styles) {
+    expect(opacity).toBe('1');
+    expect(pe).not.toBe('none');
+    expect(tf).toBe('none');
+  }
 });
 
 test.describe('reduced motion', () => {

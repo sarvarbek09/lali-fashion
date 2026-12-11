@@ -247,15 +247,16 @@ body:has(.ar-stage) .footer { display: none; }
   .pill { position: fixed; z-index: 40; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
     min-height: 44px; padding: 10px 20px; background: var(--pom); color: var(--ivory); font-size: var(--t-14); white-space: nowrap; }
   .pill[hidden] { display: none; }
-  .visit { padding-bottom: 96px; } /* room for the pill */
+  .leaf-r, .visit { padding-bottom: 96px; } /* room for the pill: it never covers the last row */
 }
 @media (min-width: 1024px) {
   .spread { grid-template-columns: 1fr 1fr; align-items: start; }
   .leaf-l { height: calc(100vh - 56px); }
   .leaf-l img { flex: 1; min-height: 0; aspect-ratio: auto; height: auto; }
   .leaf-r { min-height: calc(100vh - 56px); border-left: 1px solid var(--pom); padding: 24px calc(var(--edge) * 2) 64px; }
-  .diptych.turn { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--n), auto); background: var(--ink); }
+  /* the diptych slides under the sticky header, so the story leaf is a full 100vh whether the header shows or hides */
+  .diptych.turn { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--n), auto); margin-top: -56px; background: var(--ink); }
   .turn .spread { display: contents; }
-  .turn .leaf-l { grid-column: 1; grid-row: 1 / -1; align-self: start; position: sticky; top: 56px; }
-  .turn .leaf-r { grid-column: 2; }
+  .turn .leaf-l { grid-column: 1; grid-row: 1 / -1; align-self: start; position: sticky; top: 0; height: 100vh; }
+  .turn .leaf-r { grid-column: 2; padding-top: calc(56px + 24px); }
 }
