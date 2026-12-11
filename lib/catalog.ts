@@ -17,7 +17,7 @@ export type ProductFilter = { gender?: Gender; line?: Line; collection?: string;
 // Only explicit words in the house's own copy; "gold embroidery" is an inference, so provisional.
 export function deriveCrafts(text: string): CraftTag[] {
   const tags: CraftTag[] = [];
-  if (/gold (embroider|thread)|zardozi|bukhara gold/i.test(text)) tags.push({ craft: 'Zardozi', provisional: true });
+  if (/gold[- ](embroider|thread)|zardozi|bukhara gold/i.test(text)) tags.push({ craft: 'Zardozi', provisional: true });
   if (/ikat/i.test(text)) tags.push({ craft: 'Ikat', provisional: false });
   if (/suzani/i.test(text)) tags.push({ craft: 'Suzani', provisional: false });
   return tags;

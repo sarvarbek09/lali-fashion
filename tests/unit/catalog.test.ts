@@ -5,6 +5,7 @@ test('deriveCrafts maps explicit words only', () => {
   expect(deriveCrafts('Blue ikat coat')).toEqual([{ craft: 'Ikat', provisional: false }]);
   expect(deriveCrafts('Embroidered suzani panels')).toEqual([{ craft: 'Suzani', provisional: false }]);
   expect(deriveCrafts('Velvet with gold embroidery')).toEqual([{ craft: 'Zardozi', provisional: true }]);
+  expect(deriveCrafts('Velvet with a gold-embroidered front')).toEqual([{ craft: 'Zardozi', provisional: true }]);
   expect(deriveCrafts('Black long coat')).toEqual([]);
   expect(deriveCrafts('Ikat and suzani, gold thread').map((c) => c.craft)).toEqual(['Zardozi', 'Ikat', 'Suzani']);
 });
