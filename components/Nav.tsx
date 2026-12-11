@@ -3,14 +3,14 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useShell } from './Shell';
+import { useBag } from './Shell';
 import { href, t, type Locale } from '@/lib/i18n';
 
 export default function Nav({ lang }: { lang: Locale }) {
   const s = t(lang);
   const LINKS = (['collections', 'shop', 'archive', 'house', 'visit'] as const).map((k) => [href(lang, `/${k}/`), s.nav[k]]);
   const path = usePathname();
-  const { list, openList } = useShell();
+  const { count, open: openBag } = useBag();
   const [open, setOpen] = useState(false);
   const [hide, setHide] = useState(false);
 
@@ -48,7 +48,7 @@ export default function Nav({ lang }: { lang: Locale }) {
           ))}
         </nav>
         <div className="nav-end">
-          <button className="u" onClick={openList}>List ({list.length})</button>
+          <button className="u" onClick={openBag}>Bag (<span className="bag-count">{count}</span>)</button>
           <button className="nav-burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         </div>
       </header>

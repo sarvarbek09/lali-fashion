@@ -6,7 +6,7 @@ test('root forwards to /en/', async ({ page }) => {
 });
 
 test('every route renders with html lang=en and no console errors', async ({ page }) => {
-  for (const p of ['/en/', '/en/shop/', '/en/collections/', '/en/house/', '/en/visit/', '/en/archive/']) {
+  for (const p of ['/en/', '/en/shop/', '/en/collections/', '/en/house/', '/en/visit/', '/en/archive/', '/en/bag/']) {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     const res = await page.goto(p);

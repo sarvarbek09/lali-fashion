@@ -1,85 +1,66 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { HOUSE, LOOKS, img } from '@/lib/data';
+import { createContext, useContext, useState, useSyncExternalStore } from 'react';
+import { BAG_KEY, LEGACY_KEY, addLine, bagCount, parseBag, removeLine, setQty, type BagLine } from '@/lib/bag';
+import type { Locale } from '@/lib/i18n';
+import BagSheet from './BagSheet';
 
-// Interim enquiry-list provider; Task 5 replaces it with the bag (lib/bag.ts).
-type Ctx = { list: string[]; toggle: (slug: string) => void; openList: () => void };
-const ShellCtx = createContext<Ctx | null>(null);
-export const useShell = () => useContext(ShellCtx)!;
+type Bag = {
+  lines: BagLine[]; count: number;
+  add(slug: string, size: string | null): void;
+  setQty(slug: string, size: string | null, qty: number): void;
+  remove(slug: string, size: string | null): void;
+  open(): void;
+};
+const BagCtx = createContext<Bag | null>(null);
+export const useBag = () => useContext(BagCtx)!;
 
 export const reduced = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function Shell({ children, nav }: { children: React.ReactNode; nav: React.ReactNode }) {
-  const [list, setList] = useState<string[]>([]);
-  const [drawer, setDrawer] = useState(false);
-  const closeBtn = useRef<HTMLButtonElement>(null);
+// One bag per tab, read lazily from storage; if storage throws it lives in memory for the session.
+const EMPTY: BagLine[] = [];
+let lines: BagLine[] | null = null;
+const subs = new Set<() => void>();
 
-  // enquiry list survives reloads; storage can throw in private modes
-  useEffect(() => {
+function save(next: BagLine[]) {
+  lines = next;
+  try {
+    localStorage.setItem(BAG_KEY, JSON.stringify(next));
+    localStorage.removeItem(LEGACY_KEY);
+  } catch {}
+}
+function read(): BagLine[] {
+  if (lines === null) {
+    let legacy: string | null = null;
     try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after hydration
-      setList(JSON.parse(localStorage.getItem('lali-list') || '[]'));
-    } catch {}
-  }, []);
-  const toggle = useCallback((slug: string) => {
-    setList((l) => {
-      const n = l.includes(slug) ? l.filter((s) => s !== slug) : [...l, slug];
-      try {
-        localStorage.setItem('lali-list', JSON.stringify(n));
-      } catch {}
-      return n;
-    });
-  }, []);
+      legacy = localStorage.getItem(LEGACY_KEY);
+      lines = parseBag(localStorage.getItem(BAG_KEY), legacy);
+    } catch {
+      lines = [];
+    }
+    if (legacy !== null) save(lines); // migrate the old enquiry list once
+  }
+  return lines;
+}
+const update = (f: (b: BagLine[]) => BagLine[]) => { save(f(read())); subs.forEach((s) => s()); };
+const subscribe = (s: () => void) => { subs.add(s); return () => { subs.delete(s); }; };
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('lock', drawer || !!document.querySelector('.ar-stage'));
-    if (!drawer) return;
-    // focus moves into the drawer and comes back to where it was
-    const back = document.activeElement as HTMLElement | null;
-    closeBtn.current?.focus();
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setDrawer(false);
-    addEventListener('keydown', esc);
-    return () => { removeEventListener('keydown', esc); back?.focus(); };
-  }, [drawer]);
-
-  const items = LOOKS.filter((l) => list.includes(l.slug));
-  const mail = `mailto:${HOUSE.email}?subject=${encodeURIComponent('Enquiry from lali website')}&body=${encodeURIComponent(
-    `Hello LALI,\n\nI would like to ask about price, sizes and availability for:\n\n${items.map((i) => `- ${i.name}`).join('\n')}\n\nThank you.`,
-  )}`;
-
+export default function BagProvider({ children, nav, lang }: { children: React.ReactNode; nav: React.ReactNode; lang: Locale }) {
+  const bag = useSyncExternalStore(subscribe, read, () => EMPTY);
+  const [isOpen, setOpen] = useState(false);
+  const value: Bag = {
+    lines: bag,
+    count: bagCount(bag),
+    add: (slug, size) => update((b) => addLine(b, slug, size)),
+    setQty: (slug, size, qty) => update((b) => setQty(b, slug, size, qty)),
+    remove: (slug, size) => update((b) => removeLine(b, slug, size)),
+    open: () => setOpen(true),
+  };
   return (
-    <ShellCtx.Provider value={{ list, toggle, openList: () => setDrawer(true) }}>
-      <div inert={drawer}>
-        {nav}
-        {children}
-      </div>
-      <aside className={drawer ? 'drawer open' : 'drawer'} aria-hidden={!drawer} aria-label="Enquiry list">
-        <button className="drawer-scrim" tabIndex={drawer ? 0 : -1} aria-label="Close list" onClick={() => setDrawer(false)} />
-        <div className="drawer-panel">
-          <div>
-            <h2>Enquiry list</h2>
-            <button ref={closeBtn} tabIndex={drawer ? 0 : -1} onClick={() => setDrawer(false)}>Close</button>
-          </div>
-          {items.length === 0 ? (
-            <p>Nothing saved yet. Add pieces from the shop and send them to the house in one message.</p>
-          ) : (
-            <ul className="drawer-list">
-              {items.map((i) => (
-                <li key={i.slug}>
-                  <img src={img(i.images[0])} alt="" />
-                  <p>{i.name}</p>
-                  <p>{i.line} · price on request</p>
-                  <button tabIndex={drawer ? 0 : -1} onClick={() => toggle(i.slug)}>Remove</button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p>LALI does not publish prices online. The atelier replies with price, sizes and availability.</p>
-          <a aria-disabled={!items.length} tabIndex={drawer && items.length ? 0 : -1} href={items.length ? mail : undefined}>Send by email</a>
-          <a tabIndex={drawer ? 0 : -1} href={HOUSE.dm} target="_blank" rel="noopener">Message on Instagram</a>
-        </div>
-      </aside>
-    </ShellCtx.Provider>
+    <BagCtx.Provider value={value}>
+      {nav}
+      {children}
+      <BagSheet lang={lang} open={isOpen} onClose={() => setOpen(false)} />
+    </BagCtx.Provider>
   );
 }

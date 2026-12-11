@@ -1,0 +1,95 @@
+import { test, expect, type Page } from '@playwright/test';
+
+const PIECE = { slug: 'black-tulle-gown', name: 'Black tulle gown' };
+const bagButton = (page: Page) => page.getByRole('banner').getByRole('button', { name: /^Bag \(\d+\)$/ });
+const sheet = (page: Page) => page.getByRole('dialog', { name: /Bag/ });
+
+async function addPiece(page: Page) {
+  await page.goto(`/en/shop/${PIECE.slug}/`);
+  await page.getByRole('button', { name: 'Add to bag' }).click();
+  await expect(sheet(page)).toBeVisible();
+}
+
+test('add from a product page, count updates, persists after reload', async ({ page }) => {
+  await page.goto(`/en/shop/${PIECE.slug}/`);
+  await expect(bagButton(page)).toHaveText('Bag (0)');
+  await page.getByRole('button', { name: 'Add to bag' }).click();
+  await expect(sheet(page).getByText(PIECE.name)).toBeVisible();
+  await expect(sheet(page).getByText('Size to confirm')).toBeVisible();
+  await expect(sheet(page).getByText('Price on request')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(bagButton(page)).toHaveText('Bag (1)');
+  await page.reload();
+  await expect(bagButton(page)).toHaveText('Bag (1)');
+  await page.goto('/en/bag/');
+  await expect(page.getByRole('main').getByText(PIECE.name)).toBeVisible();
+});
+
+test('legacy lali-list in storage is migrated into the bag on first load', async ({ page }) => {
+  await page.goto('/en/');
+  await page.evaluate((slug) => localStorage.setItem('lali-list', JSON.stringify([slug])), PIECE.slug);
+  await page.reload();
+  await expect(bagButton(page)).toHaveText('Bag (1)');
+  const stored = await page.evaluate(() => [localStorage.getItem('lali-bag'), localStorage.getItem('lali-list')]);
+  expect(JSON.parse(stored[0]!)).toEqual([{ slug: PIECE.slug, size: null, qty: 1 }]);
+  expect(stored[1]).toBeNull();
+});
+
+test('email button href starts with mailto:lali.moda@gmail.com and contains the piece name', async ({ page }) => {
+  await addPiece(page);
+  const h = await sheet(page).getByRole('link', { name: 'Send by email' }).getAttribute('href');
+  expect(h!.startsWith('mailto:lali.moda@gmail.com')).toBe(true);
+  expect(decodeURIComponent(h!)).toContain(PIECE.name);
+});
+
+test('instagram with clipboard denied shows the message textarea', async ({ page, context }) => {
+  await context.clearPermissions();
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } });
+  });
+  await addPiece(page);
+  await sheet(page).getByRole('button', { name: 'Send on Instagram' }).click();
+  await expect(sheet(page).getByText('Copy this message, then paste it in the chat')).toBeVisible();
+  const box = sheet(page).getByRole('textbox');
+  await expect(box).toHaveAttribute('readonly', '');
+  await expect(box).toHaveValue(new RegExp(PIECE.name));
+});
+
+test('storage throwing → add still works in-session', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new Error('quota'); };
+  });
+  await addPiece(page);
+  await expect(sheet(page).getByText(PIECE.name)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(bagButton(page)).toHaveText('Bag (1)');
+});
+
+test('sheet: Esc closes, focus returns to Bag button; background is inert while open', async ({ page }) => {
+  await page.goto('/en/');
+  await bagButton(page).click();
+  await expect(sheet(page)).toBeVisible();
+  const focusable = await page.evaluate(() => {
+    const a = document.querySelector<HTMLElement>('main a')!;
+    a.focus();
+    return document.activeElement === a;
+  });
+  expect(focusable).toBe(false);
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await expect(bagButton(page)).toBeFocused();
+});
+
+test('qty stepper stays within 1–9 and Remove empties the bag', async ({ page }) => {
+  await addPiece(page);
+  const s = sheet(page);
+  await expect(s.getByRole('button', { name: `Fewer: ${PIECE.name}` })).toBeDisabled();
+  const more = s.getByRole('button', { name: `More: ${PIECE.name}` });
+  for (let i = 0; i < 8; i++) await more.click();
+  await expect(more).toBeDisabled();
+  await page.keyboard.press('Escape');
+  await expect(bagButton(page)).toHaveText('Bag (9)');
+  await bagButton(page).click();
+  await s.getByRole('button', { name: `Remove ${PIECE.name}` }).click();
+  await expect(s.getByText('Your bag is empty.')).toBeVisible();
+});

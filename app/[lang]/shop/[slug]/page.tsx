@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { href, type Locale } from '@/lib/i18n';
-import { Card, SaveButton } from '@/components/Shop';
+import { Card } from '@/components/Shop';
+import { AddToBag } from '@/components/AddToBag';
+import { getProduct } from '@/lib/catalog';
 import { HOUSE, LOOKS, byCollection, img } from '@/lib/data';
 
 export const dynamicParams = false;
@@ -41,7 +43,7 @@ export default async function Product({ params }: PageProps<'/[lang]/shop/[slug]
             <div><dt>Price</dt><dd>On request</dd></div>
             <div><dt>Collection</dt><dd>{c.season}</dd></div>
           </dl>
-          <SaveButton slug={l.slug} name={l.name} />
+          <AddToBag product={getProduct(l.slug)!} size={null} />
           <p className="muted small">Or ask straight away: <a className="u" href={HOUSE.dm} target="_blank" rel="noopener">message LALI on Instagram</a>, or visit the boutique on Nukus street.</p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
-import Shell from '@/components/Shell';
+import BagProvider from '@/components/Shell';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { LOCALES, isLocale } from '@/lib/i18n';
@@ -28,10 +28,10 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
   return (
     <html lang={lang} className={fontVars}>
       <body>
-        <Shell nav={<Nav lang={lang} />}>
+        <BagProvider lang={lang} nav={<Nav lang={lang} />}>
           <main id="main">{children}</main>
           <Footer lang={lang} />
-        </Shell>
+        </BagProvider>
       </body>
     </html>
   );

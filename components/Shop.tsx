@@ -2,15 +2,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useShell } from './Shell';
+import { AddToBag } from './AddToBag';
+import { getProduct } from '@/lib/catalog';
 import { href, type Locale } from '@/lib/i18n';
 import { LOOKS, byCollection, img, type Line, type Look } from '@/lib/data';
 
 const LINES: ('All' | Line)[] = ['All', 'Couture', 'Ready-to-wear', 'Menswear', 'Accessories'];
 
 export function Card({ l, i, lang }: { l: Look; i: number; lang: Locale }) {
-  const { list, toggle } = useShell();
-  const saved = list.includes(l.slug);
   return (
     <article className="card" style={{ ['--i' as string]: i % 4 }}>
       <Link href={href(lang, `/shop/${l.slug}/`)} className="card-media">
@@ -22,9 +21,7 @@ export function Card({ l, i, lang }: { l: Look; i: number; lang: Locale }) {
           <h3><Link href={href(lang, `/shop/${l.slug}/`)}>{l.name}</Link></h3>
           <p className="muted small">{l.line} · {byCollection(l.collection).title}</p>
         </div>
-        <button className={saved ? 'save on' : 'save'} aria-pressed={saved} onClick={() => toggle(l.slug)} aria-label={saved ? `Remove ${l.name} from list` : `Add ${l.name} to list`}>
-          {saved ? '✓' : '+'}
-        </button>
+        <AddToBag product={getProduct(l.slug)!} compact />
       </div>
     </article>
   );
@@ -49,13 +46,3 @@ export default function Shop({ lang }: { lang: Locale }) {
   );
 }
 
-export function SaveButton({ slug, name }: { slug: string; name: string }) {
-  const { list, toggle, openList } = useShell();
-  const saved = list.includes(slug);
-  return (
-    <div className="pd-actions">
-      <button className="btn" onClick={() => (saved ? openList() : toggle(slug))}>{saved ? 'In your list — view' : 'Add to enquiry list'}</button>
-      {saved && <button className="link small" onClick={() => toggle(slug)} aria-label={`Remove ${name} from list`}>Remove</button>}
-    </div>
-  );
-}
