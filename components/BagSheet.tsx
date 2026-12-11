@@ -17,11 +17,11 @@ export function BagContents({ lang }: { lang: Locale }) {
 
   if (!lines.length) return <p className="bag-empty">{s.empty}</p>;
 
-  // the DM opens in the click's own tick (popup blockers); the copy runs alongside
+  // copy first, while the page still has focus, then open the DM in the same click tick (popup blockers)
   function instagram() {
     const msg = orderMessage(lines, location.origin);
+    (navigator.clipboard?.writeText(msg) ?? Promise.reject()).then(() => setSent('copied'), () => setSent(msg));
     window.open(HOUSE.dm, '_blank', 'noopener');
-    navigator.clipboard.writeText(msg).then(() => setSent('copied'), () => setSent(msg));
   }
 
   return (

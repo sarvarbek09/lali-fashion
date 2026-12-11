@@ -121,3 +121,21 @@ test('qty stepper stays within 1–9 and Remove empties the bag', async ({ page 
   await s.getByRole('button', { name: `Remove ${PIECE.name}` }).click();
   await expect(s.getByText('Your bag is empty.')).toBeVisible();
 });
+
+test('two tabs: a piece added in each, both end up in the bag, counts stay live', async ({ context }) => {
+  const a = await context.newPage();
+  const b = await context.newPage();
+  await a.goto(`/en/shop/${PIECE.slug}/`);
+  await b.goto('/en/shop/green-silk-coat/');
+  await expect(bagButton(a)).toHaveText('Bag (0)');
+  await expect(bagButton(b)).toHaveText('Bag (0)');
+  await a.getByRole('button', { name: 'Add to bag', exact: true }).click();
+  await expect(bagButton(b)).toHaveText('Bag (1)'); // storage event reached the other tab
+  await b.getByRole('button', { name: 'Add to bag', exact: true }).click();
+  await expect(sheet(b).getByText(PIECE.name)).toBeVisible();
+  await expect(sheet(b).getByText('Green silk coat, Bukhara gold')).toBeVisible();
+  await a.keyboard.press('Escape');
+  await expect(bagButton(a)).toHaveText('Bag (2)');
+  const slugs = await a.evaluate(() => JSON.parse(localStorage.getItem('lali-bag')!).map((l: { slug: string }) => l.slug));
+  expect(slugs.sort()).toEqual(['black-tulle-gown', 'green-silk-coat']);
+});

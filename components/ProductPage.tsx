@@ -14,7 +14,8 @@ export function ProductPage({ product: p, lang }: { product: Product; lang: Loca
   const col = listCollections().find((c) => c.slug === p.collection);
   const related = listProducts({ collection: p.collection }).filter((x) => x.slug !== p.slug).slice(0, 4);
   const crafts = p.crafts.map((c) => (c.provisional ? s.craftTbc(c.craft) : c.craft));
-  const madeWith = p.crafts.map((c) => CRAFT.find((k) => k.title.startsWith(c.craft))).filter((k) => !!k);
+  // only confirmed crafts are stated as fact
+  const madeWith = p.crafts.filter((c) => !c.provisional).map((c) => CRAFT.find((k) => k.title.startsWith(c.craft))).filter((k) => !!k);
 
   return (
     <>

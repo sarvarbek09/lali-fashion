@@ -18,17 +18,20 @@ export const useBag = () => useContext(BagCtx)!;
 
 export const reduced = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// One bag per tab, read lazily from storage; if storage throws it lives in memory for the session.
+// Cached read of storage, re-read on every write and when another tab changes it; if storage throws it lives in memory.
 const EMPTY: BagLine[] = [];
 let lines: BagLine[] | null = null;
 const subs = new Set<() => void>();
+let memory = false; // storage threw: the cache is the only copy, never drop it
 
 function save(next: BagLine[]) {
   lines = next;
   try {
     localStorage.setItem(BAG_KEY, JSON.stringify(next));
     localStorage.removeItem(LEGACY_KEY);
-  } catch {}
+  } catch {
+    memory = true;
+  }
 }
 function read(): BagLine[] {
   if (lines === null) {
@@ -37,14 +40,22 @@ function read(): BagLine[] {
       legacy = localStorage.getItem(LEGACY_KEY);
       lines = parseBag(localStorage.getItem(BAG_KEY), legacy);
     } catch {
+      memory = true;
       lines = [];
     }
     if (legacy !== null) save(lines); // migrate the old enquiry list once
   }
   return lines;
 }
-const update = (f: (b: BagLine[]) => BagLine[]) => { save(f(read())); subs.forEach((s) => s()); };
-const subscribe = (s: () => void) => { subs.add(s); return () => { subs.delete(s); }; };
+const notify = () => subs.forEach((s) => s());
+// re-read before writing so a piece added in another tab is not overwritten
+const update = (f: (b: BagLine[]) => BagLine[]) => { if (!memory) lines = null; save(f(read())); notify(); };
+const onStorage = (e: StorageEvent) => { if (e.key === BAG_KEY || e.key === null) { lines = null; notify(); } };
+const subscribe = (s: () => void) => {
+  if (!subs.size) window.addEventListener('storage', onStorage);
+  subs.add(s);
+  return () => { subs.delete(s); if (!subs.size) window.removeEventListener('storage', onStorage); };
+};
 
 export default function BagProvider({ children, nav, lang }: { children: React.ReactNode; nav: React.ReactNode; lang: Locale }) {
   const bag = useSyncExternalStore(subscribe, read, () => EMPTY);

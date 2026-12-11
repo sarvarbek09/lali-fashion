@@ -11,6 +11,7 @@ export default function MenuSheet({ lang }: { lang: Locale }) {
   const s = t(lang).nav;
   const ref = useRef<HTMLDialogElement>(null);
   const cats = [
+    ['', t(lang).shop.all, listProducts({}).length],
     ['women', s.women, listProducts({ gender: 'women' }).length],
     ['men', s.men, listProducts({ gender: 'men' }).length],
     ['accessories', s.accessories, listProducts({ gender: 'unisex' }).length],
@@ -29,7 +30,7 @@ export default function MenuSheet({ lang }: { lang: Locale }) {
             <ul className="menu-cats">
               {cats.map(([slug, name, n]) => (
                 <li key={slug}>
-                  <Link href={href(lang, `/shop/${slug}/`)}>
+                  <Link href={href(lang, slug ? `/shop/${slug}/` : '/shop/')}>
                     {name} <span className="t-14 menu-n" aria-hidden="true">{n}</span><span className="sr-only">{s.pieces(n)}</span>
                   </Link>
                 </li>

@@ -8,6 +8,9 @@ test('product page: one h1, crafts, pending details, no old facts, adds to bag',
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(PIECE.name);
   await expect(page.getByText('Gold embroidery (zardozi, to be confirmed)')).toBeVisible();
+  // provisional craft: never stated as fact under "Made with"
+  await expect(page.locator('#made-h')).toHaveCount(0);
+  await expect(page.locator('.pdp-info strong', { hasText: 'Zardozi' })).toHaveCount(0);
   await expect(page.getByText('Size confirmed with the atelier after your request')).toBeVisible();
   await expect(page.locator('.pdp-info').getByRole('link', { name: 'The Gold of Bukhara' })).toHaveAttribute('href', '/en/collections/fw25-couture/');
   await expect(page.locator('[data-pending]').first()).toHaveText('Details to follow from the atelier');
@@ -31,7 +34,7 @@ test('mobile: gallery counter; sticky Add bar whenever the main Add is off scree
   await page.goto(`/en/shop/${PIECE.slug}/`);
   await expect(page.getByText('1 / 3')).toBeVisible();
   const bar = page.locator('.pdp-bar');
-  const barAdd = bar.getByRole('button', { name: `Add ${PIECE.name} to bag` });
+  const barAdd = bar.getByRole('button', { name: `Add to bag: ${PIECE.name}` });
   await expect(bar).toBeVisible();
   await expect(barAdd).toBeVisible();
   await page.locator('.pdp-add').scrollIntoViewIfNeeded();
@@ -52,4 +55,14 @@ test('desktop: no sticky bar, info leaf beside the images', async ({ page }) => 
   const g = await page.locator('.pdp-gallery').boundingBox();
   const i = await page.locator('.pdp-info').boundingBox();
   expect(i!.x).toBeGreaterThan(g!.x + g!.width - 1);
+});
+
+test('without JS the product page still offers a way to ask', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto(`/en/shop/${PIECE.slug}/`);
+  const ask = page.getByRole('link', { name: 'Ask the atelier about this piece by email' });
+  await expect(ask).toBeVisible();
+  await expect(ask).toHaveAttribute('href', /^mailto:.+\?subject=Green%20silk%20coat/);
+  await ctx.close();
 });

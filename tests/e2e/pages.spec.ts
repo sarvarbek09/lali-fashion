@@ -74,7 +74,7 @@ test('footer: address, contacts, category links, shipping pending, never "worldw
   await expect(f).toContainText(HOUSE.address);
   await expect(f.getByRole('link', { name: HOUSE.email })).toHaveAttribute('href', `mailto:${HOUSE.email}`);
   await expect(f.getByRole('link', { name: '@lalifashion' })).toHaveAttribute('href', HOUSE.instagram);
-  for (const [name, path] of [['Women', '/shop/women/'], ['Men', '/shop/men/'], ['Accessories', '/shop/accessories/'], ['Collections', '/collections/'], ['The House', '/house/'], ['Visit', '/visit/']]) {
+  for (const [name, path] of [['All pieces', '/shop/'], ['Women', '/shop/women/'], ['Men', '/shop/men/'], ['Accessories', '/shop/accessories/'], ['Collections', '/collections/'], ['The House', '/house/'], ['Visit', '/visit/']]) {
     await expect(f.getByRole('link', { name, exact: true })).toHaveAttribute('href', `/en${path}`);
   }
   await expect(f).toContainText('Shipping and returns: details to follow from the atelier');

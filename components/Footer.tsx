@@ -6,7 +6,7 @@ import { HOUSE } from '@/lib/data';
 export default function Footer({ lang }: { lang: Locale }) {
   const s = t(lang);
   const links: [string, string][] = [
-    ['/shop/women/', s.nav.women], ['/shop/men/', s.nav.men], ['/shop/accessories/', s.nav.accessories],
+    ['/shop/', s.shop.all], ['/shop/women/', s.nav.women], ['/shop/men/', s.nav.men], ['/shop/accessories/', s.nav.accessories],
     ['/collections/', s.nav.collections], ['/house/', s.nav.house], ['/visit/', s.nav.visit], ['/archive/', s.nav.archive],
   ];
   return (
