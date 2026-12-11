@@ -25,16 +25,21 @@ test('product page: one h1, crafts, pending details, no old facts, adds to bag',
   await expect(bagButton(page)).toHaveText('Bag (1)');
 });
 
-test('mobile: gallery counter and sticky Add bar at 390px', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('mobile: gallery counter; sticky Add bar whenever the main Add is off screen', async ({ page }) => {
+  // 700px tall: the main Add starts below the fold
+  await page.setViewportSize({ width: 390, height: 700 });
   await page.goto(`/en/shop/${PIECE.slug}/`);
   await expect(page.getByText('1 / 3')).toBeVisible();
   const bar = page.locator('.pdp-bar');
+  const barAdd = bar.getByRole('button', { name: `Add ${PIECE.name} to bag` });
+  await expect(bar).toBeVisible();
+  await expect(barAdd).toBeVisible();
+  await page.locator('.pdp-add').scrollIntoViewIfNeeded();
   await expect(bar).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Add to bag', exact: true })).toHaveCount(1);
   await page.locator('.pdp-add').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 200));
   await expect(bar).toBeVisible();
-  await expect(bar.getByText(PIECE.name)).toBeVisible();
-  await bar.getByRole('button', { name: 'Add to bag' }).click();
+  await barAdd.click();
   await expect(page.getByRole('dialog', { name: /Bag/ }).getByText(PIECE.name)).toBeVisible();
 });
 

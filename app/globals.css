@@ -198,14 +198,15 @@ body:has(.ar-stage) .footer { display: none; }
 .pdp-bar { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 8px var(--edge) calc(8px + env(safe-area-inset-bottom)); background: var(--ivory); border-top: 1px solid var(--bronze); }
 .pdp-bar[hidden] { display: none; }
-.pdp-bar .add { padding-block: 10px; }
+.pdp-bar .add { padding-block: 10px; flex: none; }
+.pdp-bar-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .related { display: grid; gap: 24px; padding-block: 48px 96px; }
 @media (min-width: 1024px) {
   .pdp { display: grid; grid-template-columns: 1fr 1fr; }
   .pdp-leaf { border-right: 1px solid var(--pom); }
   .pdp-strip { display: grid; overflow: visible; }
   .pdp-count, .pdp-bar { display: none; }
-  .pdp-info { position: sticky; top: 56px; align-self: start; padding: 40px calc(var(--edge) * 2); }
+  .pdp-info { position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 56px); overflow-y: auto; padding: 40px calc(var(--edge) * 2); }
   .related { border-top: 1px solid var(--pom); }
 }
 @media (max-width: 1023px) { body:has(.pdp-bar:not([hidden])) { padding-bottom: 64px; } }

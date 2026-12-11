@@ -28,7 +28,7 @@ test('sizes, none chosen: Add disabled with "Choose a size"; sold-out size disab
   render(<ProductBuy product={p} />);
   const [btn] = addButtons();
   expect((btn as HTMLButtonElement).disabled).toBe(true);
-  expect(screen.getByText('Choose a size')).toBeTruthy();
+  expect(document.getElementById(btn.getAttribute('aria-describedby')!)?.textContent).toBe('Choose a size');
   expect((screen.getByRole('radio', { name: 'M' }) as HTMLInputElement).disabled).toBe(true);
   fireEvent.click(screen.getByRole('radio', { name: 'S' }));
   expect((btn as HTMLButtonElement).disabled).toBe(false);

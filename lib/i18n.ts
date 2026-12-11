@@ -28,6 +28,7 @@ const en = {
     size: 'Size',
     sizeTbc: 'Size confirmed with the atelier after your request',
     chooseSize: 'Choose a size',
+    addNamed: (name: string) => `Add ${name} to bag`,
     // provisional crafts are inferred from the house's copy, not confirmed by it (see KNOWN_ISSUES)
     craftTbc: (craft: string) => (craft === 'Zardozi' ? 'Gold embroidery (zardozi, to be confirmed)' : `${craft} (to be confirmed)`),
     madeWith: 'Made with',

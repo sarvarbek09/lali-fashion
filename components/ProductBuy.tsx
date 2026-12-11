@@ -7,8 +7,8 @@ import { SizePicker } from './SizePicker';
 import { t, type Locale } from '@/lib/i18n';
 import type { Product } from '@/lib/catalog';
 
-// Size choice + Add to bag, and the mobile sticky bar that brings Add back once the main button has scrolled past
-// (never while it is on screen, so there is only ever one Add button in view). The bar is CSS-hidden from 1024px.
+// Size choice + Add to bag, and the mobile sticky bar shown whenever the main Add is off screen (above or below),
+// hidden while it is in view. The bar's button has its own name ("Add <piece> to bag"). CSS-hidden from 1024px.
 export function ProductBuy({ product }: { product: Product }) {
   const s = t(useParams<{ lang: Locale }>().lang).product;
   const [size, setSize] = useState<string | null>(null);
@@ -19,7 +19,7 @@ export function ProductBuy({ product }: { product: Product }) {
   useEffect(() => {
     const el = main.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setBar(!e.isIntersecting && e.boundingClientRect.top < 0));
+    const io = new IntersectionObserver(([e]) => setBar(!e.isIntersecting));
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -32,8 +32,8 @@ export function ProductBuy({ product }: { product: Product }) {
         {needsSize && <p id="size-hint" className="t-14">{s.chooseSize}</p>}
       </div>
       <div className="pdp-bar" hidden={!bar}>
-        <span className="t-14">{product.name}</span>
-        <AddToBag product={product} size={size} disabled={needsSize} />
+        <span className="pdp-bar-name t-14">{needsSize ? <span id="bar-size-hint">{s.chooseSize}</span> : product.name}</span>
+        <AddToBag product={product} size={size} disabled={needsSize} label={s.addNamed(product.name)} describedBy={needsSize ? 'bar-size-hint' : undefined} />
       </div>
     </>
   );

@@ -1,15 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ProductImage } from '@/lib/catalog';
 
 // Desktop: vertical stack of 4:5 photographs (left leaf). Mobile: native horizontal scroll-snap, user-driven,
 // so there is no animation to reduce; the counter tracks the photograph in view (stays "1 / n" without JS).
 export function ProductGallery({ images, label }: { images: ProductImage[]; label: string }) {
   const [n, setN] = useState(1);
+  // the strip only scrolls below 1024px; a stacked desktop strip needs no tab stop
+  const [scrolls, setScrolls] = useState(true);
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 1023px)');
+    const sync = () => setScrolls(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
   return (
     <div className="pdp-gallery">
-      <div className="pdp-strip" role="region" aria-label={label} tabIndex={0}
+      <div className="pdp-strip" role="region" aria-label={label} tabIndex={scrolls ? 0 : undefined}
         onScroll={(e) => setN(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth) + 1)}>
         {images.map((im, k) => (
           <figure key={im.src}>
