@@ -23,6 +23,10 @@
  */
 import { en, type Dict } from './i18n-strings/en';
 import type { Collection, CRAFT, Look, SHOWS } from './data';
+import { ru as ruDict } from './i18n-strings/ru';
+import { uz as uzDict } from './i18n-strings/uz';
+import ruContent from './content/ru';
+import uzContent from './content/uz';
 
 export type { Dict };
 export const LOCALES = ['en', 'ru', 'uz'] as const;
@@ -49,8 +53,7 @@ export function withFallback<T>(base: T, overlay?: DeepPartial<T>): T {
   return out as T;
 }
 
-// TODO(coordinator): import { ru } from './i18n-strings/ru'; import { uz } from './i18n-strings/uz'; and put them here.
-const OVERLAYS: Record<Locale, DeepPartial<Dict> | undefined> = { en: undefined, ru: undefined, uz: undefined };
+const OVERLAYS: Record<Locale, DeepPartial<Dict> | undefined> = { en: undefined, ru: ruDict, uz: uzDict };
 const DICTS = Object.fromEntries(LOCALES.map((l) => [l, withFallback(en, OVERLAYS[l])])) as Record<Locale, Dict>;
 
 export function isLocale(s: string): s is Locale {
@@ -95,8 +98,7 @@ export type ContentOverlay = {
   craft?: Record<number, CraftText>;
 };
 
-// TODO(coordinator): import the translator's lib/content/ru.ts and lib/content/uz.ts here.
-const CONTENT: Record<Locale, ContentOverlay | undefined> = { en: undefined, ru: undefined, uz: undefined };
+const CONTENT: Record<Locale, ContentOverlay | undefined> = { en: undefined, ru: ruContent, uz: uzContent };
 
 const pick = <T extends object>(base: T, o: object | undefined): T => (o ? ({ ...base, ...Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) } as T) : base);
 
