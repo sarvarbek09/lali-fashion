@@ -210,3 +210,52 @@ body:has(.ar-stage) .footer { display: none; }
   .related { border-top: 1px solid var(--pom); }
 }
 @media (max-width: 1023px) { body:has(.pdp-bar:not([hidden])) { padding-bottom: 64px; } }
+
+/* homepage diptych: story leaf (ink) + shop leaf (ivory). Stacked by default (mobile, reduced motion, no JS);
+   from 1024px 6 + 6 with a pomegranate fold. PageTurn adds .turn: all story leaves share one sticky column. */
+.spread { display: grid; background: var(--ink); }
+.leaf-l { display: flex; flex-direction: column; background: var(--ink); color: var(--ivory); }
+.leaf-l img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.leaf-l :focus-visible { outline-color: var(--ivory); }
+.leaf-text { display: grid; gap: 8px; padding: 24px var(--edge) 32px; }
+.leaf-text h2 { font-weight: 400; }
+.leaf-text a { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
+.leaf-r { display: grid; gap: 16px; align-content: start; padding: 24px var(--edge) 48px; background: var(--ivory); }
+.rows { list-style: none; padding: 0; display: grid; }
+.row { display: grid; grid-template-columns: 40% 1fr; gap: var(--gutter); padding-block: 16px; border-top: 1px solid var(--stone); }
+.row-media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone); }
+.row-media img { width: 100%; height: 100%; object-fit: cover; }
+.row-info { display: grid; gap: 4px; align-content: start; justify-items: start; }
+.row h3 { font-weight: 400; }
+.row h3 a { text-decoration: none; }
+.row h3 a:hover { text-decoration: underline; }
+.row .add.compact { margin-top: 8px; }
+.show { display: grid; gap: 16px; max-width: 480px; }
+.show img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.show figcaption { display: grid; gap: 8px; }
+.visit { display: grid; gap: 8px; justify-items: start; padding-block: 64px; }
+.visit a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* below 768px: the rows become a horizontal snap strip; the pill opens the same rows in a bottom sheet (no motion) */
+.sheet-story { margin: auto 0 0; height: auto; max-height: 85dvh; border-top: 1px solid var(--bronze); }
+.sheet-story .row { grid-template-columns: 96px 1fr; }
+@media (min-width: 768px) { .story-shop { display: none; } }
+@media (max-width: 767px) {
+  .leaf-r > .rows { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
+  .leaf-r > .rows .row { flex: 0 0 62%; grid-template-columns: 1fr; gap: 8px; padding-block: 0; border: 0; scroll-snap-align: start; }
+  .pill { position: fixed; z-index: 40; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    min-height: 44px; padding: 10px 20px; background: var(--pom); color: var(--ivory); font-size: var(--t-14); white-space: nowrap; }
+  .pill[hidden] { display: none; }
+  .visit { padding-bottom: 96px; } /* room for the pill */
+}
+@media (min-width: 1024px) {
+  .spread { grid-template-columns: 1fr 1fr; align-items: start; }
+  .leaf-l { height: calc(100vh - 56px); }
+  .leaf-l img { flex: 1; min-height: 0; aspect-ratio: auto; height: auto; }
+  .leaf-r { min-height: calc(100vh - 56px); border-left: 1px solid var(--pom); padding: 24px calc(var(--edge) * 2) 64px; }
+  .diptych.turn { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--n), auto); background: var(--ink); }
+  .turn .spread { display: contents; }
+  .turn .leaf-l { grid-column: 1; grid-row: 1 / -1; align-self: start; position: sticky; top: 56px; }
+  .turn .leaf-r { grid-column: 2; }
+}

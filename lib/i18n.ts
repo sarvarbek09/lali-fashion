@@ -38,6 +38,18 @@ const en = {
     related: 'From the same story',
     gallery: (name: string) => `Photographs of ${name}`,
   },
+  home: {
+    title: 'LALI Fashion House',
+    readStory: 'Read the story',
+    piecesIn: (title: string, n: number) => `${title}: ${n === 1 ? '1 piece' : `${n} pieces`}`,
+    shopStory: (n: number) => `Shop this story (${n})`,
+    cover: (title: string) => `${title}, photograph from the story`,
+    craftTbc: 'Pieces whose description names gold embroidery. The craft is to be confirmed by the atelier.',
+    shown: 'Shown at',
+    visit: 'Visit the boutique',
+    hoursTbc: 'Opening hours to follow',
+    map: 'Open in Google Maps',
+  },
   notFound: { title: 'Page not found', body: 'This page is not in the house.', back: 'Back to LALI' },
   root: { continue: 'Continue to LALI' },
   bag: {
