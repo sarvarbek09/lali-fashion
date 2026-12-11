@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { createContext, useContext, useState, useSyncExternalStore } from 'react';
 import { BAG_KEY, LEGACY_KEY, addLine, bagCount, parseBag, removeLine, setQty, type BagLine } from '@/lib/bag';
 import type { Locale } from '@/lib/i18n';
@@ -48,6 +49,10 @@ const subscribe = (s: () => void) => { subs.add(s); return () => { subs.delete(s
 export default function BagProvider({ children, nav, lang }: { children: React.ReactNode; nav: React.ReactNode; lang: Locale }) {
   const bag = useSyncExternalStore(subscribe, read, () => EMPTY);
   const [isOpen, setOpen] = useState(false);
+  // a link followed from the sheet lands on a new page: close it (adjusted during render, as in Nav)
+  const path = usePathname();
+  const [seen, setSeen] = useState(path);
+  if (seen !== path) { setSeen(path); setOpen(false); }
   const value: Bag = {
     lines: bag,
     count: bagCount(bag),

@@ -17,15 +17,11 @@ export function BagContents({ lang }: { lang: Locale }) {
 
   if (!lines.length) return <p className="bag-empty">{s.empty}</p>;
 
-  async function instagram() {
+  // the DM opens in the click's own tick (popup blockers); the copy runs alongside
+  function instagram() {
     const msg = orderMessage(lines, location.origin);
-    try {
-      await navigator.clipboard.writeText(msg);
-      setSent('copied');
-      window.open(HOUSE.dm, '_blank', 'noopener');
-    } catch {
-      setSent(msg);
-    }
+    window.open(HOUSE.dm, '_blank', 'noopener');
+    navigator.clipboard.writeText(msg).then(() => setSent('copied'), () => setSent(msg));
   }
 
   return (
@@ -60,11 +56,13 @@ export function BagContents({ lang }: { lang: Locale }) {
         <button className="bag-btn alt" onClick={instagram}>{s.instagram}</button>
         <p className="t-14" role="status">{sent === 'copied' ? s.copied : ''}</p>
         {sent && sent !== 'copied' && (
-          <label className="bag-copy">
-            <span className="t-14">{s.copyThis}</span>
-            <textarea readOnly value={sent} rows={8} onFocus={(e) => e.currentTarget.select()} />
+          <div className="bag-copy">
+            <label className="bag-copy">
+              <span className="t-14">{s.copyThis}</span>
+              <textarea readOnly value={sent} rows={8} onFocus={(e) => e.currentTarget.select()} />
+            </label>
             <a className="t-14" href={HOUSE.dm} target="_blank" rel="noopener">{s.openChat}</a>
-          </label>
+          </div>
         )}
       </div>
     </>

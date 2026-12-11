@@ -3,6 +3,13 @@ import { test, expect, type Page } from '@playwright/test';
 const PIECE = { slug: 'black-tulle-gown', name: 'Black tulle gown' };
 const bagButton = (page: Page) => page.getByRole('banner').getByRole('button', { name: /^Bag \(\d+\)$/ });
 const sheet = (page: Page) => page.getByRole('dialog', { name: /Bag/ });
+// clicks Send on Instagram and checks a new tab heads to the LALI DM (ig.me is stubbed, no network)
+async function sendOnInstagram(page: Page) {
+  await page.context().route(/ig\.me/, (r) => r.fulfill({ body: 'dm' }));
+  const popup = page.context().waitForEvent('page');
+  await sheet(page).getByRole('button', { name: 'Send on Instagram' }).click();
+  await (await popup).waitForURL(/^https:\/\/ig\.me\/m\/lalifashion/);
+}
 
 async function addPiece(page: Page) {
   await page.goto(`/en/shop/${PIECE.slug}/`);
@@ -48,11 +55,32 @@ test('instagram with clipboard denied shows the message textarea', async ({ page
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } });
   });
   await addPiece(page);
-  await sheet(page).getByRole('button', { name: 'Send on Instagram' }).click();
+  await sendOnInstagram(page);
   await expect(sheet(page).getByText('Copy this message, then paste it in the chat')).toBeVisible();
   const box = sheet(page).getByRole('textbox');
   await expect(box).toHaveAttribute('readonly', '');
   await expect(box).toHaveValue(new RegExp(PIECE.name));
+});
+
+test('instagram with clipboard allowed copies the message and opens the DM', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t: string) => { (window as unknown as { copied: string }).copied = t; return Promise.resolve(); } } });
+  });
+  await addPiece(page);
+  await sendOnInstagram(page);
+  await expect(sheet(page).getByText('Your order is copied. Paste it in the Instagram chat.')).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toContain(PIECE.name);
+});
+
+test('following a piece link from the sheet closes it on the new page', async ({ page }) => {
+  await page.goto('/en/');
+  await page.evaluate((slug) => localStorage.setItem('lali-bag', JSON.stringify([{ slug, size: null, qty: 1 }])), PIECE.slug);
+  await page.reload();
+  await bagButton(page).click();
+  await sheet(page).getByRole('link', { name: PIECE.name }).click();
+  await expect(page).toHaveURL(new RegExp(`/en/shop/${PIECE.slug}/$`));
+  await expect(sheet(page)).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1, name: PIECE.name })).toBeVisible();
 });
 
 test('storage throwing → add still works in-session', async ({ page }) => {
