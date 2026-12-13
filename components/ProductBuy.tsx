@@ -30,12 +30,12 @@ export function ProductBuy({ product }: { product: Product }) {
       <SizePicker sizes={product.sizes} value={size} onChange={setSize} />
       <div ref={main} className="pdp-add">
         <AddToBag product={product} size={size} disabled={needsSize} describedBy={needsSize ? 'size-hint' : undefined} />
-        {needsSize && <p id="size-hint" className="t-14">{s.chooseSize}</p>}
+        {needsSize && <p id="size-hint" className="pv-size">{s.chooseSize}</p>}
         {/* the bag needs JS: without it, ask by email */}
         <noscript><a className="add" href={`mailto:${HOUSE.email}?subject=${encodeURIComponent(product.name)}`}>{s.askNoJs}</a></noscript>
       </div>
       <div className="pdp-bar" hidden={!bar}>
-        <span className="pdp-bar-name t-14">{needsSize ? <span id="bar-size-hint">{s.chooseSize}</span> : product.name}</span>
+        <span className="pdp-bar-name">{needsSize ? <span id="bar-size-hint">{s.chooseSize}</span> : product.name}</span>
         <AddToBag product={product} size={size} disabled={needsSize} label={s.addNamed(product.name)} describedBy={needsSize ? 'bar-size-hint' : undefined} />
       </div>
     </>
