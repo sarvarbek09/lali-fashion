@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { img } from '@/lib/data';
-import { t, type Locale } from '@/lib/i18n';
+import { section, t, type Locale } from '@/lib/i18n';
+import strings from '@/lib/i18n-strings/sections/house';
 
 // Purpose: browse every photograph. Default (server, no JS, touch, reduced motion) = a plain lazy grid.
 // A mouse with motion allowed upgrades it to the endless drag wall. Budget: one rAF loop, transforms only.
@@ -34,7 +35,10 @@ export default function Archive({ ids, lang }: { ids: string[]; lang: Locale }) 
       )}
       <dialog ref={dlg} className="ar-light" aria-label={s.photo} onClose={() => setOpen(null)} onClick={() => dlg.current!.close()}>
         {open && <img src={img(open)} alt={s.photo} />}
-        <button autoFocus>{t(lang).nav.close}</button>
+        <div className="ar-light-bar">
+          {open && <span className="t-14">{section(strings, lang).archive.of(ids.indexOf(open) + 1, ids.length)}</span>}
+          <button autoFocus>{t(lang).nav.close}</button>
+        </div>
       </dialog>
     </>
   );
@@ -110,8 +114,8 @@ function Wall({ ids, lang, onOpen }: { ids: string[]; lang: Locale; onOpen: (id:
         ))}
       </div>
       <div className="ar-hud t-12" aria-hidden="true">
-        <span>{s.title}</span>
-        <span>{s.count(ids.length)} · {s.drag}</span>
+        <span>{s.count(ids.length)}</span>
+        <span>{s.drag}</span>
       </div>
     </>
   );

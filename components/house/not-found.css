@@ -1,0 +1,13 @@
+/* 404 (app/global-not-found.tsx): a red field, the house's voice, the ways back in. */
+.nf-body { background: var(--red); color: var(--ivory); }
+.nf-body :focus-visible { outline-color: var(--ivory); }
+.nf-page { min-height: 100svh; display: grid; align-content: start; gap: clamp(24px, 4vw, 48px); padding: 24px var(--edge) 48px; max-width: 1600px; margin-inline: auto; }
+.nf-mark { justify-self: start; color: var(--ivory); min-height: 44px; display: inline-flex; align-items: center; }
+.nf-title { margin-top: clamp(24px, 10vh, 120px); font: 400 clamp(48px, 8vw, 150px)/0.95 var(--display-f); letter-spacing: -0.03em; max-width: 11em; }
+.nf-body-text { font-size: var(--t-20); max-width: 40ch; }
+.nf-links { list-style: none; padding: 0; display: grid; max-width: 900px; }
+.nf-links a { display: block; padding-block: 10px; border-top: 1px solid rgb(240 232 220 / 0.4); font: 400 var(--t-40)/1.15 var(--display-f); text-decoration: none; }
+.nf-links li:last-child a { border-bottom: 1px solid rgb(240 232 220 / 0.4); }
+.nf-links a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.nf-langs { display: flex; gap: 24px; font-size: var(--t-16); }
+.nf-langs a { display: inline-flex; align-items: center; min-height: 44px; }
