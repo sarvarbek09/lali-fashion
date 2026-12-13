@@ -4,7 +4,7 @@ import { HOUSE } from '@/lib/data';
 import { t, type Locale, alternates } from '@/lib/i18n';
 
 export const generateMetadata = async ({ params }: PageProps<'/[lang]/bag'>): Promise<Metadata> => ({
-  title: 'Bag', robots: { index: false },
+  title: t((await params).lang as Locale).bag.title, robots: { index: false },
   alternates: alternates((await params).lang as Locale, '/bag/'),
 });
 
@@ -12,8 +12,8 @@ export default async function BagPage({ params }: PageProps<'/[lang]/bag'>) {
   const lang = (await params).lang as Locale;
   const s = t(lang).bag;
   return (
-    <section className="wrap bag-page">
-      <h1 className="t-28">{s.title}</h1>
+    <section className="letter-page">
+      <h1>{s.title}</h1>
       <noscript>
         <p>{s.noscript} <a href={`mailto:${HOUSE.email}`}>{HOUSE.email}</a>.</p>
       </noscript>
