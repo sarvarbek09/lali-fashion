@@ -1,0 +1,85 @@
+// Shop, product page, bag and search strings added in the Maison rebuild (wave 2, commerce).
+// Strings already in en.ts (shop.*, product.*, bag.*) stay there; these are the new ones.
+import type { SectionStrings } from '@/lib/i18n';
+
+const pieces = (n: number) => (n === 1 ? '1 piece' : `${n} pieces`);
+
+const ruPieces = (n: number) =>
+  `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'вещь' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'вещи' : 'вещей'}`;
+
+const en = {
+  metaShop: 'Couture, ready-to-wear, menswear and accessories by LALI, Tashkent. Save the pieces you like and ask the atelier for price, sizes and availability.',
+  metaCategory: (title: string) => `${title} by LALI, Tashkent. Save the pieces you like and ask the atelier for price, sizes and availability.`,
+  shown: (n: number, total: number) => (n === total ? pieces(total) : `${n} of ${pieces(total)}`),
+  pieces,
+  orderingTitle: 'How to order',
+  emptyHint: 'Clear the filters to see every piece, or walk through the collections.',
+  seeCollections: 'See the collections',
+  view: (name: string, n: number) => `${name}, photograph ${n}`,
+  enlarge: (alt: string) => `Enlarge: ${alt}`,
+  detail: (name: string) => `${name}: photographs in detail`,
+  previous: 'Previous photograph',
+  next: 'Next photograph',
+  actual: 'Actual size',
+  fit: 'Fit to screen',
+  crafts: 'Craft',
+  details: 'Details',
+  howItWorks: 'Pieces in your bag become one request to the atelier, sent by email or on Instagram. Nothing is paid on this site.',
+  showPage: 'See the show',
+  letterOpen: 'Hello LALI, I would like to order the following pieces. Please reply with price and availability.',
+  letterNote: 'The atelier receives this list in one message, with a link to each piece.',
+  emptyDirection: 'Browse the pieces',
+  searchEmpty: 'Try a piece, a colour, a collection or a craft: ikat, velvet, Bukhara.',
+};
+
+export default {
+  en,
+  ru: {
+    metaShop: 'Couture, прет-а-порте, мужская линия и аксессуары LALI, Ташкент. Сохраните понравившиеся вещи и узнайте в ателье цену, размеры и наличие.',
+    metaCategory: (title: string) => `${title} — LALI, Ташкент. Сохраните понравившиеся вещи и узнайте в ателье цену, размеры и наличие.`,
+    shown: (n: number, total: number) => (n === total ? ruPieces(total) : `${n} из ${total} ${total % 10 === 1 && total % 100 !== 11 ? 'вещи' : 'вещей'}`),
+    pieces: ruPieces,
+    orderingTitle: 'Как заказать',
+    emptyHint: 'Сбросьте фильтры, чтобы увидеть все вещи, или посмотрите коллекции.',
+    seeCollections: 'Смотреть коллекции',
+    view: (name: string, n: number) => `${name}, фотография ${n}`,
+    enlarge: (alt: string) => `Увеличить: ${alt}`,
+    detail: (name: string) => `${name}: фотографии крупно`,
+    previous: 'Предыдущая фотография',
+    next: 'Следующая фотография',
+    actual: 'Реальный размер',
+    fit: 'По размеру экрана',
+    crafts: 'Ремесло',
+    details: 'Подробности',
+    howItWorks: 'Вещи из корзины становятся одним запросом в ателье — по почте или в Instagram. На сайте ничего не оплачивается.',
+    showPage: 'Смотреть показ',
+    letterOpen: 'Здравствуйте, LALI! Хочу заказать следующие вещи. Пожалуйста, сообщите цену и наличие.',
+    letterNote: 'Ателье получит этот список одним сообщением, со ссылкой на каждую вещь.',
+    emptyDirection: 'Смотреть вещи',
+    searchEmpty: 'Ищите вещь, цвет, коллекцию или ремесло: икат, бархат, Бухара.',
+  },
+  uz: {
+    metaShop: 'LALI couture, pret-a-porte, erkaklar liniyasi va aksessuarlari, Toshkent. Yoqqan buyumlarni saqlang va atelyedan narx, o‘lcham va mavjudligini so‘rang.',
+    metaCategory: (title: string) => `${title} — LALI, Toshkent. Yoqqan buyumlarni saqlang va atelyedan narx, o‘lcham va mavjudligini so‘rang.`,
+    shown: (n: number, total: number) => (n === total ? `${total} ta buyum` : `${total} ta buyumdan ${n} tasi`),
+    pieces: (n: number) => `${n} ta buyum`,
+    orderingTitle: 'Qanday buyurtma beriladi',
+    emptyHint: 'Barcha buyumlarni ko‘rish uchun filtrlarni tozalang yoki kolleksiyalarni ko‘zdan kechiring.',
+    seeCollections: 'Kolleksiyalarni ko‘rish',
+    view: (name: string, n: number) => `${name}, ${n}-surat`,
+    enlarge: (alt: string) => `Kattalashtirish: ${alt}`,
+    detail: (name: string) => `${name}: suratlar yaqindan`,
+    previous: 'Oldingi surat',
+    next: 'Keyingi surat',
+    actual: 'Asl o‘lcham',
+    fit: 'Ekranga moslash',
+    crafts: 'Hunar',
+    details: 'Tafsilotlar',
+    howItWorks: 'Savatdagi buyumlar atelyega bitta so‘rov bo‘lib, elektron pochta yoki Instagram orqali yuboriladi. Saytda hech narsa to‘lanmaydi.',
+    showPage: 'Namoyishni ko‘rish',
+    letterOpen: 'Assalomu alaykum, LALI! Quyidagi buyumlarga buyurtma bermoqchiman. Iltimos, narxi va mavjudligini yozib yuboring.',
+    letterNote: 'Atelye bu ro‘yxatni har bir buyum havolasi bilan bitta xabarda oladi.',
+    emptyDirection: 'Buyumlarni ko‘rish',
+    searchEmpty: 'Buyum, rang, kolleksiya yoki hunar nomini yozing: abr, baxmal, Buxoro.',
+  },
+} satisfies SectionStrings<typeof en>;
