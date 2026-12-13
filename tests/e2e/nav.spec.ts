@@ -102,3 +102,11 @@ test('header hides on scroll down past 140px, returns on scroll up; stays under 
   await page.waitForTimeout(300);
   await expect(banner(page)).toBeInViewport();
 });
+
+test('ru search finds a piece by its Russian name and shows it in Russian', async ({ page }) => {
+  await page.goto('/ru/');
+  await banner(page).getByRole('button', { name: 'Поиск' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Поиск' });
+  await sheet.getByRole('searchbox').fill('тюля');
+  await expect(sheet.getByRole('link', { name: /Платье из чёрного тюля/ })).toHaveAttribute('href', '/ru/shop/black-tulle-gown/');
+});

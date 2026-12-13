@@ -66,3 +66,33 @@ test('without JS the product page still offers a way to ask', async ({ browser }
   await expect(ask).toHaveAttribute('href', /^mailto:.+\?subject=Green%20silk%20coat/);
   await ctx.close();
 });
+
+test('detail view: a photograph opens a modal, arrows step, Esc closes and focus returns', async ({ page }) => {
+  await page.goto(`/en/shop/${PIECE.slug}/`);
+  const opener = page.getByRole('button', { name: /^Enlarge/ }).first();
+  await opener.click();
+  const zoom = page.getByRole('dialog', { name: `${PIECE.name}: photographs in detail` });
+  await expect(zoom).toBeVisible();
+  await expect(zoom.getByText('1 / 3')).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(zoom.getByText('2 / 3')).toBeVisible();
+  await zoom.getByRole('button', { name: 'Actual size' }).click();
+  await expect(zoom.getByRole('button', { name: 'Actual size' })).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  await expect(zoom).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+for (const [lang, name, related] of [
+  ['ru', 'Пальто из зелёного шёлка, бухарское золото', 'Из той же истории'],
+  ['uz', 'Yashil shoyi palto, Buxoro oltini', null],
+] as const) {
+  test(`${lang}: product name and bag line are translated`, async ({ page }) => {
+    await page.goto(`/${lang}/shop/${PIECE.slug}/`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+    await expect(page).toHaveTitle(new RegExp(name));
+    if (related) await expect(page.locator('#rel-h')).toHaveText(related);
+    await page.locator('.pdp-add .add').click();
+    await expect(page.getByRole('dialog').getByRole('link', { name })).toBeVisible();
+  });
+}

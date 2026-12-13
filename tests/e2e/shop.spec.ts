@@ -93,3 +93,19 @@ test.describe('without JavaScript', () => {
     await expect(tiles(page)).toHaveCount(41);
   });
 });
+
+test('ru and uz shops show translated piece names and every piece', async ({ page }) => {
+  await page.goto('/ru/shop/');
+  await expect(tiles(page)).toHaveCount(41);
+  await expect(page.getByRole('link', { name: 'Платье из чёрного тюля', exact: true })).toBeVisible();
+  await page.goto('/uz/shop/');
+  await expect(tiles(page)).toHaveCount(41);
+  await expect(page.getByRole('link', { name: 'Qora tyul libos', exact: true })).toBeVisible();
+});
+
+test('the wall is grouped by show, each group titled and linked to its show page', async ({ page }) => {
+  await page.goto('/en/shop/');
+  const groups = page.locator('.wall-group');
+  expect(await groups.count()).toBeGreaterThan(1);
+  await expect(groups.first().getByRole('heading', { level: 2 }).getByRole('link')).toHaveAttribute('href', /^\/en\/collections\/[^/]+\/$/);
+});
