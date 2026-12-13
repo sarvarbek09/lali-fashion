@@ -80,7 +80,7 @@ test('language switcher links to the same page in each locale and keeps the path
 });
 
 test('header is transparent with ivory type over a red stage, solid ivory on a light page', async ({ page }) => {
-  await page.goto('/en/maison/');
+  await page.goto('/en/');
   await expect(banner(page)).toHaveAttribute('data-tone', 'red');
   await expect(banner(page)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await page.goto('/en/shop/');
