@@ -33,11 +33,15 @@ export function Stage({ frames, lang, heading, viewPiece, tone }: { frames: Fram
       const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el.querySelector('.stg-run'), start: 'top top', end: 'bottom bottom', scrub: true } });
       looks.forEach((look, i) => {
         const at = i * STEP; // the moment look i reaches the front
+        const cap = look.querySelector('.stg-cap');
         if (i > 0) {
           tl.fromTo(look, { z: -2800 }, { z: 0, ease: 'power2.out', duration: STEP - HOLD }, at - (STEP - HOLD))
             .fromTo(look, { opacity: 0 }, { opacity: 1, ease: 'power1.out', duration: 0.3 }, at - (STEP - HOLD) + 0.1);
+          // the name arrives only once the look has reached the front, so two captions never overlap
+          if (cap) tl.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: 0.12 }, at - 0.12);
         }
         if (i < n - 1) {
+          if (cap) tl.to(cap, { opacity: 0, duration: 0.1 }, at + HOLD);
           tl.to(look, { z: 700, xPercent: i % 2 ? 70 : -70, ease: 'power2.in', duration: STEP - HOLD }, at + HOLD)
             .to(look, { opacity: 0, ease: 'power1.in', duration: 0.35 }, at + HOLD + 0.45);
         }

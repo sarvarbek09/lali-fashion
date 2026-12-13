@@ -63,4 +63,4 @@ export function Niche({ className }: { className?: string }) {
 }
 
 /** The arch's inner opening, for clipping a photograph into the niche (objectBoundingBox units). */
-export const ARCH_CLIP = 'M0.14 1 V0.405 Q0.14 0.21 0.5 0.1 Q0.86 0.21 0.86 0.405 V1 Z';
+export const ARCH_CLIP = 'M0.14 0.98 V0.405 Q0.14 0.21 0.5 0.1 Q0.86 0.21 0.86 0.405 V0.98 Z'; // bottom = the floor line at y 392/400

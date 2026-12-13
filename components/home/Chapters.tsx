@@ -19,6 +19,7 @@ export function Chapters({ lang }: { lang: Locale }) {
                 <span className="hc-season">{c.season}</span>
                 <span className="hc-title">{c.title}</span>
                 <span className="hc-place">{c.place}</span>
+                <span className="hc-lede">{c.lede}</span>
               </span>
             </Link>
           </li>

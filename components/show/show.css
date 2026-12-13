@@ -25,7 +25,7 @@
 /* ---- the story: lede, body, one or two photographs, asymmetric ---- */
 .story { display: grid; gap: 32px; max-width: 1600px; margin-inline: auto; padding: 14svh var(--edge); }
 .story-lede { font: 400 var(--t-40)/1.18 var(--display-f); max-width: 20ch; text-wrap: balance; }
-.story-body { display: grid; gap: 16px; max-width: 52ch; }
+.story-body { display: grid; gap: 16px; max-width: 52ch; font-family: var(--sans-f); line-height: 1.6; }
 .story-ph img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--stone); }
 .story-ph-1 { width: 72%; justify-self: end; }
 @media (min-width: 900px) {

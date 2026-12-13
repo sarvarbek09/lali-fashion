@@ -16,6 +16,7 @@
 .hc-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--d-stage) var(--ease-out); }
 .hc-text { display: grid; gap: 6px; align-content: start; }
 .hc-season, .hc-place { font-size: var(--t-14); }
+.hc-lede { max-width: 38ch; margin-top: 18px; font: 400 var(--t-20)/1.35 var(--display-f); }
 .hc-title { font: 400 clamp(40px, 7vw, 128px)/0.95 var(--display-f); letter-spacing: -0.02em; text-wrap: balance; }
 @media (min-width: 900px) {
   .hc-item a { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; padding-block: 6svh; }
@@ -26,7 +27,8 @@
 }
 @media (hover: hover) {
   .hc-item a:hover .hc-ph img { transform: scale(1.03); }
-  .hc-item a:hover .hc-title { color: var(--red); }
+  .hc-item a:hover .hc-lede { max-width: 38ch; margin-top: 18px; font: 400 var(--t-20)/1.35 var(--display-f); }
+.hc-title { color: var(--red); }
 }
 
 /* where the house has shown: the dates from lib/data.ts SHOWS; the two Paris weeks set larger */
