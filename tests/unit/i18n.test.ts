@@ -12,9 +12,9 @@ describe('i18n', () => {
     expect(isLocale('fr')).toBe(false);
     expect(isLocale('toString')).toBe(false);
   });
-  it('returns the English dictionary, and English for untranslated locales', () => {
+  it('returns the English dictionary and the translated ones', () => {
     expect(t('en').notFound.title).toBe('Page not found');
-    expect(t('uz').product.addNamed('X')).toBe('Add to bag: X');
+    expect(t('uz').product.addNamed('X')).toBe('Savatga qo‘shish: X');
   });
   it('switches the locale of a path and keeps the rest', () => {
     expect(switchLocale('/en/shop/ikat-silk-dress/', 'ru')).toBe('/ru/shop/ikat-silk-dress/');
@@ -38,6 +38,7 @@ describe('i18n', () => {
   it('localizes content from an overlay and keeps English otherwise', () => {
     const c = COLLECTIONS[0];
     expect(localizeCollection(c, 'ru', { [c.slug]: { title: 'Меланхолия' } })).toMatchObject({ title: 'Меланхолия', lede: c.lede });
-    expect(localizeCollection(c, 'ru')).toBe(c);
+    expect(localizeCollection(c, 'en')).toBe(c);
+    expect(localizeCollection(c, 'ru').lede).not.toBe(c.lede);
   });
 });
