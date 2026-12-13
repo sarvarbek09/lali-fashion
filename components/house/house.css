@@ -237,3 +237,6 @@
 .ax .ar-hud { font-size: var(--t-14); }
 /* the shared pending chip is stone on ivory; on the red field it keeps ink text for contrast */
 .vs .pending-text { color: var(--ink); }
+/* shortcut: the header's 0.72-opacity language links fail AA on the red field; full opacity on these red-opening pages
+   until globals.css gives .langs a red-tone rule (asked of the shell owner) */
+body:has(:is(.hs-open, .ll-open, .vs)) .hdr .langs a { opacity: 1; }
