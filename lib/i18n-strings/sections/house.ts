@@ -55,8 +55,8 @@ const en = {
     of: (n: number, total: number) => `${n} of ${total}`,
   },
   notFound: {
-    title: 'This page is not in the house.',
-    body: 'The address may be mistyped, or the page has moved. These are open:',
+    title: 'Page not found',
+    body: 'This address is not in the house. It may be mistyped, or the page has moved. These are open:',
     other: 'Other languages',
   },
 };
@@ -117,8 +117,8 @@ export default {
       of: (n: number, total: number) => `${n} из ${total}`,
     },
     notFound: {
-      title: 'Этой страницы нет в доме.',
-      body: 'Возможно, в адресе опечатка или страница переехала. Открыто:',
+      title: 'Страница не найдена',
+      body: 'Такого адреса в доме нет. Возможно, в нём опечатка или страница переехала. Открыто:',
       other: 'Другие языки',
     },
   },
@@ -176,8 +176,8 @@ export default {
       of: (n: number, total: number) => `${n} / ${total}`,
     },
     notFound: {
-      title: 'Bu sahifa moda uyida yo‘q.',
-      body: 'Manzilda xato bo‘lishi yoki sahifa ko‘chgan bo‘lishi mumkin. Ochiq sahifalar:',
+      title: 'Sahifa topilmadi',
+      body: 'Moda uyida bunday manzil yo‘q. Unda xato bo‘lishi yoki sahifa ko‘chgan bo‘lishi mumkin. Ochiq sahifalar:',
       other: 'Boshqa tillar',
     },
   },

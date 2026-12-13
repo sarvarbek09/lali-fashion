@@ -14,7 +14,7 @@ for (const lang of ['en', 'ru', 'uz'] as const) {
     else await expect(cap).toContainText(lang === 'en' ? 'Translated from Russian.' : 'Rus tilidan tarjima.');
     await expect(page.locator('.ll-show')).toHaveCount(PARIS.length);
     for (const p of PARIS) await expect(page.locator('.ll-chron')).toContainText(p.title[lang]);
-    await expect(page.locator('.ll-chron').getByRole('link', { name: /./ }).first()).toHaveAttribute('href', `/${lang}/collections/fw25-couture/`);
+    await expect(page.locator('.ll-show-links > a')).toHaveAttribute('href', `/${lang}/collections/fw25-couture/`);
     for (const a of await page.locator('a[target="_blank"]').all()) await expect(a).toHaveAttribute('rel', /noopener/);
     await expect(page.locator('link[rel="alternate"][hreflang="ru"]')).toHaveAttribute('href', /\/ru\/lali\/$/);
   });

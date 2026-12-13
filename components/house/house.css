@@ -4,8 +4,10 @@
 .hs-h { font: 400 var(--t-28)/1.1 var(--display-f); padding-bottom: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--stone); }
 .hs-display { font: 400 var(--d-64)/1 var(--display-f); letter-spacing: -0.02em; }
 .hs img, .ll img, .vs img { width: 100%; }
-.hs figure, .ll figure { background: var(--stone); overflow: hidden; }
-.hs figure img, .ll figure img { height: 100%; object-fit: cover; }
+/* photo frames only: the quote figures stay on the page colour */
+.hs-step figure, .ll-crafts figure { margin: 0; background: var(--stone); overflow: hidden; }
+.ll-quote { margin-block: 0; }
+.hs-step figure img, .ll-crafts figure img { height: 100%; object-fit: cover; }
 
 /* a red opening that runs under the header (.under) and owns its top spacing */
 .hs-open, .ll-open {
@@ -233,3 +235,5 @@
 .ax .ar-light { background: rgb(23 21 20 / 0.96); }
 .ar-light-bar { display: flex; align-items: center; gap: 32px; }
 .ax .ar-hud { font-size: var(--t-14); }
+/* the shared pending chip is stone on ivory; on the red field it keeps ink text for contrast */
+.vs .pending-text { color: var(--ink); }

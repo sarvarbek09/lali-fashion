@@ -135,7 +135,7 @@ for (const lang of ['ru', 'uz']) {
 test('404: plain page with the ways back in and the other languages', async ({ page }) => {
   const res = await page.goto('/en/no-such-page/');
   expect(res!.status()).toBe(404);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page is not in the house.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
   await expect(page.getByRole('link', { name: 'Lali Fazilova' })).toHaveAttribute('href', '/en/lali/');
   await expect(page.getByRole('link', { name: 'Русский' })).toHaveAttribute('href', '/ru/');
 });
