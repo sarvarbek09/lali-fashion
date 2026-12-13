@@ -23,6 +23,7 @@ export function ProductGallery({ pics, label, name, morph }: { pics: Pic[]; labe
   const [n, setN] = useState(1);
   const [at, setAt] = useState(0);
   const [actual, setActual] = useState(false);
+  const [isOpen, setIsOpen] = useState(false); // the counter exists only while open, so the page has one "n / m"
   const dlg = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
   // the strip only scrolls below 1024px; a stacked desktop wall needs no tab stop
@@ -44,6 +45,7 @@ export function ProductGallery({ pics, label, name, morph }: { pics: Pic[]; labe
   };
   function open(k: number) {
     setActual(false);
+    setIsOpen(true);
     dlg.current!.showModal();
     go(k, false);
   }
@@ -68,14 +70,14 @@ export function ProductGallery({ pics, label, name, morph }: { pics: Pic[]; labe
       </div>
       {pics.length > 1 && <p className="pg-count" aria-hidden="true">{n} / {pics.length}</p>}
 
-      <dialog ref={dlg} className={`zoom${actual ? ' is-actual' : ''}`} aria-label={s.detail(name)}
+      <dialog ref={dlg} className={`zoom${actual ? ' is-actual' : ''}`} aria-label={s.detail(name)} onClose={() => setIsOpen(false)}
         onKeyDown={(e) => {
           if (actual) return; // arrow keys pan the photograph at actual size
           if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
           if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
         }}>
         <div className="zoom-bar">
-          <p aria-live="polite">{at + 1} / {pics.length}</p>
+          <p aria-live="polite">{isOpen && `${at + 1} / ${pics.length}`}</p>
           <div className="zoom-actions">
             <button type="button" aria-pressed={actual} onClick={() => setActual(!actual)}>{s.actual}</button>
             {pics.length > 1 && <>
