@@ -57,3 +57,6 @@
   .h-shop { grid-template-columns: 5fr 7fr; column-gap: var(--gutter); align-items: start; }
   .h-shop p { grid-column: 2; }
 }
+
+/* "The latest show" sits on its own line above the date, so the date never wraps under a larger serif word */
+.op-meta .op-fade .op-season { display: block; }
