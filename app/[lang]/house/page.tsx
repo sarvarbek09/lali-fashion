@@ -1,76 +1,147 @@
 import type { Metadata } from 'next';
-import { alternates, type Locale } from '@/lib/i18n';
-import { COLLABS, CRAFT, PRESS, SHOWS, img } from '@/lib/data';
+import Link from 'next/link';
+import Hd from '@/components/house/Hd';
+import Drift from '@/components/house/Drift';
+import { alternates, href, localizeCraft, localizeLook, localizeShow, section, type Locale } from '@/lib/i18n';
+import strings from '@/lib/i18n-strings/sections/house';
+import ru from '@/lib/content/ru';
+import uz from '@/lib/content/uz';
+import { COLLABS, CRAFT, LOOKS, PRESS, SHOWS, img } from '@/lib/data';
+import { BIO, NAME, PARIS, SHOW_SLUG } from '@/lib/lali';
+import '@/components/house/house.css';
 
-export const generateMetadata = async ({ params }: PageProps<'/[lang]/house'>): Promise<Metadata> => ({
-  title: 'The House', description: 'LALI Fashion House in Tashkent: the designer Lali Fazylova, the crafts behind the clothes, and the shows from Moscow to Paris and Urumqi.',
-  alternates: alternates((await params).lang as Locale, '/house/'),
-});
+export const generateMetadata = async ({ params }: PageProps<'/[lang]/house'>): Promise<Metadata> => {
+  const lang = (await params).lang as Locale;
+  const s = section(strings, lang).house;
+  return { title: s.metaTitle, description: s.metaDescription, alternates: alternates(lang, '/house/') };
+};
 
-export default function House() {
+// collaborations and press have no localize* helper in lib/i18n.ts; the translations sit in lib/content
+const CONTENT = { en: null, ru, uz } as const;
+
+export default async function House({ params }: PageProps<'/[lang]/house'>) {
+  const lang = (await params).lang as Locale;
+  const S = section(strings, lang);
+  const s = S.house;
+  const c = CONTENT[lang];
+  const fw25 = PARIS.find((p) => p.id === 'fw25')!;
+  const coat = localizeLook(LOOKS.find((l) => l.slug === 'green-silk-coat')!, lang);
+  const zardozi = localizeCraft(CRAFT[0], 0, lang);
+  const shows = SHOWS.map((x, i) => ({ ...localizeShow(x, i, lang), i }));
+  const years = [...new Set(shows.map((x) => x.year))];
+
   return (
-    <div className="wrap page house">
-      <section className="house-intro" aria-labelledby="h-h">
-        <div className="house-text">
-          <p className="label">LALI Fashion House · Tashkent</p>
-          <h1 id="h-h">Old needlework, worn now.</h1>
-          <p className="t-20">LALI is the Tashkent fashion house of designer Lali Fazylova, making couture and ready-to-wear for women and men, and textiles for the home under LALI Home.</p>
-          <p>The house says its first aim is to support and revive the craft and textile heritage of Uzbekistan, with sustainable production in its ateliers and workshops. Its research into old sewing techniques, lost patterns and cuts has made the house a place to experiment with the sewing traditions of the East.</p>
-          <p>Its gold embroidery is stitched by gulbur masters; ikat and suzani run through the ready-to-wear. The red of the house is LAL, the ruby.</p>
+    <article className="hs">
+      <header className="hs-open under" data-tone="red">
+        <h1 className="hs-title">{s.title}</h1>
+        <p className="hs-bio">{BIO[lang]}</p>
+        <p className="hs-designer">
+          {s.designer}: <Link href={href(lang, '/lali/')}>{NAME[lang]}</Link>
+        </p>
+      </header>
+
+      {/* signature: ornament, technique, garment (The Gold of Bukhara; references from ELLE Uzbekistan, see lib/lali.ts) */}
+      <section className="hs-chain-sec wrap" aria-labelledby="hs-chain-h">
+        <div className="hs-chain-head">
+          <h2 id="hs-chain-h" className="hs-display">{s.chainTitle}</h2>
+          <p className="t-20">{s.chainIntro}</p>
         </div>
-        <img src={img('p148')} alt="An embroiderer stitching flowers in coloured thread" width={800} height={1000} />
+        <Drift className="hs-chain">
+          <li className="hs-step hs-step-1">
+            <figure><Hd code="DLsxTogIRa8" lang={lang} sizes="(min-width: 1024px) 25vw, 70vw" /></figure>
+            <h3>{s.ornament}</h3>
+            <p>{fw25.points[lang][1]}</p>
+          </li>
+          <li className="hs-step hs-step-2">
+            <figure><img src={img(CRAFT[0].img)} alt={zardozi.sub} width={400} height={500} loading="lazy" /></figure>
+            <h3>{s.technique}</h3>
+            <p>{zardozi.title}. {zardozi.text}</p>
+          </li>
+          <li className="hs-step hs-step-3">
+            <figure><Hd code="DTjlwYFCMi1" lang={lang} sizes="(min-width: 1024px) 40vw, 100vw" /></figure>
+            <h3>{s.garment}</h3>
+            <p>{coat.name}. <Link href={href(lang, '/collections/fw25-couture/')}>{s.toCollection}</Link></p>
+          </li>
+        </Drift>
       </section>
 
-      <section aria-labelledby="hc-h">
-        <h2 id="hc-h" className="t-20 house-h">The crafts</h2>
-        <ul className="house-crafts">
-          {CRAFT.map((c) => (
-            <li key={c.title}>
-              <img src={img(c.img)} alt={c.sub} width={400} height={500} loading="lazy" />
-              <h3 className="t-20">{c.title}</h3>
-              <p className="t-14">{c.sub}</p>
-              <p>{c.text}</p>
-            </li>
-          ))}
+      <section className="hs-crafts-sec wrap" aria-labelledby="hs-crafts-h">
+        <h2 id="hs-crafts-h" className="hs-h">{s.crafts}</h2>
+        <ul className="hs-crafts">
+          {CRAFT.map((x, i) => {
+            const k = localizeCraft(x, i, lang);
+            return (
+              <li key={x.title}>
+                <h3 className="hs-craft-name">{k.title}</h3>
+                <div className="hs-craft-text">
+                  <p className="hs-craft-sub">{k.sub}</p>
+                  <p>{k.text}</p>
+                </div>
+                <img src={img(x.img)} alt={k.sub} width={400} height={500} loading="lazy" />
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      <section aria-labelledby="hs-h">
-        <h2 id="hs-h" className="t-20 house-h">Shows and moments</h2>
-        <ol className="house-shows">
-          {SHOWS.map((s) => (
-            <li key={s.title}>
-              <span className="t-14">{s.year}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
+      <section className="hs-years-sec wrap" aria-labelledby="hs-years-h">
+        <h2 id="hs-years-h" className="hs-h">{s.shows}</h2>
+        <ol className="hs-years">
+          {years.map((y) => (
+            <li key={y} className="hs-year">
+              <p className="hs-year-n" aria-hidden="true">{y}</p>
+              <ol className="hs-year-shows">
+                {shows.filter((x) => x.year === y).map((x) => (
+                  <li key={x.i}>
+                    <h3><span className="sr-only">{y}: </span>{SHOW_SLUG[x.i] ? <Link href={href(lang, `/collections/${SHOW_SLUG[x.i]}/`)}>{x.title}</Link> : x.title}</h3>
+                    <p>{x.text}</p>
+                  </li>
+                ))}
+              </ol>
             </li>
           ))}
         </ol>
       </section>
 
-      <section aria-labelledby="hk-h">
-        <h2 id="hk-h" className="t-20 house-h">Collaborations</h2>
-        <div className="house-collabs">
-          {COLLABS.map((c) => (
-            <article key={c.title}>
-              <div className="house-pics">{c.imgs.map((x) => <img key={x} src={img(x)} alt="" width={400} height={500} loading="lazy" />)}</div>
-              <h3 className="t-20">{c.title}</h3>
-              <p>{c.text}</p>
+      <section className="hs-partners" data-tone="dark" aria-labelledby="hs-partners-h">
+        <div className="wrap hs-partners-in">
+          <div>
+            <h2 id="hs-partners-h" className="hs-display">{s.partners}</h2>
+            <p>{s.partnersOf}</p>
+          </div>
+          <dl>
+            {fw25.partners!.map((p) => <div key={p.name}><dt>{p.role[lang]}</dt><dd>{p.name}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      <section className="hs-collabs-sec wrap" aria-labelledby="hs-collabs-h">
+        <h2 id="hs-collabs-h" className="hs-h">{s.collabs}</h2>
+        <div className="hs-collabs">
+          {COLLABS.map((x, i) => (
+            <article key={x.title}>
+              <div className="hs-pics">{x.imgs.map((id) => <img key={id} src={img(id)} alt="" width={400} height={500} loading="lazy" />)}</div>
+              <h3>{x.title}</h3>
+              <p>{c?.collabs[i].text ?? x.text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="hp-h">
-        <h2 id="hp-h" className="t-20 house-h">Press</h2>
-        <ul className="house-press">
-          {PRESS.map((p) => (
+      <section className="hs-press-sec wrap" aria-labelledby="hs-press-h">
+        <h2 id="hs-press-h" className="hs-h">{s.press}</h2>
+        <ul className="hs-press">
+          {PRESS.map((p, i) => (
             <li key={p.url}>
-              <a href={p.url} target="_blank" rel="noopener"><span className="t-14">{p.name}</span><span>{p.title}</span></a>
+              <a href={p.url} target="_blank" rel="noopener">
+                <span className="hs-press-name">{p.name}</span>
+                <span className="hs-press-title">{c?.press[i].title ?? p.title}</span>
+                <span className="sr-only">{S.newTab}</span>
+              </a>
             </li>
           ))}
         </ul>
       </section>
-    </div>
+    </article>
   );
 }

@@ -1,31 +1,50 @@
 import type { Metadata } from 'next';
+import Hd from '@/components/house/Hd';
 import { Pending } from '@/components/Pending';
-import { t, type Locale, alternates } from '@/lib/i18n';
-import { HOUSE, img } from '@/lib/data';
+import { alternates, section, t, type Locale } from '@/lib/i18n';
+import strings from '@/lib/i18n-strings/sections/house';
+import ru from '@/lib/content/ru';
+import uz from '@/lib/content/uz';
+import { HOUSE } from '@/lib/data';
+import '@/components/house/house.css';
 
-export const generateMetadata = async ({ params }: PageProps<'/[lang]/visit'>): Promise<Metadata> => ({
-  title: 'Visit', description: 'The LALI boutique and atelier, Nukus street 32, Tashkent. Fittings and orders.',
-  alternates: alternates((await params).lang as Locale, '/visit/'),
-});
+export const generateMetadata = async ({ params }: PageProps<'/[lang]/visit'>): Promise<Metadata> => {
+  const lang = (await params).lang as Locale;
+  const s = section(strings, lang).visit;
+  return { title: s.metaTitle, description: s.metaDescription, alternates: alternates(lang, '/visit/') };
+};
+
+const ADDRESS: Record<Locale, string> = { en: HOUSE.address, ru: ru.house.address, uz: uz.house.address };
 
 export default async function Visit({ params }: PageProps<'/[lang]/visit'>) {
   const lang = (await params).lang as Locale;
-  const s = t(lang);
+  const S = section(strings, lang);
+  const s = S.visit;
+  const d = t(lang);
   return (
-    <div className="wrap page visit-page">
-      <div className="visit-text">
-        <h1>{s.visit.title}</h1>
-        <p className="t-20">{HOUSE.address}</p>
-        <a href={HOUSE.map} target="_blank" rel="noopener">{s.home.map}</a>
-        <dl className="pdp-dl">
-          <div><dt>{s.visit.hours}</dt><dd><Pending label={s.home.hoursTbc} /></dd></div>
-          <div><dt>{s.visit.orders}</dt><dd>{s.visit.ordersText}</dd></div>
-          <div><dt>{s.visit.email}</dt><dd><a href={`mailto:${HOUSE.email}`}>{HOUSE.email}</a></dd></div>
-          <div><dt>Instagram</dt><dd><a href={HOUSE.instagram} target="_blank" rel="noopener">@lalifashion</a> · <a href={HOUSE.home} target="_blank" rel="noopener">@lali_home</a></dd></div>
+    <div className="vs under" data-tone="red">
+      <div className="vs-text">
+        <h1 className="vs-title">{s.title}</h1>
+        <address className="vs-address">
+          <span className="sr-only">{s.address}: </span>{ADDRESS[lang]}
+        </address>
+        <a className="vs-map" href={HOUSE.map} target="_blank" rel="noopener">{d.home.map} <span className="sr-only">{S.newTab}</span></a>
+        <dl className="vs-dl">
+          <div><dt>{d.visit.hours}</dt><dd><Pending label={s.hoursTbc} /></dd></div>
+          <div><dt>{d.visit.orders}</dt><dd>{d.visit.ordersText}</dd></div>
+          <div><dt>{d.visit.email}</dt><dd><a href={`mailto:${HOUSE.email}`}>{HOUSE.email}</a></dd></div>
+          <div>
+            <dt>{s.instagram}</dt>
+            <dd className="vs-pair">
+              <a href={HOUSE.instagram} target="_blank" rel="noopener">@lalifashion<span className="sr-only"> {S.newTab}</span></a>
+              <a href={HOUSE.home} target="_blank" rel="noopener">@lali_home<span className="sr-only"> {S.newTab}</span></a>
+            </dd>
+          </div>
+          <div><dt>{s.telegram}</dt><dd><a href={HOUSE.telegram} target="_blank" rel="noopener">t.me/lalifashion<span className="sr-only"> {S.newTab}</span></a></dd></div>
         </dl>
-        <a className="bag-btn" href={HOUSE.dm} target="_blank" rel="noopener">{s.visit.message}</a>
+        <a className="vs-btn" href={HOUSE.dm} target="_blank" rel="noopener">{d.visit.message}<span className="sr-only"> {S.newTab}</span></a>
       </div>
-      <img src={img('p78')} alt="Two pomegranates on a plate over a ruby LALI cloth" width={800} height={1000} />
+      <figure className="vs-photo"><Hd code="DVS2LruCDEU" lang={lang} sizes="(min-width: 1024px) 42vw, 100vw" eager /></figure>
     </div>
   );
 }
