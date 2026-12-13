@@ -1,34 +1,42 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { href, t, type Locale, alternates } from '@/lib/i18n';
+import { alternates, href, localizeCollection, section, t, type Locale } from '@/lib/i18n';
+import show from '@/lib/i18n-strings/sections/show';
 import { listCollections, listProducts } from '@/lib/catalog';
-import { img } from '@/lib/data';
-import { Morph } from '@/components/motion/PageTransition';
+import { Photo } from '@/components/show/Photo';
+import { HERO } from '@/components/show/data';
+import '@/components/show/show.css';
 
-export const generateMetadata = async ({ params }: PageProps<'/[lang]/collections'>): Promise<Metadata> => ({
-  title: 'Collections', description: 'LALI collections, from the Gold of Bukhara couture shown in Paris to Melancholia and Spring–Summer 2026.',
-  alternates: alternates((await params).lang as Locale, '/collections/'),
-});
+export const generateMetadata = async ({ params }: PageProps<'/[lang]/collections'>): Promise<Metadata> => {
+  const lang = (await params).lang as Locale;
+  return { title: t(lang).collections.title, description: section(show, lang).indexDescription, alternates: alternates(lang, '/collections/') };
+};
 
-// Ledger of collections. Desktop: one image frame on the right shows the hovered/focused row (CSS crossfade, first row by default).
-// Below 1024px the same image is the row's thumbnail.
+// The shows as chapters, newest first. Desktop: one frame on the right shows the hovered/focused chapter's photograph
+// (CSS crossfade, the first chapter by default, instant under reduced motion). Below 1024px it is each row's thumbnail.
 export default async function Collections({ params }: PageProps<'/[lang]/collections'>) {
   const lang = (await params).lang as Locale;
   const s = t(lang);
   return (
-    <div className="wrap page">
-      <h1>{s.collections.title}</h1>
-      <ul className="cx">
-        {listCollections().map((c, i) => (
-          <li key={c.slug} className="cx-row">
-            <Link href={href(lang, `/collections/${c.slug}/`)}>
-              <Morph name={`col-${c.slug}`}><img src={img(c.cover)} alt="" width={400} height={500} loading={i === 0 ? 'eager' : 'lazy'} /></Morph>
-              <span className="cx-title">{c.title}</span>
-              <span className="cx-meta t-14">{c.season} · {c.place}</span>
-              <span className="cx-n t-14">{s.shop.shown(listProducts({ collection: c.slug }).length)}</span>
-            </Link>
-          </li>
-        ))}
+    <div className="wrap chapters">
+      <header className="chapters-head">
+        <h1>{s.collections.title}</h1>
+        <p>{section(show, lang).indexLede}</p>
+      </header>
+      <ul className="chap">
+        {listCollections().map((base, i) => {
+          const c = localizeCollection(base, lang);
+          return (
+            <li key={c.slug} className="cx-row">
+              <Link href={href(lang, `/collections/${c.slug}/`)}>
+                <Photo code={HERO[c.slug]} lang={lang} sizes="(min-width: 1024px) 40vw, 72px" decorative eager={i === 0} />
+                <span className="chap-season">{c.season}</span>
+                <span className="chap-title">{c.title}</span>
+                <span className="chap-meta">{c.place}<span className="chap-n">{s.shop.shown(listProducts({ collection: c.slug }).length)}</span></span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
