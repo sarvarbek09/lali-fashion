@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { ShopListing } from '@/components/ShopListing';
-import { t, type Locale, alternates } from '@/lib/i18n';
+import { alternates, section, t, type Locale } from '@/lib/i18n';
+import shop from '@/lib/i18n-strings/sections/shop';
 
-export const generateMetadata = async ({ params }: PageProps<'/[lang]/shop'>): Promise<Metadata> => ({
-  title: 'Shop', description: 'Couture, ready-to-wear, menswear and accessories by LALI. Add pieces to a list and ask the atelier for price, sizes and availability.',
-  alternates: alternates((await params).lang as Locale, '/shop/'),
-});
+export async function generateMetadata({ params }: PageProps<'/[lang]/shop'>): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
+  return { title: t(lang).nav.shop, description: section(shop, lang).metaShop, alternates: alternates(lang, '/shop/') };
+}
 
 export default async function ShopPage({ params }: PageProps<'/[lang]/shop'>) {
   const lang = (await params).lang as Locale;
