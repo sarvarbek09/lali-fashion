@@ -1,8 +1,20 @@
-import { Jost, Prata } from 'next/font/google';
+import { Cormorant, Inter_Tight } from 'next/font/google';
 
-// Prata (Didone) is the house's display voice (latin + cyrillic; it ships no latin-ext); Jost carries body and UI
-// (Uzbek o‘ g‘ use U+2018, inside the latin subset).
-const display = Prata({ weight: '400', subsets: ['latin', 'cyrillic'], variable: '--display', display: 'swap' });
-const sans = Jost({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--sans', display: 'swap' });
+// Cormorant: sculptural high-contrast serif for the couture voice, with true italics for editorial emphasis.
+// Inter Tight: crisp, architectural neo-grotesk for UI, labels, and reading copy. Both carry latin-ext (Uzbek o‘ g‘) and cyrillic.
+const display = Cormorant({
+  weight: ['300', '400', '500', '600'],
+  style: ['normal', 'italic'],
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  variable: '--display',
+  display: 'swap',
+});
+
+const sans = Inter_Tight({
+  weight: ['300', '400', '500', '600'],
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  variable: '--sans',
+  display: 'swap',
+});
 
 export const fontVars = `${display.variable} ${sans.variable}`;

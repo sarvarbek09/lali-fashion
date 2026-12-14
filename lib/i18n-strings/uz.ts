@@ -2,8 +2,8 @@
 // Swap the Dict import for `typeof import('./en').default` once en moves here.
 import type { Dict } from '../i18n';
 
-// Uzbek takes no plural after a number: 1 ta buyum, 5 ta buyum.
-const pieces = (n: number) => `${n} ta buyum`;
+// Uzbek takes no plural after a number: 1 ta model, 5 ta model. "Model" is what a fashion house calls a design.
+const pieces = (n: number) => `${n} ta model`;
 const photos = (n: number) => `${n} ta surat`;
 
 const uz: Dict = {
@@ -12,58 +12,53 @@ const uz: Dict = {
     women: 'Ayollar', men: 'Erkaklar', accessories: 'Aksessuarlar', main: 'Asosiy menyu', homeLabel: 'LALI, bosh sahifa',
     menu: 'Menyu', close: 'Yopish', search: 'Qidiruv',
     pieces,
-    searchLabel: 'Buyumlar, kolleksiyalar va hunarlar bo‘yicha qidirish',
-    results: (n: number, total: number) => (total ? (total > n ? `${total} ta buyumdan ${n} tasi` : pieces(total)) : 'Hech narsa topilmadi'),
+    searchLabel: 'Libos, kolleksiya yoki hunar bo‘yicha qidiring',
+    results: (n: number, total: number) => (total ? (total > n ? `${total} ta modeldan ${n} tasi` : pieces(total)) : 'Hech narsa topilmadi'),
   },
   skip: 'Asosiy mazmunga o‘tish',
   pending: 'Surat tez orada qo‘shiladi',
   shop: {
-    all: 'Barcha buyumlar',
-    note: 'LALI o‘z buyumlarini Toshkentdagi butikda sotadi. Narxlar so‘rov bo‘yicha aytiladi: yoqqan buyumlarni saqlab qo‘ying va ro‘yxatni atelyega bitta xabarda yuboring.',
+    all: 'Barcha liboslar',
+    note: 'LALI liboslari Toshkentdagi butikda sotiladi. Narxini atelye aytadi: yoqqan modellarni savatga qo‘shing va ro‘yxatni bitta xabarda yuboring.',
     filters: 'Filtrlar',
     line: 'Liniya',
     collection: 'Kolleksiya',
     craft: 'Hunar',
     shown: pieces,
     clear: 'Filtrlarni tozalash',
-    none: 'Bu filtrlarga mos buyum topilmadi.',
+    none: 'Bu filtrlar bo‘yicha hech narsa topilmadi.',
   },
   product: {
     size: 'O‘lcham',
-    sizeTbc: 'O‘lcham so‘rovingizdan so‘ng atelye bilan aniqlanadi',
+    sizeTbc: 'O‘lchamni atelye siz bilan kelishib oladi',
     chooseSize: 'O‘lchamni tanlang',
-    askNoJs: 'Bu buyum haqida atelyedan elektron pochta orqali so‘rash',
+    askNoJs: 'Shu model haqida atelyega xat yozish',
     addNamed: (name: string) => `Savatga qo‘shish: ${name}`,
     // craft arrives as the English catalogue key
-    craftTbc: (craft: string) => (craft === 'Zardozi' ? 'Zardo‘zlik (aniqlanmoqda)' : `${craft} (aniqlanmoqda)`),
     madeWith: 'Texnika',
-    shipping: 'Yetkazib berish',
-    returns: 'Qaytarish',
-    detailsTbc: 'Tafsilotlarni atelye keyinroq ma’lum qiladi',
-    related: 'Shu hikoyadan',
+    related: 'Shu kolleksiyadan',
     gallery: (name: string) => `${name}: suratlar`,
   },
   home: {
     title: 'LALI moda uyi',
     readStory: 'Hikoyani o‘qish',
     piecesIn: (title: string, n: number) => `${title}: ${pieces(n)}`,
-    shopStory: (n: number) => `Shu hikoyadagi buyumlar (${n})`,
-    cover: (title: string) => `${title}, hikoyadan surat`,
+    shopStory: (n: number) => `Kolleksiyadagi liboslar (${n})`,
+    cover: (title: string) => `${title} kolleksiyasidan surat`,
     shown: 'Namoyishlar',
     visit: 'Butikka tashrif',
-    hoursTbc: 'Ish vaqti keyinroq ma’lum qilinadi',
     map: 'Google Xaritada ochish',
   },
   footer: {
     nav: 'Sayt',
-    shipping: 'Yetkazib berish va qaytarish: tafsilotlarni atelye keyinroq ma’lum qiladi',
+    shipping: 'Yetkazib berish, qaytarish va ish vaqtini atelyedan so‘rang',
     credit: '© LALI moda uyi, Toshkent · Suratlar: LALI, @lalifashion sahifasidan',
   },
   collections: {
     title: 'Kolleksiyalar',
     photo: (title: string, n: number) => `${title}, ${n}-surat`,
     photos: (title: string) => `${title}: suratlar`,
-    pieces: (title: string) => `«${title}» kolleksiyasidan buyumlar`,
+    pieces: (title: string) => `«${title}» liboslari`,
     next: 'Keyingi kolleksiya',
   },
   archive: {
@@ -76,18 +71,17 @@ const uz: Dict = {
   },
   visit: {
     title: 'Butikka tashrif',
-    hours: 'Ish vaqti',
     orders: 'Buyurtma va kiyib ko‘rish',
-    ordersText: 'Moda uyiga Instagram’da yoki elektron pochta orqali yozing — atelye narx, o‘lchamlar va mavjudligi haqida javob beradi.',
+    ordersText: 'Instagram’da yoki pochta orqali yozing — atelye narxi, o‘lchami va bor-yo‘qligini aytadi.',
     email: 'Elektron pochta',
-    message: 'LALIga Instagram’da yozish',
+    message: 'Instagram’da yozish',
   },
-  notFound: { title: 'Sahifa topilmadi', body: 'Moda uyida bunday sahifa yo‘q.', back: 'LALIga qaytish' },
+  notFound: { title: 'Sahifa topilmadi', body: 'Bunday sahifa yo‘q yoki o‘chirilgan.', back: 'Bosh sahifaga qaytish' },
   root: { continue: 'LALI saytiga o‘tish' },
   bag: {
     title: 'Savat',
     close: 'Yopish',
-    empty: 'Savatingiz bo‘sh.',
+    empty: 'Savat hozircha bo‘sh.',
     size: (s: string) => `O‘lcham: ${s}`,
     sizeTbc: 'O‘lcham aniqlanadi',
     price: 'Narxi so‘rov bo‘yicha',
@@ -96,16 +90,16 @@ const uz: Dict = {
     qty: 'Soni',
     remove: 'O‘chirish',
     removeLabel: (name: string) => `O‘chirish: ${name}`,
-    replies: 'Atelye narx va mavjudligi haqida javob beradi.',
+    replies: 'Atelye narxi va bor-yo‘qligini yozib yuboradi.',
     email: 'Elektron pochta orqali yuborish',
     instagram: 'Instagram’da yuborish',
-    copied: 'Buyurtmangiz nusxalandi. Uni Instagram chatiga joylashtiring.',
-    copyThis: 'Ushbu xabarni nusxalab, chatga joylashtiring',
+    copied: 'Buyurtma nusxalandi — uni Instagram chatiga joylang.',
+    copyThis: 'Shu xabarni nusxalab, chatga joylang',
     openChat: 'Instagram chatini ochish',
     add: 'Savatga qo‘shish',
     addShort: 'Qo‘shish',
     inBag: (n: number) => `Savatda (${n})`,
-    noscript: 'Buyumlarni savatga saqlash uchun JavaScript kerak. Atelyega baribir shu manzil orqali yozishingiz mumkin:',
+    noscript: 'Savat ishlashi uchun JavaScript kerak. Atelyega to‘g‘ridan-to‘g‘ri yozishingiz mumkin:',
   },
 };
 

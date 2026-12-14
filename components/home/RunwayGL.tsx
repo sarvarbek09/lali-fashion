@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
  * The opening runway: the house's looks hung on a slowly turning ring of silk, in a dark hall with gold dust.
  * Each photograph is a plane bent onto the ring in the vertex shader; scroll turns the ring, speed ripples the silk and
  * splits the colour, the pointer tilts the camera, a drag spins it. The look facing the viewer is reported to the
- * overlay (name, number) and opens on click.
+ * overlay (name, number) and opens on click. A mirrored copy of the ring lies on the polished floor.
  * Rendering stops when the hall is off screen. Without WebGL the overlay keeps its still fallback.
  */
 
@@ -276,9 +276,8 @@ export default function RunwayGL({ srcs, progress, onProgress, onActive, onOpen,
         shared.uVel.value = Math.max(-1.2, Math.min(1.2, vel));
         mats.forEach((m, k) => { const u = m.uniforms.uLoaded; u.value += (ready[k] - u.value) * 0.06; });
 
-        // camera: pointer tilt, and a slow push into the ring as the stage scrolls away
-        const push = p * p;
         // seen from a little above, so the ring reads as a ring: the far side shows over the front row
+        const push = p * p;
         camera.position.x += (mouse.x * 1.2 - camera.position.x) * 0.04;
         camera.position.y += (-mouse.y * 0.8 + 1.9 - push * 2.2 - camera.position.y) * 0.04;
         camera.position.z = R + 10.5 - push * 7.5;

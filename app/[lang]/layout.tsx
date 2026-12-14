@@ -4,6 +4,7 @@ import BagProvider from '@/components/Shell';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SmoothScroll from '@/components/motion/SmoothScroll';
+import SiteMotion from '@/components/motion/SiteMotion';
 import { HTML_LANG, LOCALES, isLocale } from '@/lib/i18n';
 import { fontVars } from '../fonts';
 import '../globals.css';
@@ -17,11 +18,11 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: 'LALI — Uzbek couture, embroidered by hand', template: '%s — LALI' },
-  description: 'LALI Fashion House, Tashkent. Couture and ready-to-wear by Lali Fazylova, with Bukhara gold embroidery, ikat and suzani. Boutique on Nukus street.',
+  description: 'LALI Fashion House, Tashkent. Couture and ready-to-wear by Lali Fazilova, with Bukhara gold embroidery, ikat and suzani. Boutique on Nukus street.',
   openGraph: { type: 'website', siteName: 'LALI', images: ['/img/hero-two.webp'] },
   icons: { icon: '/favicon.svg' },
 };
-export const viewport: Viewport = { themeColor: '#F0E8DC' };
+export const viewport: Viewport = { themeColor: '#080706' };
 
 export default async function LangLayout({ children, params }: LayoutProps<'/[lang]'>) {
   const { lang } = await params;
@@ -34,6 +35,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
           <Footer lang={lang} />
         </BagProvider>
         <SmoothScroll />
+        <SiteMotion />
       </body>
     </html>
   );

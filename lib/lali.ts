@@ -9,7 +9,7 @@ export const SOURCES = {
   bio: 'https://www.instagram.com/lalifashion/',
   /** IG reel caption, 7 Jul 2025: FW25/26 couture, the Lali quote, partners */
   reel: 'https://www.instagram.com/lalifashion/reel/DLz3OE_oAII/',
-  /** ELLE Uzbekistan: shown 6 July 2025; murals of Sitorai Mohi Xosa, bouquets of old Bukhara ayvans */
+  /** ELLE Uzbekistan (4 July 2025): murals of Sitorai Mohi Xosa, bouquets of old Bukhara ayvans. It gives no show date. */
   elle: 'https://elleuzbekistan.com/en/lali-couture-fw25-26/',
   /** LALI Telegram, June 2024: FW24/25 debut (rehearsal, references, Margilan textiles, the founder's quote) */
   tg1568: 'https://t.me/lalifashion/1568',
@@ -20,7 +20,7 @@ export const SOURCES = {
 /** Instagram bio, verbatim in EN (capitalisation of "Uzbek" and "RTW" spelt out for reading). */
 export const BIO: L = {
   en: 'Sustainable eco-fashion made in Central Asia. Couture and ready-to-wear collections by Uzbek couturier Lali.',
-  ru: 'Устойчивая эко-мода, созданная в Центральной Азии. Коллекции couture и прет-а-порте узбекского кутюрье Лали.',
+  ru: 'Устойчивая эко-мода, созданная в Центральной Азии. Коллекции couture и прет-а-порте узбекского кутюрье Лали.',
   uz: 'Markaziy Osiyoda yaratilgan barqaror eko-moda. O‘zbek kutyuryesi Lalining couture va pret-a-porte kolleksiyalari.',
 };
 
@@ -44,12 +44,12 @@ export const QUOTES: Quote[] = [
         'We pay particular attention to sustainable production at every stage of the work of our ateliers and workshops.',
       ],
       ru: [
-        'Наша приоритетная миссия — поддержка и возрождение ремесленного и текстильного наследия Узбекистана.',
-        'Мы уделяем особое внимание устойчивому производству на всех этапах работы наших ателье и мастерских.',
+        'Наша приоритетная миссия — поддержка и возрождение ремесленного и текстильного наследия Узбекистана.',
+        'Мы уделяем особое внимание устойчивому производству на всех этапах работы наших ателье и мастерских.',
       ],
       uz: [
         'Bizning ustuvor missiyamiz — O‘zbekistonning hunarmandchilik va to‘qimachilik merosini qo‘llab-quvvatlash va qayta tiklash.',
-        'Ateliye va ustaxonalarimiz ishining barcha bosqichlarida barqaror ishlab chiqarishga alohida e’tibor qaratamiz.',
+        'Atelye va ustaxonalarimiz ishining barcha bosqichlarida barqaror ishlab chiqarishga alohida e’tibor qaratamiz.',
       ],
     },
     by: { en: 'Lali Fazilova, founder of the brand', ru: 'Лали Фазылова, основатель бренда', uz: 'Lali Fazilova, brend asoschisi' },
@@ -66,9 +66,9 @@ export const QUOTES: Quote[] = [
         'I hope our research and the resulting garments resonate with the global fashion community and contribute to a new chapter in the cultural code of Eastern style.',
       ],
       ru: [
-        'Золотое шитьё Центральной Азии — настоящее культурное сокровище. Оно давно хранится в музейных собраниях по всему миру, но его почти всегда показывают только в фольклорном или этнографическом контексте.',
+        'Золотое шитьё Центральной Азии — настоящее культурное сокровище. Оно давно хранится в музейных собраниях по всему миру, но его почти всегда показывают только в фольклорном или этнографическом контексте.',
         'В этой коллекции мы хотели переосмыслить его через призму современной моды.',
-        'Надеюсь, что наше исследование и созданные по его итогам вещи найдут отклик в мировом модном сообществе и станут вкладом в новую главу культурного кода восточного стиля.',
+        'Надеюсь, что наше исследование и созданные по его итогам вещи найдут отклик в мировом модном сообществе и станут вкладом в новую главу культурного кода восточного стиля.',
       ],
       uz: [
         'Markaziy Osiyoning zardo‘zlik merosi haqiqiy madaniy xazinadir. U azaldan dunyo muzeylari kolleksiyalaridan o‘rin olgan, biroq ko‘pincha faqat folklor yoki etnografiya doirasida ko‘rsatiladi.',
@@ -80,7 +80,7 @@ export const QUOTES: Quote[] = [
   },
 ];
 
-export type Partner = { role: L; name: string };
+export type Partner = { role: L; name: string; place?: L };
 export type ParisShow = {
   id: 'fw24' | 'fw25';
   year: string;
@@ -100,7 +100,7 @@ export const PARIS: ParisShow[] = [
     id: 'fw24',
     year: '2024',
     date: { en: 'June 2024', ru: 'Июнь 2024', uz: '2024-yil, iyun' },
-    title: { en: 'The debut in Paris', ru: 'Дебют в Париже', uz: 'Parijdagi debyut' },
+    title: { en: 'The debut in Paris', ru: 'Дебют в Париже', uz: 'Parijdagi debyut' },
     season: { en: 'Couture Fall–Winter 2024/25', ru: 'Couture осень–зима 2024/25', uz: 'Couture kuz–qish 2024/25' },
     sources: [SOURCES.tg1568, SOURCES.tg1572, SOURCES.tg1698],
     points: {
@@ -112,11 +112,11 @@ export const PARIS: ParisShow[] = [
         'The Uzbek artisanal textiles adras and shoi carried new patterns from Lali’s sketches, made by the brand’s artisans in Margilan.',
       ],
       ru: [
-        'Репетиция прошла в парижском отеле Shangri-La.',
-        'Коллекция вдохновлена эстетикой ар-деко: платья и брюки цвета слоновой кости в форме кокона, винтажное кружево с пайетками, вязаные головные уборы.',
-        'В ней есть отсылки к «восточным» образам балетов Дягилева в Париже.',
-        'Винтажные сюзане получили вторую жизнь благодаря апсайклингу и бережной реставрации.',
-        'Узбекские ремесленные ткани адрас и шои — с новыми узорами по эскизам Лали, их создали мастера бренда в Маргилане.',
+        'Репетиция прошла в парижском отеле Shangri-La.',
+        'Коллекция вдохновлена эстетикой ар-деко: платья и брюки цвета слоновой кости в форме кокона, винтажное кружево с пайетками, вязаные головные уборы.',
+        'В ней есть отсылки к «восточным» образам балетов Дягилева в Париже.',
+        'Винтажные сюзане получили вторую жизнь благодаря апсайклингу и бережной реставрации.',
+        'Узбекские ремесленные ткани адрас и шои — с новыми узорами по эскизам Лали, их создали мастера бренда в Маргилане.',
       ],
       uz: [
         'Repetitsiya Parijdagi Shangri-La mehmonxonasida o‘tdi.',
@@ -128,10 +128,10 @@ export const PARIS: ParisShow[] = [
     },
   },
   {
-    // IG reel caption 7 Jul 2025 (research, partners) + ELLE (date, references)
+    // IG reel caption 7 Jul 2025 (research, partners) + ELLE (references). Month only: FHCM lists the week as 7–10 July 2025.
     id: 'fw25',
     year: '2025',
-    date: { en: '6 July 2025', ru: '6 июля 2025', uz: '2025-yil, 6-iyul' },
+    date: { en: 'July 2025', ru: 'Июль 2025', uz: '2025-yil, iyul' },
     title: { en: 'The Gold of Bukhara', ru: 'Золото Бухары', uz: 'Buxoro oltini' },
     season: { en: 'Couture Fall–Winter 2025/26', ru: 'Couture осень–зима 2025/26', uz: 'Couture kuz–qish 2025/26' },
     slug: 'fw25-couture',
@@ -142,8 +142,8 @@ export const PARIS: ParisShow[] = [
         'The references: the palace murals of Sitorai Mohi Xosa and the bouquet motifs of old Bukhara ayvans.',
       ],
       ru: [
-        'Год исследования редких бухарских техник золотого шитья, которые до сих пор хранят мастера-вышивальщики Узбекистана.',
-        'Источники: росписи дворца Ситораи Мохи Хоса и букетные мотивы айванов старой Бухары.',
+        'Год исследования редких бухарских техник золотого шитья, которые до сих пор хранят мастера-вышивальщики Узбекистана.',
+        'Источники: росписи дворца Ситораи Мохи Хоса и букетные мотивы айванов старой Бухары.',
       ],
       uz: [
         'O‘zbekiston zardo‘z ustalari hanuz saqlab kelayotgan noyob Buxoro zardo‘zlik usullari bo‘yicha bir yillik tadqiqot.',
@@ -151,7 +151,7 @@ export const PARIS: ParisShow[] = [
       ],
     },
     partners: [
-      { role: { en: 'Jewellery', ru: 'Украшения', uz: 'Zargarlik' }, name: 'SALTANAT Diamonds Gallery, Kazakhstan' },
+      { role: { en: 'Jewellery', ru: 'Украшения', uz: 'Zargarlik' }, name: 'SALTANAT Diamonds Gallery', place: { en: 'Kazakhstan', ru: 'Казахстан', uz: 'Qozog‘iston' } },
       { role: { en: 'Patronage', ru: 'Патронаж', uz: 'Homiylik' }, name: 'OFS Officiel' },
       { role: { en: 'Supported by', ru: 'При поддержке', uz: 'Ko‘mak' }, name: 'ACDF Uzbekistan' },
       { role: { en: 'Logistics', ru: 'Логистика', uz: 'Logistika' }, name: 'Uzbekistan Airways' },
@@ -170,9 +170,9 @@ export const ATELIER: L<{ title: string; text: string }[]> = {
     { title: 'Gold embroidery', text: 'A year of research into the rare Bukharan techniques still practised by Uzbekistan’s master embroiderers.' },
   ],
   ru: [
-    { title: 'Адрас и шои', text: 'Узбекские ремесленные ткани с новыми узорами по эскизам Лали; их создают мастера бренда в Маргилане.' },
-    { title: 'Сюзане', text: 'Винтажные сюзане, которым апсайклинг и бережная реставрация дали вторую жизнь.' },
-    { title: 'Золотое шитьё', text: 'Год исследования редких бухарских техник, которые до сих пор хранят мастера-вышивальщики Узбекистана.' },
+    { title: 'Адрас и шои', text: 'Узбекские ремесленные ткани с новыми узорами по эскизам Лали; их создают мастера бренда в Маргилане.' },
+    { title: 'Сюзане', text: 'Винтажные сюзане, которым апсайклинг и бережная реставрация дали вторую жизнь.' },
+    { title: 'Золотое шитьё', text: 'Год исследования редких бухарских техник, которые до сих пор хранят мастера-вышивальщики Узбекистана.' },
   ],
   uz: [
     { title: 'Adras va shoyi', text: 'Lalining eskizlari asosidagi yangi naqshli o‘zbek hunarmandchilik matolari; ularni brend ustalari Marg‘ilonda yaratadi.' },

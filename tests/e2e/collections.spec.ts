@@ -21,14 +21,14 @@ for (const lang of LOCALES) {
   });
 }
 
-test('stage looks with a name link to a real product page', async ({ page }) => {
+test('named looks link to a real product page', async ({ page }) => {
   for (const c of COLLECTIONS) {
     await page.goto(`/en/collections/${c.slug}/`);
-    await expect(page.locator('.stg-look')).not.toHaveCount(0);
-    const hrefs = await page.locator('.stg-cap a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+    await expect(page.locator('.lk-f')).not.toHaveCount(0);
+    const hrefs = await page.locator('.lk-cap a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
     for (const h of hrefs) expect(getProduct(h.match(/^\/en\/shop\/([^/]+)\/$/)![1]), h).toBeDefined();
     // the counter the brief rules out
-    await expect(page.locator('.stg')).not.toContainText(/\d+\s*\/\s*\d+/);
+    await expect(page.locator('.lk')).not.toContainText(/\d+\s*\/\s*\d+/);
   }
 });
 
@@ -44,12 +44,12 @@ test('the Gold of Bukhara carries the source chapter, Lali’s quote and the cre
   await expect(page.locator('.qt, #source, .credits')).toHaveCount(0);
 });
 
-test('desktop with motion: the opening and the stage are scroll-driven', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'the stage is a sequence below 900px');
+test('desktop with motion: the opening and the source are scroll-driven; no fake stage', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the scenes are desktop-only');
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/collections/fw25-couture/');
   await expect(page.locator('.op.is-live')).toHaveCount(1);
-  await expect(page.locator('.stg.is-stage')).toHaveCount(1);
+  await expect(page.locator('.stg, .stg-floor')).toHaveCount(0);
   await expect(page.locator('.src.is-live')).toHaveCount(1);
 });
 
@@ -60,11 +60,11 @@ test.describe('reduced motion', () => {
     await page.goto('/en/collections/fw25-couture/');
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 2));
     await page.waitForTimeout(300);
-    await expect(page.locator('.is-live, .is-stage')).toHaveCount(0);
+    await expect(page.locator('.is-live')).toHaveCount(0);
     const offsets = await page.locator('.src-lines path').evaluateAll((ps) => ps.map((p) => getComputedStyle(p).strokeDashoffset));
     expect(new Set(offsets)).toEqual(new Set(['0px']));
     await expect(page.locator('.src-garment')).toHaveCSS('clip-path', 'none');
-    for (const cap of await page.locator('.stg-cap').all()) {
+    for (const cap of await page.locator('.lk-cap').all()) {
       await cap.scrollIntoViewIfNeeded();
       await expect(cap).toBeVisible();
     }
@@ -77,7 +77,7 @@ test.describe('no JavaScript', () => {
     await page.goto('/en/collections/menswear/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('.story-lede')).toBeVisible();
-    await expect(page.locator('.stg-look img').first()).toBeAttached();
+    await expect(page.locator('.lk-f img').first()).toBeAttached();
     await expect(page.locator('a.col-next')).toBeAttached();
   });
 });

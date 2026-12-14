@@ -42,7 +42,7 @@ export const LOOK_OF: Record<string, string> = {
   DKCqStVIb5Z: 'suzani-frame-bag',
 };
 
-/** The photograph behind each collection's aperture (verified, portrait), and the field colour of its stage. */
+/** The photograph behind each collection's aperture (verified, portrait), and the field colour of its opening. */
 export const HERO: Record<string, string> = {
   melancholia: 'DfbmM9jCOeJ',
   ss26: 'DcpvI3piGNU',
@@ -51,7 +51,7 @@ export const HERO: Record<string, string> = {
   'fw25-couture': 'DTjlwYFCMi1',
   'ss25-scheherazade': 'DFef7wNJdro',
 };
-// Melancholia is shot in low light: its stage is ink, every other stage is the house red.
+// Melancholia is shot in low light: its fields are ink, every other show's are the house red.
 export const toneOf = (slug: string): 'red' | 'dark' => (slug === 'melancholia' ? 'dark' : 'red');
 
 /** Gold of Bukhara source chain: the painted niche, then the garment. */
@@ -59,9 +59,9 @@ export const SOURCE = { mural: 'DLsxTogIRa8', garment: 'DR__gKLCHnN' } as const;
 
 export type Frame = { code: string; media: Media; name?: string; href?: string };
 
-const STAGE_MAX = 9;
+const STAGE_MAX = 5; // full, pair, two offset singles: the Looks rhythm once
 
-/** The stage: verified photographs of the collection, named pieces first (in LOOKS order), the hero left out. */
+/** The looks: verified photographs of the collection, named pieces first (in LOOKS order), the hero left out. */
 export function stageFrames(c: Collection, lang: Locale): Frame[] {
   const own = MEDIA.filter((m) => m.collection === c.slug && m.verified && m.kind !== 'ornament' && m.code !== HERO[c.slug]);
   const order = LOOKS.filter((l) => l.collection === c.slug).map((l) => l.slug);
@@ -79,7 +79,7 @@ export function stageFrames(c: Collection, lang: Locale): Frame[] {
     });
 }
 
-/** Photographs for the story chapter: ones the stage does not show (group shots, portraits). They carry no piece name. */
+/** Photographs for the story chapter: ones the looks do not show (group shots, portraits). They carry no piece name. */
 export function storyPhotos(c: Collection, lang: Locale, n = 2): Media[] {
   const onStage = new Set(stageFrames(c, lang).map((f) => f.code));
   return MEDIA.filter((m) => m.collection === c.slug && m.kind !== 'ornament' && m.code !== HERO[c.slug] && !onStage.has(m.code)).slice(0, n);

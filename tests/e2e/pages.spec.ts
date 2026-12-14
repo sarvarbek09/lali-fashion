@@ -99,12 +99,12 @@ test('house: designer link, ornament-to-garment chain, crafts, every show, partn
 });
 
 const VISIT = {
-  en: { h1: 'Visit the boutique', address: 'Nukus street 32', hours: 'Opening hours to be confirmed' },
-  ru: { h1: 'Бутик LALI', address: 'Нукус', hours: 'Часы работы уточняются' },
-  uz: { h1: 'Butikka tashrif', address: 'Nukus', hours: 'Ish vaqti aniqlanmoqda' },
+  en: { h1: 'Visit the boutique', address: 'Nukus street 32' },
+  ru: { h1: 'Бутик LALI', address: 'Нукус' },
+  uz: { h1: 'Butikka tashrif', address: 'Nukus' },
 };
 for (const [lang, v] of Object.entries(VISIT)) {
-  test(`visit (${lang}): localized address, map in a new tab, hours pending, email, Instagram, Telegram`, async ({ page }) => {
+  test(`visit (${lang}): localized address, map in a new tab, no empty hours row, email, Instagram, Telegram`, async ({ page }) => {
     await page.goto(`/${lang}/visit/`);
     await expect(page.locator('html')).toHaveAttribute('lang', /^(en|ru|uz)/);
     const main = page.locator('main');
@@ -114,7 +114,8 @@ for (const [lang, v] of Object.entries(VISIT)) {
     await expect(map).toHaveAttribute('href', HOUSE.map);
     await expect(map).toHaveAttribute('target', '_blank');
     await expect(map).toHaveAttribute('rel', /noopener/);
-    await expect(main.locator('[data-pending]')).toHaveText(v.hours);
+    await expect(main.locator('[data-pending]')).toHaveCount(0);
+    await expect(page.locator('footer address')).toContainText(v.address);
     await expect(main.getByRole('link', { name: HOUSE.email })).toHaveAttribute('href', `mailto:${HOUSE.email}`);
     await expect(main.getByRole('link', { name: /@lalifashion/ })).toHaveAttribute('href', HOUSE.instagram);
     await expect(main.locator(`a[href="${HOUSE.telegram}"]`)).toHaveAttribute('rel', /noopener/);

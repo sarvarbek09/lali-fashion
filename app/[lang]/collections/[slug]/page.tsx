@@ -8,11 +8,14 @@ import { listCollections, listProducts } from '@/lib/catalog';
 import { img } from '@/lib/data';
 import { hdSrc } from '@/lib/media';
 import { Opening } from '@/components/show/Opening';
-import { Stage } from '@/components/show/Stage';
+import { Looks } from '@/components/show/Looks';
 import { Source } from '@/components/show/Source';
 import { Quote } from '@/components/show/Quote';
 import { Photo } from '@/components/show/Photo';
 import { HERO, SOURCE, stageFrames, storyPhotos, toneOf } from '@/components/show/data';
+import { Film, type FilmFrame } from '@/components/home/Film';
+import { ADRAS_CLOTH } from '@/components/home/copy';
+import '@/components/home/home.css';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => listCollections().map((c) => ({ slug: c.slug }));
@@ -49,10 +52,17 @@ export default async function ShowPage({ params }: PageProps<'/[lang]/collection
   const frames = stageFrames(base, lang);
   const photos = storyPhotos(base, lang);
   const pieces = listProducts({ collection: slug });
+  // the collection as a film: its cover, then its looks, full screen, cut by the adras bleed
+  const film: FilmFrame[] = [
+    { src: hdSrc(HERO[slug], 1440), alt: '', k: c.title, t: c.lede },
+    ...frames.slice(0, 4).map((f) => ({ src: hdSrc(f.code, 1440), alt: f.media.alt[lang], k: c.title, cap: f.name })),
+  ];
 
   return (
     <div className="show-page" data-collection={slug}>
-      <Opening tone={tone} photo={<Photo code={HERO[slug]} lang={lang} sizes="100vw" eager />}>
+      {/* shortcut: below 900px the aperture opens from ~40vw to full width; 260px picks the 800w file at 3x (1.46x upscale once
+          fully open) to keep mobile LCP under 2.5 s. Use a 1080w rendition here once scripts/build-hd-images.py makes one. */}
+      <Opening tone={tone} photo={<Photo code={HERO[slug]} lang={lang} sizes="(min-width: 900px) 100vw, 260px" eager />}>
         <h1 className="op-title">{c.title}</h1>
         <div className="op-meta op-fade">
           <p className="op-season">{c.season}</p>
@@ -70,6 +80,8 @@ export default async function ShowPage({ params }: PageProps<'/[lang]/collection
         ))}
       </section>
 
+      {film.length > 2 && <Film label={c.title} disp={hdSrc(ADRAS_CLOTH, 800)} frames={film} />}
+
       {gold && (
         <>
           <Source
@@ -84,7 +96,7 @@ export default async function ShowPage({ params }: PageProps<'/[lang]/collection
         </>
       )}
 
-      {frames.length > 0 && <Stage frames={frames} lang={lang} heading={s.looks} viewPiece={s.viewPiece} tone={tone} />}
+      {frames.length > 0 && <Looks frames={frames} lang={lang} heading={s.looks} viewPiece={s.viewPiece} />}
 
       {pieces.length > 0 && (
         <section className="wrap col-pieces" aria-labelledby="cp-h">

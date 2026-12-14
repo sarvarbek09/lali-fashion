@@ -30,8 +30,8 @@ export const content: Content = {
       place: 'Toshkent',
       lede: 'Baxmal, zardo‘zlik va qo‘lda yasalgan aksessuarlar.',
       body: [
-        'Moda uyining qo‘l mehnati orqali erkaklar kiyimiga zamonaviy nigoh: baxmal palto va jaketlar, oltin ip bilan tikilgan hoshiyalar, keng shimlar va oq ko‘ylak.',
-        'Har bir buyum ortida gulbur ustalari — metall ip bilan kashta tikuvchi hunarmandlarning oylab davom etgan mehnati turadi.',
+        'Erkaklar kiyimiga zamonaviy qarash, lekin qo‘l mehnati bilan: baxmal palto va jaketlar, zar ip bilan tikilgan hoshiyalar, keng shimlar va oq ko‘ylak.',
+        'Har bir libos ortida gulbur ustalarning — zar ip bilan kashta tikadigan hunarmandlarning oylab qilgan mehnati turibdi.',
       ],
     },
     'spring-2026': {
@@ -48,10 +48,10 @@ export const content: Content = {
       title: 'Buxoro oltini',
       season: 'Couture, kuz–qish 2025/26',
       place: 'Parij · Buxoro · Urumchi',
-      lede: 'Buxoro zardo‘zligiga bag‘ishlangan qasida, 2025-yil 6-iyulda Parijda namoyish etilgan.',
+      lede: 'Buxoro zardo‘zligiga ehtirom. Kolleksiya 2025-yil iyulda Parijda ko‘rsatildi.',
       body: [
-        'LALI kolleksiyani Parijda Haute Couture haftaligida Qozog‘istonning Saltanat Diamond Gallery zargarlik buyumlari bilan namoyish etdi. Kolleksiya Buxoro zardo‘zlarining qadimiy kashtachilik an’analarini bugungi kun uchun qayta talqin qiladi.',
-        'Kolleksiya bo‘ylab LAL deb atalgan yoqut tus o‘tadi — bu so‘z «yoqut» degan ma’noni anglatadi, an’anaviy choponlarning orqasiga esa Lali doirasi tikilgan. 2025-yil sentabrida kolleksiya Urumchidagi EuroAsia Fashion Week’da LALIning Xitoydagi debyuti bo‘ldi.',
+        'LALI kolleksiyani Parijda, Haute Couture haftaligida, qozog‘istonlik SALTANAT Diamonds Gallery taqinchoqlari bilan birga ko‘rsatdi. Buxoro zardo‘zlarining qadimiy an’anasi bu yerda bugungi moda tilida gapiradi.',
+        'Kolleksiyaning har bir obrazida la’l — yoqut rangi bor, an’anaviy choponlar orqasiga esa Lali doirasi tikilgan. 2025-yil sentabrida kolleksiya Urumchidagi EuroAsia Fashion Week’da LALIning Xitoydagi debyuti bo‘ldi.',
       ],
     },
     'ss25-scheherazade': {
@@ -110,20 +110,20 @@ export const content: Content = {
   },
   shows: [
     { title: 'Couture 2020 Moskvada', text: 'Moskvadagi VDNXda o‘tgan Fashion Parade Moscow’da 25 ta obraz namoyish etildi: ularda qadimiy bichim qo‘lda tayyorlangan mato va kashta bilan uyg‘unlashgan.' },
-    { title: 'Parij Haute Couture haftaligida debyut', text: 'LALI ilk bor o‘zining couture liniyasini Parijga olib boradi.' },
+    { title: 'Parijdagi debyut, OFS International mehmoni sifatida', text: '2024-yil iyunda LALI ilk bor o‘zining couture liniyasini Parijga olib boradi.' },
     { title: '«Balet va she’riyat», Toshkent', text: 'Bahor–yoz 2025 kolleksiyasi Uzbekistan Fashion Week davomida Katta teatr zallarida namoyish etildi.' },
-    { title: '«Buxoro oltini», Parij', text: 'Couture kuz–qish 2025/26 kolleksiyasi 6-iyulda Saltanat Diamond Gallery bilan birga namoyish etildi.' },
+    { title: '«Buxoro oltini», Parij', text: 'Couture kuz–qish 2025/26 kolleksiyasi iyulda SALTANAT Diamonds Gallery bilan birga, OFS Officiel homiyligida namoyish etildi.' },
     { title: 'Buxoro biennalesidagi pop-up', text: 'LALISTORE karvonsaroyda ochiladi: u LAL rangi atrofida, beshiksoz ustalar bilan birga yaratilgan.' },
     { title: 'Xitoyda debyut', text: 'Couture kuz–qish 2025/26 kolleksiyasi taklifga binoan Urumchidagi EuroAsia Fashion Week’ning asosiy sahnasida namoyish etildi.' },
   ],
   craft: [
-    { title: 'Zardo‘zlik', sub: 'Buxoro oltin kashtasi', text: 'Metall ip qo‘lda matoga yotqizilib, mahkamlanadi. Moda uyining gulbur ustalari bitta palto ustida oylab ishlaydi.' },
-    { title: 'Abr', sub: 'Ikat, qo‘lda to‘qilgan', text: 'Ipak va paxta iplari to‘qilishdan oldin bo‘yaladi, shu bois har bir naqshning cheti yoyilib turadi.' },
-    { title: 'So‘zana', sub: 'Kashtali panolar', text: 'Palto, yubka va sumkalarga qirqib qo‘yilgan kashtali doiralar va gullar.' },
-    { title: 'Beshiksozlik', sub: 'Yo‘nilgan va bo‘yalgan yog‘och', text: 'Buxoro biennalesidagi qizil LALISTORE ortidagi hunar.' },
+    { title: 'Zardo‘zlik', sub: 'Buxoro oltin kashtasi', text: 'Zar ip qo‘lda matoga yotqizilib, mayda choklar bilan mahkamlanadi. Gulbur ustalar bitta chopon ustida oylab ishlaydi.' },
+    { title: 'Abr', sub: 'Ikat, qo‘lda to‘qilgan', text: 'Ipak va paxta iplari to‘qishdan oldin bo‘yaladi — shuning uchun naqsh cheti yoyilib, xira tortib turadi.' },
+    { title: 'So‘zana', sub: 'Kashtali panolar', text: 'Kashtali doiralar va gullar chopon, yubka va sumkalarga qadaladi.' },
+    { title: 'Beshiksozlik', sub: 'Yo‘nilgan va bo‘yalgan yog‘och', text: 'Buxoro biennalesidagi qizil LALISTORE shu hunar bilan qurilgan.' },
   ],
   collabs: [
-    { title: 'SELFIE × LALI', text: 'Dadil va yorqin kundalik liniya: kashtali futbolkalar, yubkalar va sumkalar. U rasm va suratlardan iborat kampaniya bilan taqdim etilgan.' },
+    { title: 'SELFIE × LALI', text: 'Dadil va yorqin kundalik liniya: kashtali futbolkalar, yubkalar va sumkalar. Liniya rasm va fotosuratlardan tuzilgan kampaniya bilan chiqdi.' },
     { title: 'Fly Khiva × LALI', text: 'Aviakompaniyaning vizual kodi qismi sifatida qayta o‘ylangan forma; Xorazm me’morchiligi ritmlaridan ilhomlangan.' },
   ],
   press: [

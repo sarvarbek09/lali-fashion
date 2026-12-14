@@ -3,17 +3,18 @@ import { test, expect } from '@playwright/test';
 const PIECE = { slug: 'green-silk-coat', name: 'Green silk coat, Bukhara gold' };
 const bagButton = (page: import('@playwright/test').Page) => page.getByRole('banner').getByRole('button', { name: /^Bag \(\d+\)$/ });
 
-test('product page: one h1, crafts, pending details, no old facts, adds to bag', async ({ page }) => {
+test('product page: one h1, no provisional craft or empty rows, no old facts, adds to bag', async ({ page }) => {
   await page.goto(`/en/shop/${PIECE.slug}/`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(PIECE.name);
-  await expect(page.getByText('Gold embroidery (zardozi, to be confirmed)')).toBeVisible();
-  // provisional craft: never stated as fact under "Made with"
+  // provisional craft: kept as a data flag, never shown to visitors
+  await expect(page.getByText(/to be confirmed/)).toHaveCount(0);
   await expect(page.locator('#made-h')).toHaveCount(0);
   await expect(page.locator('.pdp-info strong', { hasText: 'Zardozi' })).toHaveCount(0);
   await expect(page.getByText('Size confirmed with the atelier after your request')).toBeVisible();
   await expect(page.locator('.pdp-info').getByRole('link', { name: 'The Gold of Bukhara' })).toHaveAttribute('href', '/en/collections/fw25-couture/');
-  await expect(page.locator('[data-pending]').first()).toHaveText('Details to follow from the atelier');
+  await expect(page.locator('.pdp-info [data-pending]')).toHaveCount(0);
+  await expect(page.locator('.pv-ask')).toHaveText('Shipping, returns and opening hours: ask the atelier');
   await expect(page.getByText('Worldwide')).toHaveCount(0);
   await expect(page.getByText('Made in Central Asia')).toHaveCount(0);
   await expect(page.locator('[data-slot="loupe"]')).toBeAttached();

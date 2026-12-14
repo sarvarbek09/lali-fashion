@@ -13,7 +13,7 @@ const en = {
   photos: 'All photographs from the story',
   enter: 'Open the story',
   gold: {
-    shown: 'Shown in Paris during Haute Couture Week, 6 July 2025', // IG + ELLE
+    shown: 'Shown in Paris, July 2025', // IG reel of 7 July 2025; FHCM lists the week as 7–10 July
     source: 'The source',
     research: // IG (a year of research) + ELLE (murals, ayvan bouquets)
       'For a year, the LALI team studied the rare gold embroidery techniques still practised by Uzbekistan’s master embroiderers: their ornament, their hidden meanings, their structure. The palace murals of Sitorai Mohi Xosa and the bouquets painted on the ayvans of old Bukhara were the main references.',
@@ -30,35 +30,35 @@ const en = {
 export default {
   en,
   ru: {
-    indexLede: 'Показы и истории дома, от новых к ранним.',
-    indexDescription: 'Коллекции LALI: от couture «Золото Бухары», показанной в Париже, до Melancholia и сезона весна–лето 2026.',
+    indexLede: 'Показы и истории дома, от новых к ранним.',
+    indexDescription: 'Коллекции LALI: от couture «Золото Бухары», показанной в Париже, до Melancholia и сезона весна–лето 2026.',
     looks: 'Образы',
     viewPiece: 'Смотреть изделие',
     photos: 'Все фотографии истории',
     enter: 'Открыть историю',
     gold: {
-      shown: 'Показ в Париже в дни Недели высокой моды, 6 июля 2025 года',
+      shown: 'Показ в Париже, июль 2025',
       source: 'Источник',
       research:
-        'Целый год команда LALI изучала редкие техники золотого шитья, которые до сих пор хранят мастера Узбекистана: орнамент, его скрытые смыслы, особенности конструкции. Главными источниками стали росписи дворца Ситораи Мохи Хоса и букеты на айванах старой Бухары.',
+        'Целый год команда LALI изучала редкие техники золотого шитья, которые до сих пор хранят мастера Узбекистана: орнамент, его скрытые смыслы, особенности конструкции. Главными источниками стали росписи дворца Ситораи Мохи Хоса и букеты на айванах старой Бухары.',
       quote: [
-        'Золотое шитьё Центральной Азии — настоящее культурное сокровище. Оно давно хранится в музейных собраниях по всему миру, но его почти всегда показывают только в фольклорном или этнографическом контексте.',
+        'Золотое шитьё Центральной Азии — настоящее культурное сокровище. Оно давно хранится в музейных собраниях по всему миру, но его почти всегда показывают только в фольклорном или этнографическом контексте.',
         'В этой коллекции мы хотели переосмыслить его через призму современной моды.',
       ],
       quoteBy: 'Лали Фазылова, дизайнер',
-      jewellery: 'Украшения SALTANAT Diamonds Gallery, Казахстан. Ювелирный дом впервые показан вместе с LALI.',
+      jewellery: 'Украшения SALTANAT Diamonds Gallery, Казахстан. Ювелирный дом впервые показан вместе с LALI.',
       patronage: 'Показ прошёл под патронажем OFS Officiel.',
     },
   },
   uz: {
-    indexLede: 'Uyning namoyishlari va hikoyalari, eng yangisidan boshlab.',
-    indexDescription: 'LALI kolleksiyalari: Parijda namoyish etilgan “Buxoro oltini” couture’idan Melancholia va 2026-yil bahor–yoz mavsumigacha.',
+    indexLede: 'Moda uyining namoyishlari va hikoyalari, eng yangisidan boshlab.',
+    indexDescription: 'LALI kolleksiyalari: Parijda namoyish etilgan «Buxoro oltini» couture’idan Melancholia va 2026-yil bahor–yoz mavsumigacha.',
     looks: 'Obrazlar',
     viewPiece: 'Libosni ko‘rish',
     photos: 'Hikoyadagi barcha suratlar',
     enter: 'Hikoyani ochish',
     gold: {
-      shown: 'Parijda, Oliy moda haftaligi kunlarida namoyish etildi, 2025-yil 6-iyul',
+      shown: 'Parijda namoyish etildi, 2025-yil iyul',
       source: 'Manba',
       research:
         'LALI jamoasi bir yil davomida O‘zbekiston zardo‘z ustalari hanuz saqlab kelayotgan noyob zardo‘zlik usullarini o‘rgandi: naqshlar tili, ulardagi yashirin ma’nolar va bichim xususiyatlari. Asosiy manba sifatida Sitorai Mohi Xosa saroyi devoriy suratlari va qadimiy Buxoro ayvonlaridagi guldastalar olindi.',

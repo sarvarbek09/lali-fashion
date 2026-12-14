@@ -74,9 +74,9 @@ export const COLLECTIONS: Collection[] = [
     title: 'The Gold of Bukhara',
     season: 'Couture Fall–Winter 2025/26',
     place: 'Paris · Bukhara · Urumqi',
-    lede: 'An ode to Bukhara’s gold embroidery, shown in Paris on 6 July 2025.',
+    lede: 'An ode to Bukhara’s gold embroidery, shown in Paris in July 2025.',
     body: [
-      'LALI showed the collection in Paris during Haute Couture week, with jewellery by Saltanat Diamond Gallery of Kazakhstan. It reworks the old needlework of Bukhara’s gold embroiderers for today.',
+      'LALI showed the collection in Paris during Haute Couture week, with jewellery by SALTANAT Diamonds Gallery of Kazakhstan. It reworks the old needlework of Bukhara’s gold embroiderers for today.',
       'The ruby shade LAL — the word means ruby — runs through it, with the Lali circle sewn on the back of traditional chapans. In September 2025 the collection became LALI’s debut in China, at EuroAsia Fashion Week in Urumqi.',
     ],
     cover: 'p87',
@@ -89,7 +89,7 @@ export const COLLECTIONS: Collection[] = [
     place: 'Bolshoi Theatre, Tashkent',
     lede: 'Diaghilev’s Scheherazade meets Navoi’s Layli and Majnun.',
     body: [
-      'Lali Fazylova drew on Sergei Diaghilev’s Paris ballet Scheherazade and on Alisher Navoi’s poetry. The show took place in the halls of the Bolshoi Theatre in Tashkent, during Uzbekistan Fashion Week.',
+      'Lali Fazilova drew on Sergei Diaghilev’s Paris ballet Scheherazade and on Alisher Navoi’s poetry. The show took place in the halls of the Bolshoi Theatre in Tashkent, during Uzbekistan Fashion Week.',
       'Suzani panels, ikat silk, knitted sweaters with miniature-painting scenes, and embroidered caps.',
     ],
     cover: 'p184',
@@ -145,9 +145,9 @@ export const LOOKS: Look[] = [
 
 export const SHOWS: { year: string; title: string; text: string; img: string | null }[] = [
   { year: '2019', title: 'Couture 2020 in Moscow', text: '25 looks shown at Fashion Parade Moscow, VDNKh, joining ancient cuts with hand-made cloth and embroidery.', img: null },
-  { year: '2024', title: 'Debut at Paris Haute Couture week', text: 'LALI takes its couture line to Paris for the first time.', img: null },
+  { year: '2024', title: 'Paris debut, as a guest of OFS International', text: 'In June 2024 LALI takes its couture line to Paris for the first time.', img: null }, // ELLE /en/lali-inparis/: a guest show by OFS International
   { year: '2024', title: 'Ballet & Poetry, Tashkent', text: 'Spring–Summer 2025 shown in the halls of the Bolshoi Theatre during Uzbekistan Fashion Week.', img: 'p181' },
-  { year: '2025', title: 'The Gold of Bukhara, Paris', text: 'Couture Fall–Winter 2025/26 shown on 6 July, with Saltanat Diamond Gallery.', img: 'p143' },
+  { year: '2025', title: 'The Gold of Bukhara, Paris', text: 'Couture Fall–Winter 2025/26, shown in July with SALTANAT Diamonds Gallery, under the patronage of OFS Officiel.', img: 'p143' },
   { year: '2025', title: 'Bukhara Biennale pop-up', text: 'LALISTORE opens in a caravanserai, built around the colour LAL with masters of beshik woodwork.', img: 'p117' },
   { year: '2025', title: 'Debut in China', text: 'The FW25/26 couture is shown on the main stage of EuroAsia Fashion Week, Urumqi, by invitation.', img: null },
 ];

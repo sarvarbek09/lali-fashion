@@ -7,7 +7,7 @@ import strings from '@/lib/i18n-strings/sections/house';
 import ru from '@/lib/content/ru';
 import uz from '@/lib/content/uz';
 import { COLLABS, CRAFT, LOOKS, PRESS, SHOWS, img } from '@/lib/data';
-import { BIO, NAME, PARIS, SHOW_SLUG } from '@/lib/lali';
+import { BIO, NAME, PARIS, SHOW_SLUG, SOURCES } from '@/lib/lali';
 import '@/components/house/house.css';
 
 export const generateMetadata = async ({ params }: PageProps<'/[lang]/house'>): Promise<Metadata> => {
@@ -32,9 +32,9 @@ export default async function House({ params }: PageProps<'/[lang]/house'>) {
 
   return (
     <article className="hs">
+      {/* the house opens on its craft: a short title band, then ornament, technique, garment */}
       <header className="hs-open under" data-tone="red">
         <h1 className="hs-title">{s.title}</h1>
-        <p className="hs-bio">{BIO[lang]}</p>
         <p className="hs-designer">
           {s.designer}: <Link href={href(lang, '/lali/')}>{NAME[lang]}</Link>
         </p>
@@ -48,7 +48,7 @@ export default async function House({ params }: PageProps<'/[lang]/house'>) {
         </div>
         <Drift className="hs-chain">
           <li className="hs-step hs-step-1">
-            <figure><Hd code="DLsxTogIRa8" lang={lang} sizes="(min-width: 1024px) 25vw, 70vw" /></figure>
+            <figure><Hd code="DLsxTogIRa8" lang={lang} sizes="(min-width: 1024px) 25vw, 66vw" eager /></figure>
             <h3>{s.ornament}</h3>
             <p>{fw25.points[lang][1]}</p>
           </li>
@@ -84,6 +84,12 @@ export default async function House({ params }: PageProps<'/[lang]/house'>) {
         </ul>
       </section>
 
+      {/* the house's own line about itself, once on the site, attributed */}
+      <figure className="hs-bio wrap">
+        <blockquote><p>{lang === 'en' ? `“${BIO.en}”` : `«${BIO[lang]}»`}</p></blockquote>
+        <figcaption><a href={SOURCES.bio} target="_blank" rel="noopener">{s.bioSource}<span className="sr-only"> {S.newTab}</span></a></figcaption>
+      </figure>
+
       <section className="hs-years-sec wrap" aria-labelledby="hs-years-h">
         <h2 id="hs-years-h" className="hs-h">{s.shows}</h2>
         <ol className="hs-years">
@@ -110,7 +116,7 @@ export default async function House({ params }: PageProps<'/[lang]/house'>) {
             <p>{s.partnersOf}</p>
           </div>
           <dl>
-            {fw25.partners!.map((p) => <div key={p.name}><dt>{p.role[lang]}</dt><dd>{p.name}</dd></div>)}
+            {fw25.partners!.map((p) => <div key={p.name}><dt>{p.role[lang]}</dt><dd>{p.name}{p.place && `, ${p.place[lang]}`}</dd></div>)}
           </dl>
         </div>
       </section>

@@ -28,12 +28,7 @@ export const en = {
     chooseSize: 'Choose a size',
     askNoJs: 'Ask the atelier about this piece by email',
     addNamed: (name: string) => `Add to bag: ${name}`,
-    // provisional crafts are inferred from the house's copy, not confirmed by it (see KNOWN_ISSUES)
-    craftTbc: (craft: string) => (craft === 'Zardozi' ? 'Gold embroidery (zardozi, to be confirmed)' : `${craft} (to be confirmed)`),
     madeWith: 'Made with',
-    shipping: 'Shipping',
-    returns: 'Returns',
-    detailsTbc: 'Details to follow from the atelier',
     related: 'From the same story',
     gallery: (name: string) => `Photographs of ${name}`,
   },
@@ -45,12 +40,11 @@ export const en = {
     cover: (title: string) => `${title}, photograph from the story`,
     shown: 'Shown at',
     visit: 'Visit the boutique',
-    hoursTbc: 'Opening hours to follow',
     map: 'Open in Google Maps',
   },
   footer: {
     nav: 'Site',
-    shipping: 'Shipping and returns: details to follow from the atelier',
+    shipping: 'Shipping, returns and opening hours: ask the atelier',
     credit: '© LALI Fashion House, Tashkent · Photographs: LALI, from @lalifashion',
   },
   collections: {
@@ -70,7 +64,6 @@ export const en = {
   },
   visit: {
     title: 'Visit the boutique',
-    hours: 'Hours',
     orders: 'Orders and fittings',
     ordersText: 'Message the house on Instagram or write by email; the atelier answers with price, sizes and availability.',
     email: 'Email',

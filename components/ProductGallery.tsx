@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { Morph } from './motion/PageTransition';
 import { reduced } from './Shell';
 import type { Pic } from './shop/view';
+import { GALLERY_SIZES } from './shop/sizes';
 import { section, t, type Locale } from '@/lib/i18n';
 import shop from '@/lib/i18n-strings/sections/shop';
 
@@ -57,7 +58,7 @@ export function ProductGallery({ pics, label, name, morph }: { pics: Pic[]; labe
       <div className="pg-strip" role="region" aria-label={label} tabIndex={scrolls ? 0 : undefined}
         onScroll={(e) => setN(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth) + 1)}>
         {pics.map((im, k) => {
-          const pic = <img src={im.src} srcSet={im.srcSet} sizes={im.srcSet && '(min-width: 1024px) 58vw, 100vw'} alt={im.alt} width={im.w} height={im.h}
+          const pic = <img src={im.src} srcSet={im.srcSet} sizes={im.srcSet && GALLERY_SIZES} alt={im.alt} width={im.w} height={im.h}
             loading={k ? 'lazy' : 'eager'} fetchPriority={k ? undefined : 'high'} />;
           return (
             <figure key={im.src} className={im.big ? 'is-big' : solo(k) ? 'is-solo' : undefined}>

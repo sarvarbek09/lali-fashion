@@ -13,14 +13,16 @@ import shell from '@/lib/i18n-strings/sections/shell';
 export type Tone = 'light' | 'dark' | 'red';
 
 // What sits under the header: the nearest [data-tone] ancestor of the element at the header's centre line.
+// Defaults to 'dark' so nocturnal pages like /archive never flash a light bar.
 function toneUnder(hdr: HTMLElement): Tone {
   const y = hdr.offsetHeight / 2;
   for (const el of document.elementsFromPoint(innerWidth / 2, y)) {
     if (hdr.contains(el)) continue;
     const tone = el.closest<HTMLElement>('[data-tone]')?.dataset.tone;
-    return tone === 'dark' || tone === 'red' ? tone : 'light';
+    if (tone === 'light' || tone === 'dark' || tone === 'red') return tone;
+    return 'dark';
   }
-  return 'light';
+  return 'dark';
 }
 
 /**
@@ -74,10 +76,10 @@ export default function Header({ lang }: { lang: Locale }) {
             <MenuSheet lang={lang} />
             <LangSwitch lang={lang} className="hdr-langs" />
           </div>
-          <Link href={href(lang, '/')} className="wordmark hdr-mark" aria-label={s.nav.homeLabel}>LALI</Link>
+          <Link href={href(lang, '/')} className="wordmark hdr-mark" aria-label={s.nav.homeLabel}>LALI<span className="wm-sub">Fashion</span></Link>
           <div className="hdr-end">
             <Search lang={lang} />
-            <button className="hdr-btn" onClick={openBag}>{s.bag.title} (<span className="bag-count">{count}</span>)</button>
+            <button className="hdr-btn hdr-bag" onClick={openBag}><span className="hdr-bag-word">{s.bag.title} </span>(<span className="bag-count">{count}</span>)</button>
           </div>
         </div>
         <nav className="hdr-links" aria-label={s.nav.main}>
